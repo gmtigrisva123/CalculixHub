@@ -1,17 +1,17 @@
-# Graph Report - CalculixHub  (2026-11-29)
+# Graph Report - CalculixHub  (2026-11-30)
 
 ## Corpus Check
-- 1010 files · ~1,419,377 words
+- 1011 files · ~1,419,861 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 69 file(s) not represented in the graph (top: .csv 51, (none) 8, .plist 2)
 
 ## Summary
-- 8412 nodes · 14420 edges · 481 communities (431 shown, 50 thin omitted)
+- 8413 nodes · 14420 edges · 482 communities (431 shown, 51 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 223 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `4d5a88f4`
+- Built from commit: `5a8fb657`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -496,7 +496,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (481 total, 50 thin omitted)
+## Communities (482 total, 51 thin omitted)
 
 ### Community 0 - ".agents/skills/hallmark/references/component-cookbook.md"
 Cohesion: 0.02
@@ -2223,24 +2223,24 @@ Cohesion: 1.00
 Nodes (3): TopicShape(), at(), ring()
 
 ## Knowledge Gaps
-- **4 isolated node(s):** `UIKit`, `Capacitor`, `PackageDescription`, `RFC-9457`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 4357 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **50 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **4 isolated node(s):** `Capacitor`, `UIKit`, `RFC-9457`, `PackageDescription`
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 4358 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **51 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `clamp()` connect `clamp` to `JourneyStack.tsx`?**
-  _High betweenness centrality (0.133) - this node is a cross-community bridge._
+  _High betweenness centrality (0.143) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `TailwindConfigGenerator` (e.g. with `TestGeneratedConfigIsValidJs` and `TestTailwindConfigGenerator`) actually correct?**
   _`TailwindConfigGenerator` has 2 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `UIKit`, `Capacitor`, `PackageDescription` to the rest of the system?**
+- **What connects `Capacitor`, `UIKit`, `RFC-9457` to the rest of the system?**
   _4 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `.agents/skills/hallmark/references/component-cookbook.md` be split into smaller, more focused modules?**
   _Cohesion score 0.020618556701030927 - nodes in this community are weakly interconnected._
 - **Why does `react` connect `react` to `TopicBoards.tsx`, `Inbox.tsx`, `feed.ts`, `Community.tsx`, `EpicycleStage.tsx`, `Opening.tsx`, `main.tsx`, `DeskSection.tsx`, `RaceDay.tsx`, `MathText`, `Dashboard.tsx`, `Profile.tsx`, `Workspace.tsx`, `Settings.tsx`, `PostComposer.tsx`, `tutor.ts`, `PlacementExperience.tsx`, `package.json`, `AdminWorkspace.tsx`, `ArenaStage.tsx`, `ArchiveLadder.tsx`, `archiveModel.test.ts`, `dependencies`, `database.types.ts`, `geminiClient.ts`, `Arena.tsx`, `Reactions.tsx`, `ParticleField.tsx`, `shareCard.ts`, `WorkspaceShell.tsx`, `AITutorChat.tsx`, `ThemeContext.tsx`, `Topic`, `lobbyModel.test.ts`, `PostCard.tsx`, `useAuth`, `ArchiveHero.tsx`, `ExamArchive.tsx`, `JourneyStack.tsx`, `plan.ts`, `Panel.tsx`, `Opening.tsx`, `MacBookPrototype.tsx`, `NextAdventure.tsx`, `screens.ts`, `data.ts`, `UserAvatar`, `DeskSection.tsx`, `Leaderboard.tsx`, `model.ts`, `WelcomeScreen.tsx`, `Media.tsx`, `AuthContext.tsx`, `ChordPlayground.tsx`, `LandingChapters.tsx`, `offline.ts`?**
-  _High betweenness centrality (0.112) - this node is a cross-community bridge._
+  _High betweenness centrality (0.102) - this node is a cross-community bridge._
 - **Should `.claude/skills/hallmark/references/component-cookbook.md` be split into smaller, more focused modules?**
   _Cohesion score 0.020618556701030927 - nodes in this community are weakly interconnected._
 - **Why does `Hero enrichment — when, what, and how much` connect `Hero enrichment — when, what, and how much` to `.claude/skills/hallmark/SKILL.md`, `Eight enrichment archetypes`, `clamp`?**
-  _High betweenness centrality (0.038) - this node is a cross-community bridge._
+  _High betweenness centrality (0.043) - this node is a cross-community bridge._
