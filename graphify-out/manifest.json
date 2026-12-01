@@ -6006,9 +6006,9 @@
     "semantic_hash": ""
   },
   "scripts/studio/archive.py": {
-    "mtime": 1796099976.1580033,
-    "seen": 1796101156.183918,
-    "ast_hash": "1b1c6523572392fec4c77e1d4c35412a",
+    "mtime": 1796109250.5250902,
+    "seen": 1796110459.3347676,
+    "ast_hash": "2ac15187af5ef0942729cc08ab5fee74",
     "semantic_hash": ""
   },
   "scripts/studio/encode.py": {
@@ -6042,9 +6042,9 @@
     "semantic_hash": ""
   },
   "scripts/studio/solids.py": {
-    "mtime": 1796099697.8165543,
-    "seen": 1796101156.1839294,
-    "ast_hash": "4dad902bfaf0980138279c6b1f4fba7f",
+    "mtime": 1796109680.1089563,
+    "seen": 1796110459.3347795,
+    "ast_hash": "bca2b285afe8629e3a6dd084b3011f10",
     "semantic_hash": ""
   },
   "scripts/studio/stairs.py": {
@@ -6054,9 +6054,9 @@
     "semantic_hash": ""
   },
   "scripts/studio/studio.py": {
-    "mtime": 1796104599.951209,
-    "seen": 1796104820.801108,
-    "ast_hash": "73bb3f83336b336929c12c2d28bf9133",
+    "mtime": 1796109680.1085854,
+    "seen": 1796110459.3347824,
+    "ast_hash": "2a7045f06a6dba8855a2ea28be09dd53",
     "semantic_hash": ""
   },
   "scripts/studio/topics.py": {
@@ -6090,15 +6090,15 @@
     "semantic_hash": ""
   },
   "src/components/landing/studio/FrameSequence.tsx": {
-    "mtime": 1796101017.7445695,
-    "seen": 1796101156.184215,
-    "ast_hash": "fc6e27351b9a3af800fe0e1f1ade7563",
+    "mtime": 1796110303.0165823,
+    "seen": 1796110459.3350394,
+    "ast_hash": "065fed67b15974b19b3b0746c751b233",
     "semantic_hash": ""
   },
   "src/components/landing/studio/HowItWorks.tsx": {
-    "mtime": 1796100951.428555,
-    "seen": 1796101156.1842165,
-    "ast_hash": "b52fa87c8a8081c7e057d7a304bb4fdc",
+    "mtime": 1796109908.8223388,
+    "seen": 1796110459.3350415,
+    "ast_hash": "735be2fa3e1bfe0bc6c29e31a93b78ea",
     "semantic_hash": ""
   },
   "src/components/landing/studio/IdeaChapter.tsx": {
@@ -6120,9 +6120,9 @@
     "semantic_hash": ""
   },
   "src/components/landing/studio/manifest.ts": {
-    "mtime": 1796104743.5050852,
-    "seen": 1796104820.801382,
-    "ast_hash": "7918943d424739f7aa5848ef716a029b",
+    "mtime": 1796109407.5084345,
+    "seen": 1796110459.3350484,
+    "ast_hash": "b19f91658c9beef1d2292d6353dbe6b8",
     "semantic_hash": ""
   },
   "src/components/landing/studio/scroll.ts": {
@@ -6156,9 +6156,9 @@
     "semantic_hash": ""
   },
   "src/styles/landing-studio.css": {
-    "mtime": 1796104790.8245609,
-    "seen": 1796104820.8018289,
-    "ast_hash": "d6b62e7ceee1273ca0a6091704a150d6",
+    "mtime": 1796110253.153959,
+    "seen": 1796110459.3354788,
+    "ast_hash": "1543b2868a8b5fac18e7169bb6c2f685",
     "semantic_hash": ""
   },
   "docs/landing-studio.md": {
