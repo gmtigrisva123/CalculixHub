@@ -141,3 +141,16 @@ The one database change is `supabase/community-roles-setup.sql` (see `docs/sql-e
 ### Not verified here
 
 This environment has no Supabase project and no GPU. Signed-in states (the Inbox, the Community feed with its marks, circles and threads, the leaderboard table, Progress and Profile) were checked in a browser against a stand-in backend: Playwright routes answering as PostgREST would, seeded from `scripts/community-seed`. That exercises the screens and their requests, not the database's own rules, which are covered by the PGlite tests in `server/__tests__`. The Arena lobby was seen only in its unavailable state. Nothing here was run against the hosted project, and the frame-time figures are from software rendering, which overstates what painting costs on a real GPU.
+
+
+## The landing page, rebuilt as one desk
+
+Everything this report says about the landing page above this heading describes a page that no longer exists. The landing page was taken down and rebuilt around one idea: a desk at night on which every object is a real problem in the archive, built to that problem's figures (the lampshade is the frustum of AMC 12B 2023 Problem 21, the clock reads 9:45, there are eleven dice). `docs/landing-studio.md` describes the scene, the shots and how to render them; `src/components/landing/desk/objects.ts` is the list of objects and problems, checked against the archive by the test beside it.
+
+What changed for the page's own rules:
+
+- **The landing has its own heading face.** Its headings are Latin Modern Roman, the face contest papers are printed in, and its problems are set in Computer Modern with their mathematics. Everything else on the page, citations included, is Geist. The rest of the product keeps Geist headings.
+- **One scroll-played move.** The opening picture is a camera move the scroll plays; nothing else on the page is tied to scroll position except the closing picture, where night gives way to morning. Sections do not fade in.
+- **The page draws on the pictures.** "Move the circle" and the placement replay are pencil drawings laid over a photographed sheet, at the place the render measured the sheet to be.
+- **Nothing is a photograph, and the footer says so.** The colophon names how the pictures were made and where the scanned materials come from.
+- The first frame painted by `index.html` for a new visitor is now the dark of that room. Editing the inline script changed its CSP hash; `server/security.ts`, `vercel.json` and the bundled functions in `api/` carry the new one.

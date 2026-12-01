@@ -1,65 +1,59 @@
-import { startTransition, useEffect, useRef, useState } from 'react';
+import { startTransition, useCallback, useEffect, useState } from 'react';
 import { useReducedMotion } from 'motion/react';
 import LandingNav from './LandingNav';
-import StudioHero from './studio/StudioHero';
-import IdeaChapter from './studio/IdeaChapter';
+import Hero from './sections/Hero';
 import LandingFooter from './LandingFooter';
-import { afterChapters, onChapterDemand } from './chapters';
+import { PencilFilter } from './kit';
+import { afterChapters, onChapterDemand, whenChapters } from './chapters';
 import { scrollToTarget, useSmoothScroll } from './smoothScroll';
+import type { DeskObjectId } from './desk/objects';
 import { whenIdle } from '../../lib/lazy';
-/*
- * Every landing stylesheet is imported here, in this order, including the ones
- * whose markup arrives later with the chapters. The order is the cascade:
- * landing-motion.css is written to come last and win.
- */
-import '../../styles/landing-experience.css';
-import '../../styles/landing-plans.css';
-import '../../styles/landing-motion.css';
-import '../../styles/landing-studio.css';
+import '../../styles/landing.css';
 
 type Chapters = typeof import('./LandingChapters');
 
 /*
- * Asked for as soon as this file runs, so the download overlaps the hero's
- * first paint. Having the code is not the same as mounting it: that waits for
- * the hero to land (see chapters.ts).
+ * Asked for as soon as this file runs, so the download overlaps the first
+ * picture's arrival. Having the code is not the same as mounting it: that
+ * waits for the opening to settle (see chapters.ts).
  */
 const chaptersCode: Promise<Chapters | null> = import('./LandingChapters').catch(() => null);
 
-/**
- * How long the hero's entrance is given before the chapters are mounted under
- * it, in ms. The headline lands about a second after the cue, and the ruler's
- * marker then walks to its resting place (Hero.tsx); by this point the hero is
- * still, so the work of mounting cannot be seen as a dropped frame.
- */
-const AFTER_ENTRANCE = 1600;
+// The headline's face, asked for now rather than when the headline is first laid out.
+if (typeof document !== 'undefined') void document.fonts?.load("400 1em 'LM Roman 17'").catch(() => undefined);
+
+/** How long the opening is given before the sections are mounted under it, in ms. */
+const AFTER_OPENING = 1400;
 
 interface LandingPageProps {
-  liveStats: { registeredUsers: number; testsCompleted: number; problemsSolved: number };
+  liveStats?: { registeredUsers: number; testsCompleted: number; problemsSolved: number };
   onSignIn: () => void;
   onRegister: () => void;
 }
 
 /**
- * The public front page: a scroll through what CalculixHub is, told with the
- * product's own mathematics.
+ * The public front page.
  *
- * Every object on it is a photograph from the studio: props built at real
- * size in Blender and rendered with Cycles (scripts/studio), several of them
- * as sequences the scroll plays — the camera rising over the desk, the
- * placement replayed on a staircase, the exam sheets fanning out, the medal
- * turning at the close. Everything sits on one raised sheet that lifts at the end
- * to uncover the footer.
+ * It is one desk, at night, and it makes one claim: everything on the desk is
+ * a problem. Every object in the pictures is named in a real problem in the
+ * archive and built to that problem's figures (desk/objects.ts); the page
+ * crosses the desk to the sheet under the lamp, lets the reader pick six of
+ * the objects up and try their problems, draws on the paper in pencil, and
+ * ends on the same desk the next morning. The pictures are path-traced
+ * renders of a scene built at real size (scripts/studio, docs/landing-studio.md).
  */
 export default function LandingPage({ onSignIn, onRegister }: LandingPageProps) {
   const reduce = Boolean(useReducedMotion());
-  const contentRef = useRef<HTMLDivElement>(null);
   const [chapters, setChapters] = useState<Chapters | null>(null);
-  // Mount every chapter at once (a link to one was followed) rather than one per idle moment.
-  const [all, setAll] = useState(false);
-  // Every chapter is in the document: the parts that measure them can start.
-  const [whole, setWhole] = useState(false);
+  // Which of the six objects "Pick one up" has open. The lamp, because the opening ends on its sheet.
+  const [active, setActive] = useState<DeskObjectId>('lamp');
   useSmoothScroll(!reduce);
+
+  // The room is dark behind the page too: an over-scrolled phone must not show paper above the night.
+  useEffect(() => {
+    document.documentElement.classList.add('lp-root');
+    return () => document.documentElement.classList.remove('lp-root');
+  }, []);
 
   useEffect(() => {
     let live = true;
@@ -70,18 +64,18 @@ export default function LandingPage({ onSignIn, onRegister }: LandingPageProps) 
       asked = true;
       void chaptersCode.then(code => { if (live && code) startTransition(() => setChapters(code)); });
     };
-    const everything = () => { setAll(true); begin(); };
-    onChapterDemand(everything);
-    void afterChapters().then(() => { if (live) setWhole(true); });
-
-    // A link straight to a chapter (/#plans), or a reader who asked for no
-    // motion and so has no entrance to protect: mount everything at once.
-    if (window.location.hash.length > 1 || reduce) everything();
-    const timer = window.setTimeout(() => { cancelIdle = whenIdle(begin, 600); }, AFTER_ENTRANCE);
-    // Any sign of leaving the first screen starts the chapters without waiting for the timer.
+    onChapterDemand(begin);
+    // A link straight to a section (/#plans), or a reader who asked for no motion and so has no opening to protect.
+    if (window.location.hash.length > 1 || reduce) begin();
+    const timer = window.setTimeout(() => { cancelIdle = whenIdle(begin, 600); }, AFTER_OPENING);
+    // Any sign of leaving the first screen starts the sections without waiting for the timer.
     const intents = ['wheel', 'touchstart', 'keydown'] as const;
     for (const type of intents) window.addEventListener(type, begin, { passive: true, once: true });
-
+    void afterChapters().then(() => {
+      if (!live) return;
+      const target = window.location.hash.length > 1 ? document.getElementById(window.location.hash.slice(1)) : null;
+      if (target) requestAnimationFrame(() => scrollToTarget(target, { immediate: true }));
+    });
     return () => {
       live = false;
       window.clearTimeout(timer);
@@ -91,29 +85,31 @@ export default function LandingPage({ onSignIn, onRegister }: LandingPageProps) 
     };
   }, [reduce]);
 
-  // Arriving with a section in the URL (/#plans) lands on it once the page exists.
-  useEffect(() => {
-    if (!whole) return;
-    const id = window.location.hash.slice(1);
-    const target = id ? document.getElementById(id) : null;
-    if (target) requestAnimationFrame(() => scrollToTarget(target, { immediate: true }));
-  }, [whole]);
+  /** Travels to a section, asking for the sections first if they are not in the document yet. */
+  const go = useCallback((hash: string) => {
+    const id = hash.replace('#', '');
+    if (id === 'top') { scrollToTarget(0); return; }
+    void whenChapters().then(() => requestAnimationFrame(() => {
+      const target = document.getElementById(id);
+      if (target) scrollToTarget(target);
+    }));
+  }, []);
+
+  const pick = useCallback((id: DeskObjectId) => { setActive(id); go('#try'); }, [go]);
 
   const Rest = chapters?.default;
 
   return (
-    <div className="lx st">
-      <a className="lx-skip" href="#idea">Skip to the content</a>
-      <LandingNav onSignIn={onSignIn} onRegister={onRegister} chapters={whole} />
-      <div className="lx-content" ref={contentRef}>
-        <main className="lx-main">
-          <StudioHero onRegister={onRegister} />
-          <IdeaChapter />
-          {/* Until the chapters are in, a stretch of blank paper keeps the footer out of reach. */}
-          {Rest ? <Rest onRegister={onRegister} all={all} /> : <div className="lx-chapters-hold" aria-hidden="true" />}
-        </main>
-      </div>
-      <LandingFooter contentRef={contentRef} />
+    <div className="lp">
+      <PencilFilter />
+      <a className="lp-skip" href="#try" onClick={event => { event.preventDefault(); go('#try'); }}>Skip to the problems</a>
+      <LandingNav onSignIn={onSignIn} onRegister={onRegister} onGo={go} />
+      <main>
+        <Hero onRegister={onRegister} onPick={pick} onGo={go} />
+        {/* Until the sections are in, a stretch of the dark keeps the foot of the page out of reach. */}
+        {Rest ? <Rest active={active} onChoose={setActive} onRegister={onRegister} onSignIn={onSignIn} /> : <div className="lp-hold" aria-hidden="true" />}
+      </main>
+      <LandingFooter onSignIn={onSignIn} onGo={go} />
     </div>
   );
 }
