@@ -82,8 +82,8 @@ export const STUDIO = {
   "stairs": {
     "frames": 1,
     "large": [
-      480,
-      330
+      1600,
+      1100
     ],
     "small": [
       900,
@@ -93,8 +93,8 @@ export const STUDIO = {
   "ball": {
     "frames": 1,
     "large": [
-      480,
-      330
+      1600,
+      1100
     ],
     "small": [
       900,
@@ -104,8 +104,8 @@ export const STUDIO = {
   "algebra": {
     "frames": 1,
     "large": [
-      320,
-      320
+      1100,
+      1100
     ],
     "small": [
       640,
@@ -113,10 +113,10 @@ export const STUDIO = {
     ]
   },
   "geometry": {
-    "frames": 1,
+    "frames": 0,
     "large": [
-      320,
-      320
+      1100,
+      1100
     ],
     "small": [
       640,
@@ -124,10 +124,10 @@ export const STUDIO = {
     ]
   },
   "combinatorics": {
-    "frames": 1,
+    "frames": 0,
     "large": [
-      320,
-      320
+      1100,
+      1100
     ],
     "small": [
       640,
@@ -135,10 +135,10 @@ export const STUDIO = {
     ]
   },
   "number-theory": {
-    "frames": 1,
+    "frames": 0,
     "large": [
-      320,
-      320
+      1100,
+      1100
     ],
     "small": [
       640,
@@ -150,7 +150,7 @@ export const STUDIO = {
 export type StudioName = keyof typeof STUDIO;
 
 /** Changes whenever any frame does, so a cache never serves an old render under the same name. */
-export const STUDIO_VERSION = 'aa04919361';
+export const STUDIO_VERSION = '09c7ce91ea';
 
 export interface StairsGeometry {
   width: number;
@@ -161,75 +161,75 @@ export interface StairsGeometry {
 
 /** Where each step of the level staircase lies in its picture, in the large render's pixels. */
 export const STAIRS: StairsGeometry | null = {
-  "width": 480,
-  "height": 330,
+  "width": 1600,
+  "height": 1100,
   "ball": {
     "centre": [
-      273.33,
-      106.45
+      911.1,
+      354.83
     ],
     "step": 2
   },
   "steps": [
     {
       "left": [
-        50.8,
-        185.71
+        169.34,
+        619.03
       ],
       "right": [
-        116.6,
-        176.54
+        388.67,
+        588.47
       ],
       "floor": [
-        85.38,
-        191.95
+        284.59,
+        639.82
       ],
-      "radius": 11.06
+      "radius": 36.86
     },
     {
       "left": [
-        149.82,
-        146.86
+        499.4,
+        489.55
       ],
       "right": [
-        211.42,
-        138.95
+        704.73,
+        463.15
       ],
       "floor": [
-        181.49,
-        153.77
+        604.95,
+        512.55
       ],
-      "radius": 11.08
+      "radius": 36.95
     },
     {
       "left": [
-        244.09,
-        109.88
+        813.65,
+        366.27
       ],
       "right": [
-        301.81,
-        103.11
+        1006.03,
+        343.69
       ],
       "floor": [
-        273.08,
-        117.38
+        910.27,
+        391.27
       ],
-      "radius": 11.1
+      "radius": 36.99
     },
     {
       "left": [
-        333.95,
-        74.63
+        1113.18,
+        248.76
       ],
       "right": [
-        388.08,
-        68.9
+        1293.58,
+        229.67
       ],
       "floor": [
-        360.48,
-        82.66
+        1201.58,
+        275.54
       ],
-      "radius": 11.1
+      "radius": 36.99
     }
   ]
 };

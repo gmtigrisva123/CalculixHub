@@ -45,9 +45,11 @@ medal.location = (0.06, -0.008, 0.00025 + 0.0016)
 medal.rotation_euler = (0, 0, math.radians(-25))
 bpy.context.view_layer.update()
 ring = medal.matrix_world @ Vector((0, 0.0378, 0))
-# The two tails fall away to the right, off the sheet, clear of the problem.
-S.ribbon('Ribbon-a', [(ring.x - 0.002, ring.y, 0.0006), (ring.x + 0.02, ring.y + 0.022, 0.0009), (ring.x + 0.075, ring.y + 0.03, 0.0005), (ring.x + 0.19, ring.y + 0.01, 0.0003)], twist=[0.0, 0.12, -0.06, 0.0])
-S.ribbon('Ribbon-b', [(ring.x + 0.002, ring.y, 0.0011), (ring.x + 0.03, ring.y + 0.004, 0.0012), (ring.x + 0.09, ring.y - 0.012, 0.0005), (ring.x + 0.2, ring.y - 0.04, 0.0003)], twist=[0.0, -0.14, 0.05, 0.0])
+# The two tails fall away to the right, off the sheet, clear of the problem, lying as dropped cloth does.
+S.desk_ribbon('Ribbon-a', [(ring.x - 0.002, ring.y, 0.0007), (ring.x + 0.02, ring.y + 0.022, 0.0009), (ring.x + 0.075, ring.y + 0.03, 0.0005),
+                           (ring.x + 0.19, ring.y + 0.01, 0.0003)], seed=3)
+S.desk_ribbon('Ribbon-b', [(ring.x + 0.002, ring.y, 0.0012), (ring.x + 0.03, ring.y + 0.004, 0.0013), (ring.x + 0.09, ring.y - 0.012, 0.0005),
+                           (ring.x + 0.2, ring.y - 0.04, 0.0003)], seed=8)
 
 pencil = S.pencil()
 pencil.location = (0.0, -0.09, 0.00025 + 0.0040 * math.cos(math.radians(30)))

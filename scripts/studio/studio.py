@@ -674,31 +674,111 @@ def ribbon(name, path_points, width=0.022, twist=None):
 
 
 def satin_material(name):
-    """Woven satin: navy, a thin cream line, a gold stripe, cream, navy, across the ribbon's V coordinate."""
-    satin = principled(name, Roughness=0.38, Anisotropic=0.7, Sheen_Weight=0.12, Sheen_Roughness=0.4, Specular_IOR_Level=0.35)
+    """Woven satin: navy, a thin cream line, a gold stripe, cream, navy, across the ribbon (its V coordinate).
+
+    Satin's sheen runs along the threads, so the highlight is anisotropic, stretched along the ribbon's
+    length: the tangent comes from the U direction of the ribbon's own UV map.
+    """
+    satin = principled(name, Roughness=0.3, Anisotropic=0.85, Sheen_Weight=0.25, Sheen_Roughness=0.3, Specular_IOR_Level=0.45)
     coords = node(satin, 'ShaderNodeTexCoord')
     sep = node(satin, 'ShaderNodeSeparateXYZ')
     link(satin, coords.outputs['UV'], sep.inputs['Vector'])
     ramp = node(satin, 'ShaderNodeValToRGB')
     elements = ramp.color_ramp.elements
-    ramp.color_ramp.interpolation = 'CONSTANT'
-    elements[0].position = 0.0
-    elements[0].color = (0.012, 0.035, 0.085, 1)
-    elements[1].position = 0.36
-    elements[1].color = (0.85, 0.8, 0.68, 1)
-    for position, colour in [(0.39, (0.78, 0.48, 0.1, 1)), (0.61, (0.85, 0.8, 0.68, 1)), (0.64, (0.012, 0.035, 0.085, 1))]:
+    ramp.color_ramp.interpolation = 'LINEAR'
+    stops = [(0.0, (0.012, 0.03, 0.075)), (0.355, (0.012, 0.03, 0.075)), (0.365, (0.78, 0.72, 0.6)), (0.385, (0.78, 0.72, 0.6)),
+             (0.395, (0.7, 0.42, 0.08)), (0.605, (0.7, 0.42, 0.08)), (0.615, (0.78, 0.72, 0.6)), (0.635, (0.78, 0.72, 0.6)),
+             (0.645, (0.012, 0.03, 0.075)), (1.0, (0.012, 0.03, 0.075))]
+    elements[0].position, elements[0].color = stops[0][0], (*stops[0][1], 1)
+    elements[1].position, elements[1].color = stops[-1][0], (*stops[-1][1], 1)
+    for position, colour in stops[1:-1]:
         element = elements.new(position)
-        element.color = colour
+        element.color = (*colour, 1)
     link(satin, sep.outputs['Y'], ramp.inputs['Fac'])
     link(satin, ramp.outputs['Color'], bsdf(satin).inputs['Base Color'])
+    tangent = node(satin, 'ShaderNodeTangent')
+    tangent.direction_type = 'UV_MAP'
+    tangent.uv_map = 'UVMap'
+    link(satin, tangent.outputs['Tangent'], bsdf(satin).inputs['Tangent'])
+    # The weave: fine ribs across the ribbon, too small to see one by one, enough to break the sheen.
     weave = node(satin, 'ShaderNodeTexWave')
-    weave.inputs['Scale'].default_value = 900
+    weave.inputs['Scale'].default_value = 1400
     weave.wave_type = 'BANDS'
+    weave.bands_direction = 'X'
     bump = node(satin, 'ShaderNodeBump')
-    bump.inputs['Strength'].default_value = 0.05
+    bump.inputs['Strength'].default_value = 0.06
+    link(satin, coords.outputs['UV'], weave.inputs['Vector'])
     link(satin, weave.outputs['Fac'], bump.inputs['Height'])
     link(satin, bump.outputs['Normal'], bsdf(satin).inputs['Normal'])
     return satin
+
+
+def cloth_strip(name, centres, sides, width, thickness=0.00035):
+    """A strip of cloth through `centres`, its width along `sides` (unit vectors), with a UV map:
+    U along the strip, V across it. Thickened a little, so its edges catch the light."""
+    bm = bmesh.new()
+    uv = bm.loops.layers.uv.new('UVMap')
+    lengths = [0.0]
+    for a, b in zip(centres, centres[1:]):
+        lengths.append(lengths[-1] + (b - a).length)
+    total = lengths[-1] or 1.0
+    rows = [(bm.verts.new(c - s * (width / 2)), bm.verts.new(c + s * (width / 2))) for c, s in zip(centres, sides)]
+    for index in range(len(rows) - 1):
+        a, b = rows[index]
+        c, d = rows[index + 1]
+        face = bm.faces.new((a, b, d, c))
+        u0, u1 = lengths[index] / total, lengths[index + 1] / total
+        for loop, value in zip(face.loops, ((u0, 0), (u0, 1), (u1, 1), (u1, 0))):
+            loop[uv].uv = value
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = link_object(name, mesh)
+    obj.data.shade_smooth()
+    solid = obj.modifiers.new('Cloth', 'SOLIDIFY')
+    solid.thickness = thickness
+    solid.offset = 1
+    return obj
+
+
+def desk_ribbon(name, points, width=0.022, seed=1):
+    """A satin ribbon dropped on the desk: through `points`, lying almost flat, with the slow lift and
+    turn of real cloth (it rises a millimetre or two here and there and rolls a little onto its edge)."""
+    import random
+    rng = random.Random(seed)
+    path = [Vector(p) for p in points]
+    # A Catmull-Rom curve through the points, sampled finely.
+    samples = []
+    for index in range(len(path) - 1):
+        p0 = path[max(0, index - 1)]
+        p1, p2 = path[index], path[index + 1]
+        p3 = path[min(len(path) - 1, index + 2)]
+        for step in range(24):
+            t = step / 24
+            t2, t3 = t * t, t * t * t
+            samples.append(0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 + (-p0 + 3 * p1 - 3 * p2 + p3) * t3))
+    samples.append(path[-1])
+    # Two or three soft humps over the length of a tail (distance is in metres), and a gentle roll onto an edge.
+    waves = [(rng.uniform(0.0014, 0.0032), rng.uniform(34, 62), rng.uniform(0, TAU)) for _ in range(2)]
+    rolls = (rng.uniform(0.14, 0.3), rng.uniform(24, 44), rng.uniform(0, TAU))
+    centres, sides = [], []
+    distance = 0.0
+    up = Vector((0, 0, 1))
+    for index, point in enumerate(samples):
+        if index:
+            distance += (point - samples[index - 1]).length
+        ahead = samples[min(len(samples) - 1, index + 1)] - samples[max(0, index - 1)]
+        tangent = ahead.normalized()
+        lift = max(0.0, sum(a * math.sin(distance * f + p) for a, f, p in waves))
+        side = up.cross(tangent).normalized()
+        roll = rolls[0] * math.sin(distance * rolls[1] + rolls[2])
+        side = (side * math.cos(roll) + up * math.sin(roll)).normalized()
+        centres.append(point + Vector((0, 0, lift)))
+        sides.append(side)
+    strip = cloth_strip(name, centres, sides, width)
+    assign(strip, satin_material(f'{name}-satin'))
+    return strip
 
 
 def hanging_ribbon(name, top, bottom, width=0.022, sag=0.006):

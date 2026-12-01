@@ -95,6 +95,18 @@
 .st-frames { opacity: 0; transition: opacity 0.9s ease; }
 .st-frames[data-ready] { opacity: 1; }
 
+/*
+ * A render's floor catches the studio's soft shadows right out to the edge of the frame, a shade
+ * darker than the page. Fading every edge lets the floor dissolve into the page instead of
+ * showing the frame as a faint rectangle.
+ */
+.st-engine-picture, .st-topic-picture .st-still, .st-archive-picture, .st-solid-frames, .st-topic-still {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent);
+  mask-composite: intersect;
+}
+
 /* The sticky stage of a pinned section. */
 .st-pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 

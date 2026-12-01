@@ -6108,9 +6108,9 @@
     "semantic_hash": ""
   },
   "src/components/landing/studio/StudioHero.tsx": {
-    "mtime": 1796100973.475853,
-    "seen": 1796101156.1842194,
-    "ast_hash": "53427b438b4da8972d30c0fe9fa62eed",
+    "mtime": 1796104317.3485525,
+    "seen": 1796104502.80962,
+    "ast_hash": "1783749ce1213736b0513a395b45f5e2",
     "semantic_hash": ""
   },
   "src/components/landing/studio/TopicsStudio.tsx": {
@@ -6120,9 +6120,9 @@
     "semantic_hash": ""
   },
   "src/components/landing/studio/manifest.ts": {
-    "mtime": 1796100804.2203648,
-    "seen": 1796101156.1842225,
-    "ast_hash": "7596fcb54fc16fcb0a33b54e857aa1bf",
+    "mtime": 1796104266.752786,
+    "seen": 1796104502.809624,
+    "ast_hash": "9678aa1237fdb43add197ce194b6aa1d",
     "semantic_hash": ""
   },
   "src/components/landing/studio/scroll.ts": {
@@ -6156,9 +6156,9 @@
     "semantic_hash": ""
   },
   "src/styles/landing-studio.css": {
-    "mtime": 1796100753.0015519,
-    "seen": 1796101156.1847134,
-    "ast_hash": "57487bcd35ee1bf38b006451937c2129",
+    "mtime": 1796104423.4765525,
+    "seen": 1796104502.8100967,
+    "ast_hash": "a2b49271ebfc0728a49557b77e6a8b6e",
     "semantic_hash": ""
   },
   "docs/landing-studio.md": {

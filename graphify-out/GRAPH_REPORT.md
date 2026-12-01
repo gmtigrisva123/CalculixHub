@@ -1,7 +1,7 @@
 # Graph Report - CalculixHub  (2026-12-01)
 
 ## Corpus Check
-- 1017 files · ~1,407,023 words
+- 1017 files · ~1,407,153 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 69 file(s) not represented in the graph (top: .csv 51, (none) 8, .plist 2)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `4ba07166`
+- Built from commit: `d333598e`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -2129,7 +2129,7 @@ Nodes (46): AchievementToastProps, publicBase(), TabTransition(), PullToRefresh(
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `react` connect `react` to `Comments`, `Inbox.tsx`, `Community.tsx`, `EpicycleStage.tsx`, `Opening.tsx`, `main.tsx`, `DeskSection.tsx`, `RaceDay.tsx`, `MathText`, `Dashboard.tsx`, `Profile.tsx`, `Settings.tsx`, `PostComposer.tsx`, `PlacementExperience.tsx`, `package.json`, `UserAvatar`, `AdminWorkspace.tsx`, `ArenaStage.tsx`, `HowItWorks.tsx`, `archiveModel.ts`, `dependencies`, `geminiClient.ts`, `Arena.tsx`, `LandingChapters.tsx`, `shareCard.ts`, `WorkspaceShell.tsx`, `ThemeContext.tsx`, `AITutorChat.tsx`, `feed.ts`, `Topic`, `lobbyModel.test.ts`, `generatedProblems.ts`, `PostCard.tsx`, `useAuth`, `ArchiveHero.tsx`, `ArenaHero.tsx`, `plan.ts`, `Topic`, `kit.tsx`, `MacBookPrototype.tsx`, `Panel.tsx`, `data.ts`, `TopicsStudio.tsx`, `Workspace.tsx`, `model.ts`, `WelcomeScreen.tsx`, `AuthContext.tsx`, `ChordPlayground.tsx`, `offline.ts`?**
-  _High betweenness centrality (0.032) - this node is a cross-community bridge._
+  _High betweenness centrality (0.039) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `TailwindConfigGenerator` (e.g. with `TestGeneratedConfigIsValidJs` and `TestTailwindConfigGenerator`) actually correct?**
   _`TailwindConfigGenerator` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `Capacitor`, `UIKit`, `RFC-9457` to the rest of the system?**
@@ -2137,8 +2137,8 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `.agents/skills/hallmark/references/component-cookbook.md` be split into smaller, more focused modules?**
   _Cohesion score 0.020618556701030927 - nodes in this community are weakly interconnected._
 - **Why does `@supabase/supabase-js` connect `data.ts` to `package.json`, `routes/email.ts`, `Comments`, `config.ts`, `plan.ts`, `AuthContext.tsx`, `event.mjs`, `[...path].mjs`, `feed.ts`, `action.mjs`, `dispatch.mjs`, `pipeline.ts`, `app.ts`?**
-  _High betweenness centrality (0.026) - this node is a cross-community bridge._
+  _High betweenness centrality (0.021) - this node is a cross-community bridge._
 - **Should `.claude/skills/hallmark/references/component-cookbook.md` be split into smaller, more focused modules?**
   _Cohesion score 0.019801980198019802 - nodes in this community are weakly interconnected._
 - **Why does `vitest` connect `AuthContext.tsx` to `Inbox.tsx`, `DeskSection.tsx`, `RaceDay.tsx`, `fourier.ts`, `examArchive.ts`, `pipeline.ts`, `Settings.tsx`, `app.ts`, `package.json`, `irt.ts`, `archiveModel.ts`, `plan.ts`, `geminiClient.ts`, `vitest`, `Arena.tsx`, `feed.ts`, `config.ts`, `lobbyModel.test.ts`, `avatar.ts`, `data.ts`, `engineRun.ts`, `BrandLogo.tsx`, `community-seed/build.mjs`, `TopicsStudio.tsx`, `figure.ts`, `Workspace.tsx`, `model.ts`, `routes/email.ts`, `ai.ts`, `print.ts`, `WelcomeScreen.tsx`, `ChordPlayground.tsx`, `offline.ts`?**
-  _High betweenness centrality (0.013) - this node is a cross-community bridge._
+  _High betweenness centrality (0.017) - this node is a cross-community bridge._
