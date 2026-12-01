@@ -32,7 +32,7 @@ export default function IdeaChapter() {
   return (
     <section ref={ref} className="st-idea" id="idea" data-tone="paper" aria-labelledby="st-idea-title">
       <div className="st-pin st-idea-pin">
-        <div className="st-idea-shelf" aria-hidden="false">
+        <div className="st-idea-shelf">
           {LINES.map((line, index) => (
             <Solid key={line.solid} index={index} progress={raw} turn={turn} name={line.solid} label={line.label} alt={line.alt} />
           ))}
