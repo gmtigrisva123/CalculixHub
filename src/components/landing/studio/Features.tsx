@@ -30,8 +30,8 @@ const CARDS: Card[] = [
     copy: 'Try a problem, take a hint when you are stuck, then read the full solution.',
     action: 'Start practising',
     href: '/?auth=signup&tab=learn',
-    image: frameUrl('archive', 's', 0),
-    alt: 'A stack of printed exam sheets.',
+    image: frameUrl('archive', 's', 12),
+    alt: 'Printed exam sheets fanned out on a desk.',
     tone: 'light',
   },
   {

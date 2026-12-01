@@ -377,7 +377,7 @@
   grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
   align-items: center;
   gap: clamp(24px, 3vw, 56px);
-  padding: clamp(84px, 11vh, 112px) 0 clamp(20px, 3vh, 40px) var(--lx-gutter);
+  padding: clamp(84px, 11vh, 112px) clamp(16px, 2vw, 32px) clamp(20px, 3vh, 40px) var(--lx-gutter);
 }
 .st-archive .st-h2 { font-size: clamp(40px, 4.6vw, 80px); }
 .st-archive-copy { display: grid; justify-items: start; gap: 0; }
@@ -388,7 +388,8 @@
 .st-families { width: 100%; max-width: 30rem; margin-bottom: clamp(20px, 3.4vh, 32px); border-top: 1px solid var(--st-rule); }
 .st-families li { display: grid; grid-template-columns: 5.5rem 1fr auto; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--st-rule); font-size: 14.5px; color: var(--st-body); }
 .st-families b { font-weight: 600; color: var(--st-ink); }
-.st-archive-picture { width: 108%; margin-right: -8%; will-change: transform; }
+/* Fully open, the fan spans almost the whole frame: it reaches a little into the gap on the left and stops short of the window's edge. */
+.st-archive-picture { width: 104%; margin-left: -4%; will-change: transform; }
 
 /* ------------------------------------------------------------------------
  * Features
@@ -414,6 +415,7 @@
 }
 .st-feature.is-dark { background: radial-gradient(120% 90% at 30% 20%, var(--st-night-2), var(--st-night)); color: var(--st-on-night); }
 .st-feature-image { width: 100%; height: clamp(200px, 26vh, 300px); object-fit: cover; object-position: 50% 45%; }
+.st-feature.is-1 .st-feature-image { object-position: 50% 58%; }
 .st-feature.is-2 .st-feature-image { object-fit: contain; object-position: 50% 80%; }
 .st-feature-text { display: grid; align-content: start; gap: 8px; padding: 22px 26px 26px; }
 .st-feature-title { font-size: clamp(22px, 1.9vw, 30px); font-weight: 560; letter-spacing: -0.035em; line-height: 1.1; color: var(--st-ink); }
