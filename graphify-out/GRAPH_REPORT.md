@@ -1,17 +1,17 @@
-# Graph Report - CalculixHub  (2026-11-30)
+# Graph Report - CalculixHub  (2026-12-01)
 
 ## Corpus Check
-- 1011 files · ~1,419,861 words
+- 1012 files · ~1,420,374 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 69 file(s) not represented in the graph (top: .csv 51, (none) 8, .plist 2)
 
 ## Summary
-- 8413 nodes · 14420 edges · 482 communities (431 shown, 51 thin omitted)
+- 8414 nodes · 14420 edges · 483 communities (431 shown, 52 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 223 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `5a8fb657`
+- Built from commit: `5bc0e50b`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -496,7 +496,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (482 total, 51 thin omitted)
+## Communities (483 total, 52 thin omitted)
 
 ### Community 0 - ".agents/skills/hallmark/references/component-cookbook.md"
 Cohesion: 0.02
@@ -2224,8 +2224,8 @@ Nodes (3): TopicShape(), at(), ring()
 
 ## Knowledge Gaps
 - **4 isolated node(s):** `Capacitor`, `UIKit`, `RFC-9457`, `PackageDescription`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 4358 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **51 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 4359 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **52 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
