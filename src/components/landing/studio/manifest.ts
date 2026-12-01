@@ -25,7 +25,7 @@ export const STUDIO = {
     ]
   },
   "archive": {
-    "frames": 0,
+    "frames": 36,
     "large": [
       1440,
       900
@@ -36,7 +36,7 @@ export const STUDIO = {
     ]
   },
   "final": {
-    "frames": 0,
+    "frames": 30,
     "large": [
       880,
       1100
@@ -47,7 +47,7 @@ export const STUDIO = {
     ]
   },
   "easy": {
-    "frames": 0,
+    "frames": 20,
     "large": [
       640,
       640
@@ -58,7 +58,7 @@ export const STUDIO = {
     ]
   },
   "hard": {
-    "frames": 0,
+    "frames": 20,
     "large": [
       640,
       640
@@ -69,7 +69,7 @@ export const STUDIO = {
     ]
   },
   "right": {
-    "frames": 0,
+    "frames": 20,
     "large": [
       640,
       640
@@ -113,7 +113,7 @@ export const STUDIO = {
     ]
   },
   "geometry": {
-    "frames": 0,
+    "frames": 1,
     "large": [
       1100,
       1100
@@ -124,7 +124,7 @@ export const STUDIO = {
     ]
   },
   "combinatorics": {
-    "frames": 0,
+    "frames": 1,
     "large": [
       1100,
       1100
@@ -135,7 +135,7 @@ export const STUDIO = {
     ]
   },
   "number-theory": {
-    "frames": 0,
+    "frames": 1,
     "large": [
       1100,
       1100
@@ -150,7 +150,7 @@ export const STUDIO = {
 export type StudioName = keyof typeof STUDIO;
 
 /** Changes whenever any frame does, so a cache never serves an old render under the same name. */
-export const STUDIO_VERSION = '09c7ce91ea';
+export const STUDIO_VERSION = '8d68f28359';
 
 export interface StairsGeometry {
   width: number;
