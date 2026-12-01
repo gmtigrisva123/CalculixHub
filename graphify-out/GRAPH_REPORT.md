@@ -1,17 +1,17 @@
 # Graph Report - CalculixHub  (2026-12-01)
 
 ## Corpus Check
-- 1012 files · ~1,420,374 words
+- 1017 files · ~1,408,504 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 69 file(s) not represented in the graph (top: .csv 51, (none) 8, .plist 2)
 
 ## Summary
-- 8414 nodes · 14420 edges · 483 communities (431 shown, 52 thin omitted)
-- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 223 edges (avg confidence: 0.85)
+- 8463 nodes · 14552 edges · 465 communities (414 shown, 51 thin omitted)
+- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 217 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `5bc0e50b`
+- Built from commit: `1bd70850`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -20,8 +20,8 @@
 - .claude/skills/hallmark/references/component-cookbook.md
 - Inbox.tsx
 - ShadcnInstaller
-- feed.ts
-- weekly-arena.ts
+- Reactions.tsx
+- generate.ts
 - react
 - gray
 - Community.tsx
@@ -40,12 +40,12 @@
 - .agents/skills/hallmark/references/macrostructures.md
 - .claude/skills/hallmark/references/macrostructures.md
 - pipeline.ts
-- Workspace.tsx
-- logo/core.py
+- studio.py
+- cip/core.py
 - core-setup.sql
 - Settings.tsx
 - json
-- PostComposer.tsx
+- .claude/skills/hallmark/SKILL.md
 - generate-icons.py
 - app.ts
 - package.json
@@ -56,12 +56,12 @@
 - Design
 - Canvas Design System
 - dependencies
-- plan.ts
+- routes/billing.ts
 - CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION
 - slide_search_core.py
 - CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION
 - vitest
-- ParticleField.tsx
+- LandingChapters.tsx
 - shareCard.ts
 - WorkspaceShell.tsx
 - Theme — Lumen
@@ -82,7 +82,7 @@
 - ExamArchive.tsx
 - Custom craft — how to hand-build hero artwork
 - Custom craft — how to hand-build hero artwork
-- JourneyStack.tsx
+- pencil
 - Custom theme — protocol
 - Logo Usage Rules
 - Component Specifications
@@ -95,16 +95,16 @@
 - Design flow (default)
 - plan.ts
 - Topic
-- Opening.tsx
+- TopicsStudio.tsx
 - auth.users
 - Recipes
 - Animation Standards Reference
-- data.ts
+- color
 - Recipes
 - Animation Standards Reference
 - with
 - community-seed/build.mjs
-- DeskSection.tsx
+- TopicsStudio.tsx
 - cip/generate.py
 - Study — extracting design DNA from a screenshot or URL
 - figure.ts
@@ -112,14 +112,14 @@
 - Logo AI Prompt Engineering
 - Study — extracting design DNA from a screenshot or URL
 - model.ts
-- generate.ts
+- tutor.ts
 - routes/email.ts
-- Media.tsx
+- scripts/core.py
 - Color Palette Management
 - CIP Deliverable Guide
 - States and Variants
 - UI Styling Skill
-- email-delivery-setup.sql
+- weekly-arena.ts
 - AuthContext.tsx
 - Animation Audit Playbook
 - event.mjs
@@ -135,7 +135,7 @@
 - action.mjs
 - dispatch.mjs
 - generate-slide.py
-- card
+- input
 - radius
 - Apple Design
 - Interaction and states
@@ -144,7 +144,7 @@
 - Interaction and states
 - with
 - identities.mjs
-- TopicBoards.tsx
+- Media.tsx
 - Major (looks AI-generated)
 - Workflow
 - Design Audit
@@ -183,17 +183,18 @@
 - circumcircle
 - Critical (ships as slop)
 - Typography
-- database.types.ts
+- render-html.py
 - Critical (ships as slop)
 - Typography
 - qa/package.json
-- geminiClient.ts
+- TutorConnect.tsx
 - Arena.tsx
 - ThemeContext.tsx
 - Finding Animation Opportunities
 - Design Principles
 - Design Principles
 - AITutorChat.tsx
+- TailwindConfigGenerator
 - daemon.mjs
 - Topic
 - lobbyModel.test.ts
@@ -205,7 +206,7 @@
 - Copywriting Formulas
 - Copywriting Formulas
 - public.profiles
-- 20261103000100_email_delivery.sql
+- email-delivery-setup.sql
 - Microinteraction tells
 - Archetype index — load ONLY the picks you need
 - Theme — Cobalt
@@ -223,7 +224,6 @@
 - CORE DIRECTIVE: AWWWARDS-LEVEL IMAGE ART DIRECTION
 - 2. THE COMBINATORIAL VARIATION ENGINE
 - Layout Patterns
-- TailwindConfigGenerator
 - steps
 - steps
 - steps
@@ -255,7 +255,7 @@
 - Genre — modern-minimal
 - Genre — playful
 - Imagery kit — curated abstract assets, hosted, ready
-- LandingChapters.tsx
+- 20261103000100_email_delivery.sql
 - adminRoutes
 - combinatorics
 - createApp
@@ -280,7 +280,7 @@
 - Imagery kit — curated abstract assets, hosted, ready
 - main
 - Quick Reference
-- main.tsx
+- reminders.ts
 - CORE DIRECTIVE: AWWWARDS-LEVEL DESIGN ENGINEERING
 - Genre — editorial (default)
 - § Multi-page flow — design.md first, then redesign
@@ -299,23 +299,23 @@
 - Slide Strategies
 - release.yml
 - Design Engineering
-- 20261021000100_qa_cohort.sql
+- public
 - Layout and space
 - Motion
 - 11. COMPONENT EXECUTION GUIDELINES
 - 18. EXTRA CREATIVITY & IMPLEMENTATION EDGE
 - createApp
 - createApp
-- irt.ts
+- engineRun.ts
 - toolkit
-- archiveModel.test.ts
+- archiveModel.ts
 - Design Engineering
 - 20260801000500_notifications.sql
 - Layout and space
 - Motion
 - 11. COMPONENT EXECUTION GUIDELINES
 - 18. EXTRA CREATIVITY & IMPLEMENTATION EDGE
-- Reactions.tsx
+- feed.ts
 - Prerequisites
 - updates
 - cleanup.yml
@@ -325,7 +325,7 @@
 - rollback.yml
 - sync.yml
 - test.yml
-- generate-fonts-css.mjs
+- browser.mjs
 - createStage
 - Component Building Principles
 - design.md — opt-in portable design system
@@ -338,15 +338,15 @@
 - UI/UX Pro Max - Design Intelligence
 - build-cloudflare.mjs
 - {{id}}: {{displayName}}, live-site QA on {{baseUrl}}
-- cip/core.py
-- apiFetch
+- math
+- link_object
 - Colour
-- 20260801000200_learning.sql
+- ArenaHero.tsx
 - macbookStage.ts
 - 33. CATEGORY-SPECIFIC BIAS
 - 13. COLOR & MATERIAL RULES
 - 4. HERO MINIMALISM RULES
-- logo/search.py
+- irt.ts
 - billingRoutes
 - billingRoutes
 - billingRoutes
@@ -355,7 +355,7 @@
 - HTML Slide Template
 - Frontend Design
 - Colour
-- Leaderboard.tsx
+- 20260801000200_learning.sql
 - 33. CATEGORY-SPECIFIC BIAS
 - 13. COLOR & MATERIAL RULES
 - 4. HERO MINIMALISM RULES
@@ -364,7 +364,7 @@
 - Deploying to Cloudflare Workers
 - Learn bank and provisional rewards
 - 20260801000100_identity.sql
-- .agents/skills/hallmark/SKILL.md
+- print.ts
 - vercel.json
 - The Animation Decision Framework
 - clip-path for Animation
@@ -402,8 +402,8 @@
 - 37. EXAMPLE INTERPRETATIONS
 - 15. DEFAULT SITE PACKS
 - 20. EXAMPLE INTERPRETATIONS
-- padding-y
-- ref_path
+- renderEmail
+- PaperSession
 - Core Philosophy
 - Debugging Animations
 - Output contract & scope
@@ -423,124 +423,105 @@
 - realtime-audit.md
 - Package.swift
 - CapApp-SPM/README.md
-- tutor.ts
-- PlacementExperience.tsx
-- input
-- .claude/skills/hallmark/SKILL.md
-- $type
-- radius
-- ArchiveLadder.tsx
-- createStage
-- lg
-- sm
-- community-seed.sql
-- xl
-- none
-- 16
-- 1
-- destructive
-- destructive-foreground
-- muted
-- primary-foreground
-- ring
-- secondary-foreground
-- config.ts
-- Eight enrichment archetypes
-- Eight enrichment archetypes
-- 3
-- 8
-- Panel.tsx
-- avatar.ts
-- MacBookPrototype.tsx
-- screens.ts
-- NextAdventure.tsx
-- clamp
-- engineRun.ts
+- BM25
 - WelcomeScreen
-- BrandLogo.tsx
-- UserAvatar
-- preflight.mjs
-- LibraryProps
-- PaperSession
-- StageHandle
-- PullToRefresh
 - PlateProps
-- quoteFromRange
-- SessionProps
-- TopicShape
+- cloudflareEntry.ts
+- HowItWorks.tsx
+- The landing page studio
+- Leaderboard.tsx
+- community-seed.sql
+- geminiClient.ts
+- Macrostructures
+- Macrostructures
+- render-all.sh
+- offline.ts
+- account.ts
+- scanned_wood
+- Learn
+- renderEmail
+- config.ts
+- Panel.tsx
+- MacBookPrototype.tsx
+- staircase
+- PlacementExperience.tsx
+- BrandLogo.tsx
+- LibraryProps
+- StageHandle
+- Workspace.tsx
 
 ## God Nodes (most connected - your core abstractions)
-1. `react` - 124 edges
+1. `react` - 121 edges
 2. `CommunityFeed()` - 69 edges
-3. `motion` - 67 edges
+3. `motion` - 62 edges
 4. `lucide-react` - 60 edges
 5. `TailwindConfigGenerator` - 58 edges
-6. `vitest` - 49 edges
+6. `vitest` - 48 edges
 7. `Topic` - 45 edges
-8. `MathText()` - 42 edges
+8. `CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION` - 39 edges
 9. `CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION` - 39 edges
-10. `CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION` - 39 edges
+10. `MathText()` - 38 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Hero space discipline` --references--> `clamp()`  [INFERRED]
-  .agents/skills/hallmark/references/hero-enrichment.md → src/components/landing/MarginRails.tsx
-- `Fluid scaling` --references--> `clamp()`  [INFERRED]
-  .agents/skills/hallmark/references/responsive.md → src/components/landing/MarginRails.tsx
-- `Nav · footer · hero structural slop` --references--> `clamp()`  [INFERRED]
-  .agents/skills/hallmark/references/slop-test.md → src/components/landing/MarginRails.tsx
-- `Hero space discipline` --references--> `clamp()`  [INFERRED]
-  .claude/skills/hallmark/references/hero-enrichment.md → src/components/landing/MarginRails.tsx
-- `Fluid scaling` --references--> `clamp()`  [INFERRED]
-  .claude/skills/hallmark/references/responsive.md → src/components/landing/MarginRails.tsx
+- `Dropdown/Menu Navigation` --references--> `Tab`  [INFERRED]
+  .claude/skills/ui-styling/references/shadcn-accessibility.md → scripts/studio/print.ts
+- `Where to Hunt` --references--> `onClick()`  [INFERRED]
+  .agents/skills/find-animation-opportunities/SKILL.md → src/components/dashboard/EpicycleStage.tsx
+- `Where to Hunt` --references--> `onClick()`  [INFERRED]
+  .claude/skills/find-animation-opportunities/SKILL.md → src/components/dashboard/EpicycleStage.tsx
+- `emailRoutes()` --indirect_call--> `dispatch()`  [INFERRED]
+  api/[...path].mjs → server/routes/email.ts
+- `buildApp()` --indirect_call--> `problemsHandler()`  [INFERRED]
+  api/[...path].mjs → server/routes/content.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (483 total, 52 thin omitted)
+## Communities (465 total, 51 thin omitted)
 
 ### Community 0 - ".agents/skills/hallmark/references/component-cookbook.md"
 Cohesion: 0.02
-Nodes (48): C1 · Outlined chip, C2 · Inline form-as-CTA, C3 · Typographic link, C4 · Sticky bottom bar, F1 · Bento grid, F2 · Sticky-scroll stack, F3 · Tabular spec sheet, F4 · Step sequence (+40 more)
+Nodes (50): C1 · Outlined chip, C2 · Inline form-as-CTA, C3 · Typographic link, C4 · Sticky bottom bar, F1 · Bento grid, F2 · Sticky-scroll stack, F3 · Tabular spec sheet, F4 · Step sequence (+42 more)
 
 ### Community 1 - ".claude/skills/hallmark/references/component-cookbook.md"
 Cohesion: 0.02
 Nodes (48): C1 · Outlined chip, C2 · Inline form-as-CTA, C3 · Typographic link, C4 · Sticky bottom bar, F1 · Bento grid, F2 · Sticky-scroll stack, F3 · Tabular spec sheet, F4 · Step sequence (+40 more)
 
 ### Community 2 - "Inbox.tsx"
-Cohesion: 0.07
-Nodes (41): bucket(), clock(), conversationName(), dayKey(), dayLabel(), Filter, FILTERS, Headline() (+33 more)
+Cohesion: 0.05
+Nodes (62): redactSealed(), bucket(), clock(), conversationName(), dayKey(), dayLabel(), Filter, FILTERS (+54 more)
 
 ### Community 3 - "ShadcnInstaller"
 Cohesion: 0.05
 Nodes (3): main(), ShadcnInstaller, TestShadcnInstaller
 
-### Community 4 - "feed.ts"
-Cohesion: 0.08
-Nodes (42): save(), credit(), react(), remove(), submit(), confirmRemove(), Circles, useCircles() (+34 more)
+### Community 4 - "Reactions.tsx"
+Cohesion: 0.20
+Nodes (17): MarkGlyph(), STROKES, compactCount(), Helper, plural(), REACTION_META, topReactions(), MarkControl() (+9 more)
 
-### Community 5 - "weekly-arena.ts"
-Cohesion: 0.08
-Nodes (19): chosen, Draft, end, fps, gcd(), Ledger, opt, order (+11 more)
+### Community 5 - "generate.ts"
+Cohesion: 0.06
+Nodes (36): @supabase/supabase-js, count, dir, end, Entry, file, fresh, id (+28 more)
 
 ### Community 6 - "react"
-Cohesion: 0.06
-Nodes (52): lucide-react, motion, react, AchievementToast(), BADGE_ICONS, badgeIcon(), RadarChart(), RadarChartProps (+44 more)
+Cohesion: 0.05
+Nodes (63): lucide-react, motion, react, react-dom, RadarChartProps, RadarDatum, VelocityChartProps, VelocityDatum (+55 more)
 
 ### Community 7 - "gray"
-Cohesion: 0.05
-Nodes (53): $type, $value, $type, $value, $type, $value, $type, $value (+45 more)
+Cohesion: 0.08
+Nodes (27): $type, $value, $type, $value, $type, $value, $type, $value (+19 more)
 
 ### Community 8 - "Community.tsx"
-Cohesion: 0.07
-Nodes (50): composePost(), CircleHeader(), CircleList(), MemberRing(), StartCircleDialog(), Community(), CommunityFeed(), browse() (+42 more)
+Cohesion: 0.05
+Nodes (64): composePost(), parsePost(), CircleHeader(), CircleList(), MemberRing(), StartCircleDialog(), Community(), CommunityFeed() (+56 more)
 
 ### Community 9 - "EpicycleStage.tsx"
-Cohesion: 0.07
-Nodes (36): paintDial(), EpicycleStageProps, FIGURE_KEYS, makeGlow(), Phase, Spark, StageHooks, StageScene (+28 more)
+Cohesion: 0.06
+Nodes (45): createStage(), advance(), drawChain(), drawTrail(), trace(), paintDial(), setProgress(), show() (+37 more)
 
 ### Community 10 - "Opening.tsx"
-Cohesion: 0.06
-Nodes (47): afterChapters(), onChapterDemand(), waiting, whenChapters(), Band, GroundTones(), at(), band (+39 more)
+Cohesion: 0.09
+Nodes (33): afterChapters(), chaptersMounted(), onChapterDemand(), waiting, whenChapters(), Arrow(), BrandMark(), CHAPTERS (+25 more)
 
 ### Community 11 - "community-privacy-setup.sql"
 Cohesion: 0.05
@@ -551,8 +532,8 @@ Cohesion: 0.05
 Nodes (62): comment_likes_guard_update, comment_likes_notify, comment_likes_user_idx, comments_cascade_soft_delete, comments_guard_update, comments_notify_community, comments_notify_community_edit, comments_parent_idx (+54 more)
 
 ### Community 13 - "DeskSection.tsx"
-Cohesion: 0.10
-Nodes (35): demoUpTo(), Sheet(), at(), begin(), move(), loadPad(), ScratchPaper(), begin() (+27 more)
+Cohesion: 0.13
+Nodes (29): loadPad(), ScratchPaper(), begin(), download(), end(), move(), position(), ScratchPaperProps (+21 more)
 
 ### Community 14 - "Assets — sourcing canon for icons, logos, illustrations, photography, video"
 Cohesion: 0.05
@@ -567,40 +548,40 @@ Cohesion: 0.05
 Nodes (43): Arbitrary Values, Aspect Ratio, Background Colors, Border Color, Border Radius, Border Style, Border Width, Borders (+35 more)
 
 ### Community 17 - "RaceDay.tsx"
-Cohesion: 0.14
-Nodes (22): longDate(), RaceDay(), save(), readStored(), shortDate(), Vars, addDays(), attentionOrder() (+14 more)
+Cohesion: 0.12
+Nodes (28): longDate(), RaceDay(), save(), readStored(), shortDate(), Vars, day(), grouped() (+20 more)
 
 ### Community 18 - "MathText"
-Cohesion: 0.09
-Nodes (29): ArchiveProse(), Block, cells(), chunks(), displayMath(), parse(), choiceText(), Outcome (+21 more)
+Cohesion: 0.08
+Nodes (31): ArchiveProse(), Block, cells(), chunks(), displayMath(), parse(), choiceText(), Outcome (+23 more)
 
 ### Community 19 - "Dashboard.tsx"
-Cohesion: 0.06
-Nodes (48): Dashboard(), DashboardHero(), percent(), Words(), activeDays(), bestDay(), clampPercent(), dailyPoints() (+40 more)
+Cohesion: 0.08
+Nodes (39): Dashboard(), DashboardHero(), percent(), Words(), activeDays(), bestDay(), clampPercent(), dailyPoints() (+31 more)
 
 ### Community 20 - "Profile.tsx"
-Cohesion: 0.10
-Nodes (27): Compete(), ActivityGrid(), describe(), CORNER, dayOf(), formatDay(), grouped(), niceStep() (+19 more)
+Cohesion: 0.07
+Nodes (37): BADGE_ICONS, badgeIcon(), Compete(), ActivityGrid(), describe(), CORNER, dayOf(), EditDialog() (+29 more)
 
 ### Community 21 - ".agents/skills/hallmark/references/macrostructures.md"
-Cohesion: 0.04
-Nodes (28): 01 · Bento Grid, 02 · Long Document, 03 · Marquee Hero, 04 · Stat-Led, 05 · Workbench, 06 · Conversational FAQ, 07 · Manifesto, 08 · Photographic (+20 more)
+Cohesion: 0.05
+Nodes (23): 01 · Bento Grid, 02 · Long Document, 03 · Marquee Hero, 04 · Stat-Led, 05 · Workbench, 06 · Conversational FAQ, 07 · Manifesto, 08 · Photographic (+15 more)
 
 ### Community 22 - ".claude/skills/hallmark/references/macrostructures.md"
-Cohesion: 0.04
-Nodes (28): 01 · Bento Grid, 02 · Long Document, 03 · Marquee Hero, 04 · Stat-Led, 05 · Workbench, 06 · Conversational FAQ, 07 · Manifesto, 08 · Photographic (+20 more)
+Cohesion: 0.05
+Nodes (21): 01 · Bento Grid, 02 · Long Document, 03 · Marquee Hero, 04 · Stat-Led, 05 · Workbench, 06 · Conversational FAQ, 07 · Manifesto, 08 · Photographic (+13 more)
 
 ### Community 23 - "pipeline.ts"
-Cohesion: 0.08
-Nodes (35): RFC-9457, DOCUMENT_HEADERS, Env, fetch(), handleApi(), ServerApp, withDocumentHeaders(), BodyResult (+27 more)
+Cohesion: 0.10
+Nodes (27): RFC-9457, BodyResult, clientKey(), problem(), ProblemCode, ProblemDocument, appConfig, handleApiRequest (+19 more)
 
-### Community 24 - "Workspace.tsx"
-Cohesion: 0.09
-Nodes (37): AchievementToastProps, publicBase(), TabTransition(), ScreenSkeleton(), AITutorChat, Workspace(), fetchProblems(), goTo() (+29 more)
+### Community 24 - "studio.py"
+Cohesion: 0.12
+Nodes (7): aim(), area_light(), camera(), cli(), floor(), render_sequence(), resting_on_face()
 
-### Community 25 - "logo/core.py"
+### Community 25 - "cip/core.py"
 Cohesion: 0.06
-Nodes (12): BM25, detect_domain(), _load_csv(), search(), search_all(), _search_csv(), BM25, detect_domain() (+4 more)
+Nodes (13): BM25, detect_domain(), get_cip_brief(), _load_csv(), search(), search_all(), _search_csv(), BM25 (+5 more)
 
 ### Community 26 - "core-setup.sql"
 Cohesion: 0.07
@@ -608,15 +589,15 @@ Nodes (67): comment_likes_sync_count, comments_notify, comments_post_idx, commen
 
 ### Community 27 - "Settings.tsx"
 Cohesion: 0.06
-Nodes (43): ConfirmDialog(), ConfirmProps, DAYS, duration(), GOALS, GROUPS, hourLabel(), KEY_ROWS (+35 more)
+Nodes (31): save(), ConfirmDialog(), ConfirmProps, DAYS, duration(), GOALS, GROUPS, hourLabel() (+23 more)
 
 ### Community 28 - "json"
-Cohesion: 0.10
-Nodes (8): test_sync_parses_bundled_starter_template(), format_brief(), format_results(), main(), main(), _run(), test_flags_hardcoded_hex_sharing_line_with_token(), test_token_only_line_reports_no_violation()
+Cohesion: 0.12
+Nodes (5): test_sync_parses_bundled_starter_template(), main(), _run(), test_flags_hardcoded_hex_sharing_line_with_token(), test_token_only_line_reports_no_violation()
 
-### Community 29 - "PostComposer.tsx"
-Cohesion: 0.08
-Nodes (27): matches(), useMentions(), onKeyDown(), pick(), countHints(), insideMath(), pushRuns(), segmentBlocks() (+19 more)
+### Community 29 - ".claude/skills/hallmark/SKILL.md"
+Cohesion: 0.19
+Nodes (4): H7 · Demo Video — Clipped-by-viewport-edge, H9 · Custom Illustration Centerpiece, Preview-block worked examples, `hallmark audit`
 
 ### Community 30 - "generate-icons.py"
 Cohesion: 0.10
@@ -624,11 +605,11 @@ Nodes (19): archive_figures(), bezier(), _blur(), check_sources(), draw_mark(), 
 
 ### Community 31 - "app.ts"
 Cohesion: 0.08
-Nodes (29): App, BuildAppOptions, BudgetDecision, claimAiCall(), readAiBudget(), AppConfig, DEV_ORIGINS, envSchema (+21 more)
+Nodes (28): App, BuildAppOptions, BudgetDecision, claimAiCall(), readAiBudget(), AppConfig, DEV_ORIGINS, envSchema (+20 more)
 
 ### Community 32 - "package.json"
 Cohesion: 0.07
-Nodes (36): config, devDependencies, autoprefixer@^10.4.21, @capacitor/cli@^8.4.2, @electric-sql/pglite@^0.5.4, tailwindcss@^4.1.14, tsx@^4.21.0, @types/express@^4.17.21 (+28 more)
+Nodes (29): config, devDependencies, autoprefixer@^10.4.21, @capacitor/cli@^8.4.2, @electric-sql/pglite@^0.5.4, tailwindcss@^4.1.14, tsx@^4.21.0, @types/express@^4.17.21 (+21 more)
 
 ### Community 33 - "Brand Guidelines v1.0"
 Cohesion: 0.05
@@ -639,12 +620,12 @@ Cohesion: 0.06
 Nodes (35): runs-on, steps, timeout-minutes, concurrency, cancel-in-progress, group, ANTIGRAVITY_PAIR_EXPIRES, ANTIGRAVITY_PAIR_ID (+27 more)
 
 ### Community 35 - "color"
-Cohesion: 0.11
-Nodes (19): $type, $value, background, foreground, muted-foreground, primary, primary-hover, secondary (+11 more)
+Cohesion: 0.05
+Nodes (37): $type, $value, background, destructive, destructive-foreground, foreground, muted, muted-foreground (+29 more)
 
 ### Community 36 - "ArenaStage.tsx"
 Cohesion: 0.10
-Nodes (35): ArenaStage(), ArenaStageProps, Cheer, clamp01(), easeInOut(), Glyph, makeSprite(), Palette (+27 more)
+Nodes (32): ArenaStage(), ArenaStageProps, Cheer, clamp01(), easeInOut(), Glyph, makeSprite(), Palette (+24 more)
 
 ### Community 37 - "Design"
 Cohesion: 0.06
@@ -656,31 +637,31 @@ Nodes (35): 1. Visual Communication First, 2. Minimal Text Integration, 3. Exper
 
 ### Community 39 - "dependencies"
 Cohesion: 0.06
-Nodes (31): dependencies, @capacitor/core@^8.4.2, @capacitor/ios@^8.4.2, @capacitor/local-notifications@^8.2.1, dotenv@^17.2.3, express@^4.21.2, @fontsource-variable/caveat@^5.3.0, @fontsource-variable/geist@^5.3.0 (+23 more)
+Nodes (47): dependencies, @capacitor/core@^8.4.2, @capacitor/ios@^8.4.2, @capacitor/local-notifications@^8.2.1, dotenv@^17.2.3, express@^4.21.2, @fontsource-variable/caveat@^5.3.0, @fontsource-variable/geist@^5.3.0 (+39 more)
 
-### Community 40 - "plan.ts"
-Cohesion: 0.13
-Nodes (28): AuthenticatedUser, BillingSettings, billingSettings(), chargedAmountMatches(), formEncode(), present(), StripeSubscription, SubscriptionRecord (+20 more)
+### Community 40 - "routes/billing.ts"
+Cohesion: 0.11
+Nodes (32): zod@^4.4.3, zod, AuthenticatedUser, BillingSettings, billingSettings(), chargedAmountMatches(), formEncode(), present() (+24 more)
 
 ### Community 41 - "CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION"
 Cohesion: 0.06
 Nodes (34): 10. DEVICE MOCKUP FRAME RULE, 11. ONBOARDING FLOW RULE, 12. FIRST SCREEN CLEANLINESS RULE, 13. SAFE AREA AND SYSTEM REGION RULE, 14. NAVIGATION RULE, 15. CLEAN LAYOUT RULE, 16. CREATIVE IMAGE DIRECTION RULE, 17. BACKGROUND TEXTURE AND SURFACE RULE (+26 more)
 
 ### Community 42 - "slide_search_core.py"
-Cohesion: 0.08
-Nodes (17): format_context(), format_result(), main(), BM25, calculate_pattern_break(), detect_domain(), get_background_config(), get_color_for_emotion() (+9 more)
+Cohesion: 0.11
+Nodes (16): format_context(), format_result(), main(), calculate_pattern_break(), detect_domain(), get_background_config(), get_color_for_emotion(), get_layout_for_goal() (+8 more)
 
 ### Community 43 - "CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION"
 Cohesion: 0.06
 Nodes (34): 10. DEVICE MOCKUP FRAME RULE, 11. ONBOARDING FLOW RULE, 12. FIRST SCREEN CLEANLINESS RULE, 13. SAFE AREA AND SYSTEM REGION RULE, 14. NAVIGATION RULE, 15. CLEAN LAYOUT RULE, 16. CREATIVE IMAGE DIRECTION RULE, 17. BACKGROUND TEXTURE AND SURFACE RULE (+26 more)
 
 ### Community 44 - "vitest"
-Cohesion: 0.08
-Nodes (8): argv, vitest, migrationsWithout(), read(), setup(), createTestDatabase(), MIGRATIONS_DIR, TestDatabase
+Cohesion: 0.07
+Nodes (9): vitest, KEEP, SOURCES, migrationsWithout(), read(), setup(), createTestDatabase(), MIGRATIONS_DIR (+1 more)
 
-### Community 45 - "ParticleField.tsx"
-Cohesion: 0.11
-Nodes (30): cache, Figure, figure(), FIGURE_NAMES, FIGURE_POINTS, fit(), shapes, COUNTS (+22 more)
+### Community 45 - "LandingChapters.tsx"
+Cohesion: 0.10
+Nodes (30): FAQS, FaqSection(), CountUp(), CountUpProps, EyebrowProps, fade(), grouped(), lineContainer (+22 more)
 
 ### Community 46 - "shareCard.ts"
 Cohesion: 0.17
@@ -688,7 +669,7 @@ Nodes (18): ShareCard(), save(), share(), ShareCardProps, toBlob(), CARD_FONTS, 
 
 ### Community 47 - "WorkspaceShell.tsx"
 Cohesion: 0.09
-Nodes (27): glide, isTyping(), PaletteEntry, Props, readDismissed(), THEMES, ThemeSwitch(), WorkspaceNotice (+19 more)
+Nodes (25): glide, isTyping(), PaletteEntry, Props, readDismissed(), THEMES, ThemeSwitch(), WorkspaceShell() (+17 more)
 
 ### Community 48 - "Theme — Lumen"
 Cohesion: 0.06
@@ -699,12 +680,12 @@ Cohesion: 0.06
 Nodes (15): ansi_ljust(), DesignSystemGenerator, _detect_page_type(), format_ascii_box(), format_markdown(), format_master_md(), format_page_override_md(), generate_design_system() (+7 more)
 
 ### Community 50 - "argparse"
-Cohesion: 0.08
-Nodes (17): generate_html(), get_deliverable_info(), get_image_base64(), main(), apply_color(), apply_viewbox_size(), extract_svgs(), generate_batch() (+9 more)
+Cohesion: 0.09
+Nodes (15): apply_color(), apply_viewbox_size(), extract_svgs(), generate_batch(), generate_icon(), generate_sizes(), load_env(), main() (+7 more)
 
 ### Community 51 - "spacing"
-Cohesion: 0.09
-Nodes (22): $type, $value, $type, $value, $type, $value, $type, $value (+14 more)
+Cohesion: 0.06
+Nodes (34): $type, $value, $type, $value, $type, $value, $type, $value (+26 more)
 
 ### Community 52 - "Theme — Lumen"
 Cohesion: 0.06
@@ -732,27 +713,27 @@ Nodes (32): 1. Mobile-First Design, 2. Consistent Breakpoint Usage, 3. Test at B
 
 ### Community 58 - "generatedProblems.ts"
 Cohesion: 0.11
-Nodes (33): algebra(), area(), buildGeneratedProblems(), catalan(), choices(), choose(), combinatorics(), CONTESTS (+25 more)
+Nodes (32): algebra(), area(), buildGeneratedProblems(), catalan(), choices(), choose(), combinatorics(), CONTESTS (+24 more)
 
 ### Community 59 - "PostCard.tsx"
-Cohesion: 0.08
-Nodes (57): parsePost(), CommentComposer, CommentItem(), link(), Comments(), ComposerProps, enterSends(), AttachmentTray() (+49 more)
+Cohesion: 0.06
+Nodes (81): CommentComposer, CommentItem(), link(), Comments(), CommentsProps, ComposerProps, enterSends(), AttachmentTray() (+73 more)
 
 ### Community 60 - "useAuth"
 Cohesion: 0.12
-Nodes (23): App(), IPhonePrototype, LearningApp(), MacBookPrototype, Workspace, BootVariant, bootVariant, liftBoot() (+15 more)
+Nodes (21): App(), IPhonePrototype, LearningApp(), MacBookPrototype, Workspace, BootVariant, bootVariant, liftBoot() (+13 more)
 
 ### Community 61 - "ArchiveHero.tsx"
-Cohesion: 0.08
-Nodes (24): ArchiveGalaxy(), drawStill(), GalaxyPick, GalaxyProps, readColor(), srgb(), ArchiveGalaxy, ArchiveHero() (+16 more)
+Cohesion: 0.09
+Nodes (21): ArchiveGalaxy(), drawStill(), GalaxyPick, GalaxyProps, readColor(), srgb(), ArchiveGalaxy, ArchiveHero() (+13 more)
 
 ### Community 62 - "Typography Specifications"
 Cohesion: 0.06
 Nodes (30): Accessibility, Base System, Best Practices, Clean & Modern, Common Font Pairings, Contrast Requirements, CSS Implementation, Editorial (+22 more)
 
 ### Community 63 - "ExamArchive.tsx"
-Cohesion: 0.14
-Nodes (25): filterPapers(), groupByDecade(), paperOrder(), papersInProgress(), SortOrder, StatusFilter, ExamArchive(), openPaper() (+17 more)
+Cohesion: 0.11
+Nodes (29): FAMILY_SLUG, groupByDecade(), paperOrder(), papersInProgress(), SortOrder, StatusFilter, ExamArchive(), openPaper() (+21 more)
 
 ### Community 64 - "Custom craft — how to hand-build hero artwork"
 Cohesion: 0.07
@@ -762,9 +743,9 @@ Nodes (30): A hand-built SVG with declarative animation, A worked example — th
 Cohesion: 0.07
 Nodes (30): A hand-built SVG with declarative animation, A worked example — the bakery loaf as a single div, Animation choices for SVG in 2026, Anti-patterns of CSS art, Anti-patterns of declarative animation, Anti-patterns of generated stills, Anti-patterns of hand-built SVG, Anti-patterns of Three.js / WebGL (+22 more)
 
-### Community 66 - "JourneyStack.tsx"
-Cohesion: 0.10
-Nodes (26): chaptersMounted(), ArenaVisual(), CHAT, JourneyStack(), JourneyStackProps, LearnVisual(), MINI_LEVEL, MINI_PATHS (+18 more)
+### Community 66 - "pencil"
+Cohesion: 0.18
+Nodes (13): apply_modifiers(), apply_transform(), assign(), balance(), brass(), die(), glass(), gold() (+5 more)
 
 ### Community 67 - "Custom theme — protocol"
 Cohesion: 0.07
@@ -787,8 +768,8 @@ Cohesion: 0.07
 Nodes (29): § A · The one follow-up question, B.1 · Anchor accent first, B.2 · Paper, B.3 · Ink, B.4 · Supporting greys, B.5 · Focus, B.6 · Accent-ink (overlay text colour on accent), B.7 · Verification (+21 more)
 
 ### Community 72 - "shadcn/ui Accessibility Patterns"
-Cohesion: 0.07
-Nodes (28): Accordion, Alert, ARIA Labels, Checkbox and Radio, Color Contrast, Command Palette Navigation, Component-Specific Patterns, Dialog/Modal Navigation (+20 more)
+Cohesion: 0.06
+Nodes (29): Accordion, Alert, ARIA Labels, Checkbox and Radio, Color Contrast, Command Palette Navigation, Component-Specific Patterns, Dialog/Modal Navigation (+21 more)
 
 ### Community 73 - "with"
 Cohesion: 0.07
@@ -808,15 +789,15 @@ Nodes (28): 0. Pre-flight scan, 1. Design-context gate, 2.5. Check project memor
 
 ### Community 77 - "plan.ts"
 Cohesion: 0.09
-Nodes (40): ACTIVE_STATUSES, dollars(), Entitlement, hasEntitlement(), monthlyEquivalent(), Plan, PLAN_ORDER, PlanFeature (+32 more)
+Nodes (39): ACTIVE_STATUSES, dollars(), Entitlement, hasEntitlement(), monthlyEquivalent(), Plan, PLAN_ORDER, PlanFeature (+31 more)
 
 ### Community 78 - "Topic"
-Cohesion: 0.10
-Nodes (26): Topic, UserStats, VelocityChart(), DashboardHeroProps, Focus, DashboardProps, RaceDayProps, LearnProps (+18 more)
+Cohesion: 0.08
+Nodes (35): AIRecommendation, AnswerMode, Contest, LeaderboardEntry, Level, SmartFeedback, Topic, UserStats (+27 more)
 
-### Community 79 - "Opening.tsx"
-Cohesion: 0.09
-Nodes (40): DeskSection(), FAQS, FaqSection(), FinalStage(), FinalStageProps, PathCard(), PathCardProps, Arrow() (+32 more)
+### Community 79 - "TopicsStudio.tsx"
+Cohesion: 0.36
+Nodes (9): useFinePointer(), Head(), Picture(), Pinned(), Problem(), Stacked(), TopicsStudio(), useIsDesktop() (+1 more)
 
 ### Community 80 - "auth.users"
 Cohesion: 0.09
@@ -830,9 +811,9 @@ Nodes (27): Accessibility ground truth, Button press, Command palette navigation
 Cohesion: 0.07
 Nodes (25): Aggressive Escalation Triggers, Guidelines, Operating Posture, Part 1 — Findings table (REQUIRED), Part 2 — Verdict (REQUIRED), Remedial Preference Hierarchy, Required Output Format, Reviewing Animations (+17 more)
 
-### Community 83 - "data.ts"
-Cohesion: 0.10
-Nodes (29): buildApp(), emailRoutes(), buildApp(), emailRoutes(), buildApp(), emailRoutes(), buildApp(), emailRoutes() (+21 more)
+### Community 83 - "color"
+Cohesion: 0.12
+Nodes (26): $type, $value, $type, $value, $type, $value, 500, 600 (+18 more)
 
 ### Community 84 - "Recipes"
 Cohesion: 0.07
@@ -850,9 +831,9 @@ Nodes (26): jobs, lint, setup, test, needs, runs-on, steps, name (+18 more)
 Cohesion: 0.13
 Nodes (16): ago(), buildCleanupSql(), buildSeedSql(), catalogIds(), chunked(), engagement(), pickReaction(), quote() (+8 more)
 
-### Community 88 - "DeskSection.tsx"
-Cohesion: 0.18
-Nodes (12): A, addDays(), B, C, CountdownCard(), DEMO, DEMO_POINTS, FOOT (+4 more)
+### Community 88 - "TopicsStudio.tsx"
+Cohesion: 0.16
+Nodes (19): FrameSequenceProps, Still(), StillProps, stillUrl(), Ball(), ballAt(), BEATS, HowItWorks() (+11 more)
 
 ### Community 89 - "cip/generate.py"
 Cohesion: 0.19
@@ -879,20 +860,20 @@ Cohesion: 0.08
 Nodes (26): After the file is written, Emitting a `design.md` from `study`, Image-mode template, Junk-or-blocked detection, Limits and disclaimers, Refusal — when not to study, Remote URL safety, Source mode — image or URL (+18 more)
 
 ### Community 95 - "model.ts"
-Cohesion: 0.06
-Nodes (50): CODE_SOURCE, hiddenRanges(), HINT_SOURCE, KIND_TAGS, MATH_SOURCE, ParsedPost, POST_KINDS, PostKind (+42 more)
+Cohesion: 0.05
+Nodes (58): CODE_SOURCE, hiddenRanges(), HINT_SOURCE, KIND_TAGS, MATH_SOURCE, ParsedPost, POST_KINDS, PostKind (+50 more)
 
-### Community 96 - "generate.ts"
-Cohesion: 0.08
-Nodes (22): count, dir, end, Entry, file, fresh, id, lastUsed (+14 more)
+### Community 96 - "tutor.ts"
+Cohesion: 0.18
+Nodes (19): connectedModel(), readStoredGeminiKey(), chatKey(), COACHING_STYLES, CoachingStyle, forgetAllChats(), keyState(), read() (+11 more)
 
 ### Community 97 - "routes/email.ts"
 Cohesion: 0.15
-Nodes (23): adminClient(), ClaimedEmail, clip(), createMailer(), escape(), failure(), layout(), Mailer (+15 more)
+Nodes (22): ClaimedEmail, clip(), createMailer(), escape(), failure(), layout(), Mailer, MailSettings (+14 more)
 
-### Community 98 - "Media.tsx"
-Cohesion: 0.20
-Nodes (16): react-dom, Attachment, Lightbox(), useAttachments(), canvasBlob(), EXTENSIONS, fitWithin(), MAX_COMMENT_IMAGES (+8 more)
+### Community 98 - "scripts/core.py"
+Cohesion: 0.13
+Nodes (6): BM25, detect_domain(), _load_csv(), search(), _search_csv(), search_stack()
 
 ### Community 99 - "Color Palette Management"
 Cohesion: 0.08
@@ -910,25 +891,25 @@ Nodes (24): Accessibility, Accessibility Requirements, ARIA States, Color Contra
 Cohesion: 0.08
 Nodes (24): Accessibility Patterns, Alternative: Tailwind-Only Setup, Best Practices, Common Patterns, Component Layer: shadcn/ui, Component Library Guide, Component + Styling Setup, Core Stack (+16 more)
 
-### Community 103 - "email-delivery-setup.sql"
-Cohesion: 0.29
-Nodes (11): email_outbox_kick, email_outbox_notification_key, email_outbox_pending_idx, email_outbox_post_key, notifications_enqueue_email, posts_enqueue_email, public.email_outbox, public.email_recipient_ok() (+3 more)
+### Community 103 - "weekly-arena.ts"
+Cohesion: 0.08
+Nodes (19): chosen, Draft, end, fps, gcd(), Ledger, opt, order (+11 more)
 
 ### Community 104 - "AuthContext.tsx"
-Cohesion: 0.10
-Nodes (20): AuthContext, AuthContextValue, AuthProvider(), AuthResult, AuthStatus, friendlyAuthError(), sessionMayExist(), deriveSignupUsername() (+12 more)
+Cohesion: 0.09
+Nodes (23): AuthContext, AuthContextValue, AuthProvider(), AuthResult, AuthStatus, friendlyAuthError(), sessionMayExist(), deriveSignupUsername() (+15 more)
 
 ### Community 105 - "Animation Audit Playbook"
 Cohesion: 0.09
 Nodes (21): 1. Purpose & frequency, 2. Easing & duration, 3. Physicality & origin, 4. Interruptibility, 5. Performance, 6. Accessibility, 7. Cohesion & tokens, 8. Missed opportunities (+13 more)
 
 ### Community 106 - "event.mjs"
-Cohesion: 0.11
-Nodes (20): choices(), compareAnswer(), createModelClient(), drainOutbox(), evict(), fetch(), gradeAnswer(), hiddenRanges() (+12 more)
+Cohesion: 0.12
+Nodes (12): choices(), compareAnswer(), createModelClient(), emailRoutes(), evict(), fetch(), gradeAnswer(), increment() (+4 more)
 
 ### Community 107 - "[...path].mjs"
 Cohesion: 0.11
-Nodes (20): choices(), compareAnswer(), createModelClient(), drainOutbox(), evict(), fetch(), gradeAnswer(), hiddenRanges() (+12 more)
+Nodes (19): choices(), compareAnswer(), drainOutbox(), evict(), fetch(), gradeAnswer(), hiddenRanges(), increment() (+11 more)
 
 ### Community 108 - "Workflow"
 Cohesion: 0.08
@@ -959,12 +940,12 @@ Cohesion: 0.09
 Nodes (20): 1. Database, 2. Stripe, 3. Server environment, 4. Check it, Turning checkout on, What happens to everyone when checkout turns on, Before charging anyone, Business model (+12 more)
 
 ### Community 115 - "offline.ts"
-Cohesion: 0.10
-Nodes (21): compareAnswer(), ConnectivityDeps, ConnectivityMonitor, createConnectivityMonitor(), check(), clear(), schedule(), OFFLINE_GRACE_MS (+13 more)
+Cohesion: 0.14
+Nodes (11): ConnectivityDeps, ConnectivityMonitor, createConnectivityMonitor(), check(), clear(), schedule(), OFFLINE_GRACE_MS, OFFLINE_RECHECK_MS (+3 more)
 
 ### Community 116 - "action.mjs"
-Cohesion: 0.11
-Nodes (20): choices(), compareAnswer(), createModelClient(), drainOutbox(), evict(), fetch(), gradeAnswer(), hiddenRanges() (+12 more)
+Cohesion: 0.12
+Nodes (12): choices(), compareAnswer(), createModelClient(), emailRoutes(), evict(), fetch(), gradeAnswer(), increment() (+4 more)
 
 ### Community 117 - "dispatch.mjs"
 Cohesion: 0.11
@@ -974,13 +955,13 @@ Nodes (20): choices(), compareAnswer(), createModelClient(), drainOutbox(), evic
 Cohesion: 0.13
 Nodes (11): _e(), generate_chart_slide(), generate_cta_slide(), generate_deck(), generate_metrics_slide(), generate_problem_slide(), generate_solution_slide(), generate_testimonial_slide() (+3 more)
 
-### Community 119 - "card"
-Cohesion: 0.20
-Nodes (12): $type, $value, bg, bg, padding, shadow, card, bg (+4 more)
+### Community 119 - "input"
+Cohesion: 0.18
+Nodes (13): $type, $value, border, padding, shadow, border, component, card (+5 more)
 
 ### Community 120 - "radius"
-Cohesion: 0.19
-Nodes (14): $type, $value, $type, $value, $type, $value, primitive, radius (+6 more)
+Cohesion: 0.10
+Nodes (28): $type, $value, lg, sm, $type, $value, $type, $value (+20 more)
 
 ### Community 121 - "Apple Design"
 Cohesion: 0.10
@@ -995,8 +976,8 @@ Cohesion: 0.10
 Nodes (20): 10. Gesture design details (the "feel" checklist), 11. Frame-level smoothness, 12. Materials & depth — translucency conveys hierarchy, 13. Multimodal feedback — motion + sound + haptics, 14. Reduced motion & accessibility, 15. Typography — optical sizing, tracking, leading, 16. Design foundations — the eight principles, 17. Process (+12 more)
 
 ### Community 124 - "fontSize"
-Cohesion: 0.12
-Nodes (16): $type, $value, $type, $value, $type, $value, $type, $value (+8 more)
+Cohesion: 0.11
+Nodes (20): $type, $value, $type, $value, $type, $value, $type, $value (+12 more)
 
 ### Community 125 - "Interaction and states"
 Cohesion: 0.10
@@ -1007,12 +988,12 @@ Cohesion: 0.11
 Nodes (20): needs, runs-on, steps, jobs, build, setup, name, on (+12 more)
 
 ### Community 127 - "identities.mjs"
-Cohesion: 0.10
-Nodes (26): alive(), daemonPort(), freePort(), [id, cmd, ...args], portFile, send(), start(), ADMIN_DUTIES (+18 more)
+Cohesion: 0.11
+Nodes (25): ADMIN_DUTIES, FOCUS, FOCUS_PLAN, fold(), LEVELS, main(), MIX, password() (+17 more)
 
-### Community 128 - "TopicBoards.tsx"
-Cohesion: 0.16
-Nodes (21): AlgebraBoard(), Board(), BoardProps, CombinatoricsBoard(), Dot(), GeometryBoard(), LEAVES, letters (+13 more)
+### Community 128 - "Media.tsx"
+Cohesion: 0.12
+Nodes (27): Attachment, Lightbox(), useAttachments(), AVATAR_EDGE, avatarPathFromUrl(), AvatarResult, canvasBlob(), clearAvatar() (+19 more)
 
 ### Community 129 - "Major (looks AI-generated)"
 Cohesion: 0.10
@@ -1071,20 +1052,20 @@ Cohesion: 0.11
 Nodes (18): 1. Wordmark (Logotype), 2. Lettermark (Monogram), 3. Pictorial Mark (Brand Mark), 4. Abstract Mark, 5. Mascot, 6. Emblem, 7. Combination Mark, Aesthetic Styles (+10 more)
 
 ### Community 144 - "fetch-background.py"
-Cohesion: 0.16
-Nodes (9): generate_css_for_background(), get_background_image(), get_curated_images(), get_overlay_css(), get_pexels_search_url(), load_backgrounds_config(), load_brand_colors(), main() (+1 more)
+Cohesion: 0.11
+Nodes (11): format_output(), generate_design_brief(), generate_css_for_background(), get_background_image(), get_curated_images(), get_overlay_css(), get_pexels_search_url(), load_backgrounds_config() (+3 more)
 
 ### Community 145 - "button"
-Cohesion: 0.20
-Nodes (10): fg, font-size, hover-bg, button, $type, $value, $type, $value (+2 more)
+Cohesion: 0.08
+Nodes (32): $type, $value, bg, fg, font-size, hover-bg, padding-x, padding-y (+24 more)
 
 ### Community 146 - "fourier.ts"
-Cohesion: 0.17
-Nodes (13): days, timeline, buildMachine(), dft(), Figure, gcd(), koch(), machines (+5 more)
+Cohesion: 0.18
+Nodes (11): buildMachine(), dft(), Figure, gcd(), koch(), machines, Point, resample() (+3 more)
 
 ### Community 147 - "examArchive.ts"
 Cohesion: 0.13
-Nodes (18): katex, ARCHIVE_FAMILIES, ARCHIVE_PAPERS, ARCHIVE_SOURCES, ArchiveKind, archiveScore(), ArchiveSource, ArchiveTally (+10 more)
+Nodes (16): ARCHIVE_CONTESTS, ARCHIVE_FAMILIES, ARCHIVE_PAPERS, ARCHIVE_SOURCES, ArchiveKind, archiveScore(), ArchiveSource, ArchiveTally (+8 more)
 
 ### Community 148 - "Glossary"
 Cohesion: 0.11
@@ -1096,7 +1077,7 @@ Nodes (17): Austere, Banned opening lines (anti-patterns), Brutalist, Buttons, C
 
 ### Community 150 - "Slop test — 58 gates + pre-emit self-critique"
 Cohesion: 0.11
-Nodes (18): Contrast & readability, Diversification gates, Hero enrichment gates, Honest copy · no fabricated content, Implementation gates, Input-state gate, Layout-safety gates, Microinteractions (+10 more)
+Nodes (19): Contrast & readability, Diversification gates, Hero enrichment gates, Honest copy · no fabricated content, Implementation gates, Input-state gate, Layout-safety gates, Microinteractions (+11 more)
 
 ### Community 151 - "Agent Skill: Principal UI/UX Architect & Motion Choreographer (Awwwards-Tier)"
 Cohesion: 0.11
@@ -1107,8 +1088,8 @@ Cohesion: 0.21
 Nodes (13): arenaRoutes(), createChatHandler(), createEvaluateHandler(), createRecommendHandler(), fallbackTutorReply(), json(), loadProblemBank(), parseBody() (+5 more)
 
 ### Community 153 - "buildApp"
-Cohesion: 0.21
-Nodes (13): arenaRoutes(), createChatHandler(), createEvaluateHandler(), createRecommendHandler(), fallbackTutorReply(), json(), loadProblemBank(), parseBody() (+5 more)
+Cohesion: 0.18
+Nodes (16): arenaRoutes(), buildApp(), createChatHandler(), createEvaluateHandler(), createModelClient(), createRecommendHandler(), emailRoutes(), fallbackTutorReply() (+8 more)
 
 ### Community 154 - "Glossary"
 Cohesion: 0.11
@@ -1136,7 +1117,7 @@ Nodes (17): Austere, Banned opening lines (anti-patterns), Brutalist, Buttons, C
 
 ### Community 160 - "Slop test — 58 gates + pre-emit self-critique"
 Cohesion: 0.11
-Nodes (18): Contrast & readability, Diversification gates, Hero enrichment gates, Honest copy · no fabricated content, Implementation gates, Input-state gate, Layout-safety gates, Microinteractions (+10 more)
+Nodes (19): Contrast & readability, Diversification gates, Hero enrichment gates, Honest copy · no fabricated content, Implementation gates, Input-state gate, Layout-safety gates, Microinteractions (+11 more)
 
 ### Community 161 - "Agent Skill: Principal UI/UX Architect & Motion Choreographer (Awwwards-Tier)"
 Cohesion: 0.11
@@ -1162,9 +1143,9 @@ Nodes (17): Aurora-blob background, Card-in-card, Critical (ships as slop), Defa
 Cohesion: 0.12
 Nodes (17): Banned defaults, Bans, Body text rules, Free body faces, Free display faces, Free mono / outlier faces, Headings rules, Hero headline sizing — match size to copy length (+9 more)
 
-### Community 167 - "database.types.ts"
-Cohesion: 0.10
-Nodes (28): CommentsProps, PostActions, FeedPage, FeedSchema, Reactor, flattenPresence(), presenceRoom(), PresenceState (+20 more)
+### Community 167 - "render-html.py"
+Cohesion: 0.13
+Nodes (7): generate_html(), get_deliverable_info(), get_image_base64(), main(), format_brief(), format_results(), main()
 
 ### Community 168 - "Critical (ships as slop)"
 Cohesion: 0.12
@@ -1178,9 +1159,9 @@ Nodes (17): Banned defaults, Bans, Body text rules, Free body faces, Free displa
 Cohesion: 0.13
 Nodes (16): dependencies, @faker-js/faker@^10.6.0, playwright@^1.56.1, description, engines, node, name, private (+8 more)
 
-### Community 171 - "geminiClient.ts"
-Cohesion: 0.13
-Nodes (26): looksOdd(), Phase, TutorConnect(), connect(), disconnect(), paste(), TutorConnectProps, cacheModel() (+18 more)
+### Community 171 - "TutorConnect.tsx"
+Cohesion: 0.23
+Nodes (12): looksOdd(), Phase, TutorConnect(), connect(), disconnect(), paste(), TutorConnectProps, maskKey() (+4 more)
 
 ### Community 172 - "Arena.tsx"
 Cohesion: 0.12
@@ -1203,20 +1184,20 @@ Cohesion: 0.12
 Nodes (15): 22 Art Direction Styles, Banner Sizes & Art Direction Styles Reference, Complete Banner Sizes, CTA Rules, Design Principles, Pinterest Research Queries, Print, Print Specs (+7 more)
 
 ### Community 177 - "AITutorChat.tsx"
-Cohesion: 0.12
-Nodes (20): AITutorChat(), retry(), run(), send(), startOver(), stop(), submit(), AITutorChatProps (+12 more)
+Cohesion: 0.14
+Nodes (18): AITutorChat(), retry(), run(), send(), startOver(), stop(), submit(), AITutorChatProps (+10 more)
 
 ### Community 179 - "daemon.mjs"
-Cohesion: 0.12
-Nodes (9): commands, events, [id, portArg, deviceArg = 'desktop'], lastActivity, log(), port, PROFILES, SIZES (+1 more)
+Cohesion: 0.11
+Nodes (11): commands, events, [id, portArg, deviceArg = 'desktop'], lastActivity, log(), port, PROFILES, SIZES (+3 more)
 
 ### Community 180 - "Topic"
-Cohesion: 0.08
-Nodes (31): AIRecommendation, CompetitionLevel, Level, SmartFeedback, SaveError, Attempt, CATALOG_PAGE, CatalogStatus (+23 more)
+Cohesion: 0.07
+Nodes (31): CompetitionLevel, RadarChart(), VelocityChart(), Attempt, CATALOG_PAGE, CatalogStatus, CatalogView, glide (+23 more)
 
 ### Community 181 - "lobbyModel.test.ts"
 Cohesion: 0.12
-Nodes (29): Arena, ArenaAnswer, ArenaView, ArenaHero(), ArenaHeroProps, Countdown(), Digit(), findTicket() (+21 more)
+Nodes (22): Arena, ArenaAnswer, ArenaView, ArenaHeroProps, Countdown, Crest, CREST_HUES, crestFor() (+14 more)
 
 ### Community 182 - "buildGeneratedProblems"
 Cohesion: 0.22
@@ -1250,7 +1231,7 @@ Nodes (14): AIDA (Attention-Interest-Desire-Action), Before-After-Bridge, Contra
 Cohesion: 0.11
 Nodes (36): comment_likes_sync_count, comments_post_idx, comments_sync_post_count, comments_touch_updated_at, communities_slug_key, community_members_sync_count, community_members_user_idx, follows_sync_counts (+28 more)
 
-### Community 190 - "20261103000100_email_delivery.sql"
+### Community 190 - "email-delivery-setup.sql"
 Cohesion: 0.29
 Nodes (11): email_outbox_kick, email_outbox_notification_key, email_outbox_pending_idx, email_outbox_post_key, notifications_enqueue_email, posts_enqueue_email, public.email_outbox, public.email_recipient_ok() (+3 more)
 
@@ -1339,8 +1320,8 @@ Cohesion: 0.14
 Nodes (14): scripts, build, build:cloudflare, build:vercel, clean, deploy:cloudflare, dev, icons (+6 more)
 
 ### Community 213 - "Hero enrichment — when, what, and how much"
-Cohesion: 0.15
-Nodes (13): Animation discipline (hero specifically), Common mistakes — and the fixes, Eyeball or ask — the decision protocol, Hero enrichment — when, what, and how much, Hero shape polish — patterns beyond enrichment, HP1 · Vertical-rail title, HP2 · Marquee-overflow, HP3 · Cursor-spotlight (+5 more)
+Cohesion: 0.09
+Nodes (23): Animation discipline (hero specifically), Common mistakes — and the fixes, E1 · Demo Video — Clipped-by-viewport-edge, E2 · Demo Video — Full-bleed muted loop with ghost overlay, E3 · Mock App Screenshot — Browser-framed split, E4 · Mock App Screenshot — Floating no-frame, E5 · Custom Illustration Centerpiece, E6 · Animated Loop — pure CSS / SVG / Motion (+15 more)
 
 ### Community 214 - "The six axes"
 Cohesion: 0.15
@@ -1367,8 +1348,8 @@ Cohesion: 0.15
 Nodes (12): Categories, Dark Mode, File Organization, Layer 1: Primitive Tokens, Layer 2: Semantic Tokens, Layer 3: Component Tokens, Layer Overview, Migration from Flat Tokens (+4 more)
 
 ### Community 220 - "Hero enrichment — when, what, and how much"
-Cohesion: 0.15
-Nodes (13): Animation discipline (hero specifically), Common mistakes — and the fixes, Eyeball or ask — the decision protocol, Hero enrichment — when, what, and how much, Hero shape polish — patterns beyond enrichment, HP1 · Vertical-rail title, HP2 · Marquee-overflow, HP3 · Cursor-spotlight (+5 more)
+Cohesion: 0.09
+Nodes (23): Animation discipline (hero specifically), Common mistakes — and the fixes, E1 · Demo Video — Clipped-by-viewport-edge, E2 · Demo Video — Full-bleed muted loop with ghost overlay, E3 · Mock App Screenshot — Browser-framed split, E4 · Mock App Screenshot — Floating no-frame, E5 · Custom Illustration Centerpiece, E6 · Animated Loop — pure CSS / SVG / Motion (+15 more)
 
 ### Community 221 - "The six axes"
 Cohesion: 0.15
@@ -1383,20 +1364,20 @@ Cohesion: 0.15
 Nodes (12): jobs, setup, name, on, workflow_dispatch, runs-on, steps, uses (+4 more)
 
 ### Community 225 - "WelcomeScreen.tsx"
-Cohesion: 0.15
-Nodes (17): Reveal(), BANK, DOMAINS, GRAPH, GRAPH_NODES, GraphNode, SELF_ORIGIN, Domain (+9 more)
+Cohesion: 0.12
+Nodes (21): EngineRun, Reveal(), BANK, DOMAINS, GRAPH, GRAPH_NODES, GraphNode, SELF_ORIGIN (+13 more)
 
 ### Community 226 - "ai.ts"
-Cohesion: 0.07
-Nodes (40): @google/genai@^2.4.0, zod@^4.4.3, @google/genai, zod, buildApp(), parseJsonReply(), AiRouteDependencies, createChatHandler() (+32 more)
+Cohesion: 0.09
+Nodes (34): recordAttempt(), findProblem(), parseJsonReply(), Handler, AiRouteDependencies, createChatHandler(), createEvaluateHandler(), createRecommendHandler() (+26 more)
 
 ### Community 227 - "prototype-data.ts"
 Cohesion: 0.17
 Nodes (9): activeStreak(), DEFAULT_PROFILE, ids, localDay(), PrototypeProfile, PrototypeQuestion, QUESTIONS, Topic (+1 more)
 
 ### Community 228 - "Responsive"
-Cohesion: 0.17
-Nodes (12): Bans, Breakpoints, Clickable text — never wraps, Images, Internationalisation, Mobile — non-negotiable, Pointer and hover queries, Principles (+4 more)
+Cohesion: 0.15
+Nodes (13): Bans, Breakpoints, Clickable text — never wraps, Fluid scaling, Images, Internationalisation, Mobile — non-negotiable, Pointer and hover queries (+5 more)
 
 ### Community 229 - "Primitive Tokens"
 Cohesion: 0.17
@@ -1407,12 +1388,12 @@ Cohesion: 0.24
 Nodes (11): extensions, formatReport(), fs, getFiles(), main(), parseArgs(), path, patterns (+3 more)
 
 ### Community 231 - "design-tokens-starter.json"
-Cohesion: 0.15
-Nodes (12): component, $type, $value, dark, semantic, $schema, $type, $value (+4 more)
+Cohesion: 0.17
+Nodes (11): $type, $value, dark, semantic, $schema, $type, $value, semantic (+3 more)
 
 ### Community 232 - "Responsive"
-Cohesion: 0.17
-Nodes (12): Bans, Breakpoints, Clickable text — never wraps, Images, Internationalisation, Mobile — non-negotiable, Pointer and hover queries, Principles (+4 more)
+Cohesion: 0.15
+Nodes (13): Bans, Breakpoints, Clickable text — never wraps, Fluid scaling, Images, Internationalisation, Mobile — non-negotiable, Pointer and hover queries (+5 more)
 
 ### Community 233 - "report/build.mjs"
 Cohesion: 0.29
@@ -1442,9 +1423,9 @@ Nodes (10): Genre — playful, Nav and footer voice, Reference register, Stamp s
 Cohesion: 0.18
 Nodes (11): Anti-patterns, Categories, Decoration, Empty state, Generation pipeline (out-of-band, one-time), Imagery kit — curated abstract assets, hosted, ready, Layered hero composition (the masterclass move), Manifest (placeholder until generation pass ships) (+3 more)
 
-### Community 240 - "LandingChapters.tsx"
-Cohesion: 0.23
-Nodes (11): certainty(), beatAt(), BEATS, DOMAIN_TONE, EngineStory(), EngineStoryProps, RUG_LEVEL, smooth() (+3 more)
+### Community 240 - "20261103000100_email_delivery.sql"
+Cohesion: 0.29
+Nodes (11): email_outbox_kick, email_outbox_notification_key, email_outbox_pending_idx, email_outbox_post_key, notifications_enqueue_email, posts_enqueue_email, public.email_outbox, public.email_recipient_ok() (+3 more)
 
 ### Community 241 - "adminRoutes"
 Cohesion: 0.20
@@ -1507,8 +1488,8 @@ Cohesion: 0.18
 Nodes (10): Bold Dynamic, CIP Design Style Guide, Classic Traditional, Color Psychology, Corporate Minimal, Fresh Modern, Luxury Premium, Modern Tech (+2 more)
 
 ### Community 256 - "embed-tokens.cjs"
-Cohesion: 0.18
-Nodes (8): args, fs, minimal, MINIMAL_TOKENS, path, projectRoot, tokensPath, wrapStyle
+Cohesion: 0.11
+Nodes (13): args, fs, minimal, MINIMAL_TOKENS, path, projectRoot, tokensPath, wrapStyle (+5 more)
 
 ### Community 257 - "primitive"
 Cohesion: 0.20
@@ -1538,9 +1519,9 @@ Nodes (11): Anti-patterns, Categories, Decoration, Empty state, Generation pipel
 Cohesion: 0.18
 Nodes (11): 10. Charts & Data (LOW), 1. Accessibility (CRITICAL), 2. Touch & Interaction (CRITICAL), 3. Performance (HIGH), 4. Style Selection (HIGH), 5. Layout & Responsive (HIGH), 6. Typography & Color (MEDIUM), 7. Animation (MEDIUM) (+3 more)
 
-### Community 265 - "main.tsx"
-Cohesion: 0.17
-Nodes (5): @vercel/analytics@^2.0.1, @vercel/speed-insights@^2.0.0, @vercel/analytics, @vercel/speed-insights, MotionProvider()
+### Community 265 - "reminders.ts"
+Cohesion: 0.28
+Nodes (13): handleToggleReminders(), disableReminders(), enableReminders(), localNotifications(), nextOccurrence(), PermissionState, permissionState(), reminderHour() (+5 more)
 
 ### Community 266 - "CORE DIRECTIVE: AWWWARDS-LEVEL DESIGN ENGINEERING"
 Cohesion: 0.20
@@ -1614,7 +1595,7 @@ Nodes (9): jobs, release, name, on, workflow_dispatch, runs-on, steps, run (+1 m
 Cohesion: 0.22
 Nodes (8): Accessibility, Design Engineering, Initial Response, prefers-reduced-motion, Review Checklist, Review Format (Required), Stagger Animations, Touch device hover states
 
-### Community 285 - "20261021000100_qa_cohort.sql"
+### Community 285 - "public"
 Cohesion: 0.09
 Nodes (32): public.is_conversation_participant(), public.remove_comment(), public.claim_email_outbox(), public.email_outbox_kick(), public.email_same_cohort(), public.kick_email_dispatch(), public.start_conversation(), cohort.comment_is_qa() (+24 more)
 
@@ -1642,13 +1623,13 @@ Nodes (11): checkRateLimit(), clientKey(), corsHeaders(), createApp(), evaluateO
 Cohesion: 0.22
 Nodes (11): checkRateLimit(), clientKey(), corsHeaders(), createApp(), evaluateOrigin(), isSameOrigin(), notFound(), originDeniedResponse() (+3 more)
 
-### Community 292 - "irt.ts"
-Cohesion: 0.20
-Nodes (20): simulatePlacement(), snapshot(), handleNextIrtQuestion(), buildLearningPath(), tierFor(), AbilityEstimate, estimateAbility(), estimateDomainAbility() (+12 more)
+### Community 292 - "engineRun.ts"
+Cohesion: 0.23
+Nodes (15): certainty(), ENGINE_RUN, EngineStep, SIMULATED_LEARNER, simulatePlacement(), snapshot(), TIER_BANDS, mulberry32() (+7 more)
 
-### Community 294 - "archiveModel.test.ts"
-Cohesion: 0.18
-Nodes (23): ALIASES, CoverStar, DecadeGroup, FamilySlug, haystack(), kindLine(), matchesQuery(), normalise() (+15 more)
+### Community 294 - "archiveModel.ts"
+Cohesion: 0.16
+Nodes (25): ALIASES, CoverStar, coverStars(), DecadeGroup, FamilySlug, filterPapers(), haystack(), kindLine() (+17 more)
 
 ### Community 295 - "Design Engineering"
 Cohesion: 0.22
@@ -1674,9 +1655,9 @@ Nodes (9): 11. COMPONENT EXECUTION GUIDELINES, 3D Cascading Card Deck, Diagonal 
 Cohesion: 0.22
 Nodes (9): 18. EXTRA CREATIVITY & IMPLEMENTATION EDGE, Composition variety check, Conversion focus, Cross-section contrast, CTA specificity, Cultural / tonal alignment, Data-viz restraint, Image variety inside one comp (+1 more)
 
-### Community 301 - "Reactions.tsx"
-Cohesion: 0.19
-Nodes (17): MarkGlyph(), STROKES, compactCount(), disambiguateTitles(), Helper, plural(), REACTION_META, topReactions() (+9 more)
+### Community 301 - "feed.ts"
+Cohesion: 0.10
+Nodes (33): save(), credit(), react(), remove(), submit(), closedAmong(), COMMENT_MAX_LENGTH, createComment() (+25 more)
 
 ### Community 302 - "Prerequisites"
 Cohesion: 0.22
@@ -1714,6 +1695,10 @@ Nodes (8): jobs, sync, name, on, workflow_dispatch, run, runs-on, steps
 Cohesion: 0.22
 Nodes (8): jobs, test, name, on, workflow_dispatch, run, runs-on, steps
 
+### Community 311 - "browser.mjs"
+Cohesion: 0.27
+Nodes (7): alive(), daemonPort(), freePort(), [id, cmd, ...args], portFile, send(), start()
+
 ### Community 312 - "createStage"
 Cohesion: 0.14
 Nodes (11): createStage(), clamp01(), cubic(), frame(), hinge(), place(), both(), film() (+3 more)
@@ -1723,7 +1708,7 @@ Cohesion: 0.25
 Nodes (8): Animate enter states with @starting-style, Buttons must feel responsive, Component Building Principles, Make popovers origin-aware, Never animate from scale(0), Tooltips: skip delay on subsequent hovers, Use blur to mask imperfect transitions, Use CSS transitions over keyframes for interruptible UI
 
 ### Community 314 - "design.md — opt-in portable design system"
-Cohesion: 0.20
+Cohesion: 0.25
 Nodes (8): After the file is written, CTA — surface the offer in the Step 5 preview, design.md — opt-in portable design system, Format (the tight version), Scope, Triggers (phrase-only — no new verb), Two emission paths (default vs study), Why opt-in (not auto-emit)
 
 ### Community 315 - "Export formats"
@@ -1739,7 +1724,7 @@ Cohesion: 0.25
 Nodes (8): Animate enter states with @starting-style, Buttons must feel responsive, Component Building Principles, Make popovers origin-aware, Never animate from scale(0), Tooltips: skip delay on subsequent hovers, Use blur to mask imperfect transitions, Use CSS transitions over keyframes for interruptible UI
 
 ### Community 318 - "design.md — opt-in portable design system"
-Cohesion: 0.20
+Cohesion: 0.25
 Nodes (8): After the file is written, CTA — surface the offer in the Step 5 preview, design.md — opt-in portable design system, Format (the tight version), Scope, Triggers (phrase-only — no new verb), Two emission paths (default vs study), Why opt-in (not auto-emit)
 
 ### Community 319 - "Export formats"
@@ -1762,21 +1747,21 @@ Nodes (6): esbuild@^0.25.0, esbuild, file, rules, source, entries
 Cohesion: 0.25
 Nodes (7): How to behave, How to drive the browser, {{id}}: {{displayName}}, live-site QA on {{baseUrl}}, What to hand in, Who you are, Your account, Your assignment: {{focusTitle}}
 
-### Community 327 - "cip/core.py"
-Cohesion: 0.11
-Nodes (7): BM25, detect_domain(), get_cip_brief(), _load_csv(), search(), search_all(), _search_csv()
+### Community 327 - "math"
+Cohesion: 0.12
+Nodes (7): pose(), pose(), ease(), place_camera(), pose(), combinatorics(), geometry()
 
-### Community 328 - "apiFetch"
+### Community 328 - "link_object"
 Cohesion: 0.18
-Nodes (17): action(), catalog(), describeSaveError(), Learn(), applyVerdict(), handleCloseWorkspace(), handleRevealSolution(), handleSelectProblem() (+9 more)
+Nodes (9): box(), cloth_strip(), convex(), desk_ribbon(), great_stellated(), hanging_ribbon(), icosahedron_points(), link_object() (+1 more)
 
 ### Community 329 - "Colour"
 Cohesion: 0.29
 Nodes (7): Bans, Colour, Contrast, Dark mode recipe, Palette construction, Principles, Use of the accent
 
-### Community 330 - "20260801000200_learning.sql"
-Cohesion: 0.35
-Nodes (10): problem_attempts_apply_stats, problem_attempts_first_solve_key, problem_attempts_problem_idx, problem_attempts_user_idx, public.apply_attempt_to_stats(), public.leaderboard_view, public.problem_attempts, public.skill_mastery (+2 more)
+### Community 330 - "ArenaHero.tsx"
+Cohesion: 0.33
+Nodes (10): ArenaHero(), Countdown(), Digit(), findTicket(), JOURNEY, Journey(), NextMatch(), TitleLine() (+2 more)
 
 ### Community 331 - "macbookStage.ts"
 Cohesion: 0.19
@@ -1793,6 +1778,10 @@ Nodes (7): 13. COLOR & MATERIAL RULES, Background Confidence Rule, Background-im
 ### Community 334 - "4. HERO MINIMALISM RULES"
 Cohesion: 0.29
 Nodes (7): 4. HERO MINIMALISM RULES, Absolute Hero Rules, Graphic Restraint, Headline Rule, Hero Composition Bias, Pre-output check, Typography Execution
+
+### Community 335 - "irt.ts"
+Cohesion: 0.27
+Nodes (11): handleNextIrtQuestion(), AbilityEstimate, estimateDomainAbility(), expectedVarianceReduction(), itemInformation(), probCorrect(), QUAD_NODES, QUAD_PRIOR (+3 more)
 
 ### Community 336 - "billingRoutes"
 Cohesion: 0.29
@@ -1826,9 +1815,9 @@ Nodes (6): Design principles, Frontend Design, Ground it in the subject, More on
 Cohesion: 0.29
 Nodes (7): Bans, Colour, Contrast, Dark mode recipe, Palette construction, Principles, Use of the accent
 
-### Community 344 - "Leaderboard.tsx"
-Cohesion: 0.21
-Nodes (11): Avatar(), curveThrough(), GhostPodium(), Leaderboard(), METALS, nameOf(), ordinalOf(), Podium() (+3 more)
+### Community 344 - "20260801000200_learning.sql"
+Cohesion: 0.35
+Nodes (10): problem_attempts_apply_stats, problem_attempts_first_solve_key, problem_attempts_problem_idx, problem_attempts_user_idx, public.apply_attempt_to_stats(), public.leaderboard_view, public.problem_attempts, public.skill_mastery (+2 more)
 
 ### Community 345 - "33. CATEGORY-SPECIFIC BIAS"
 Cohesion: 0.29
@@ -1862,9 +1851,9 @@ Nodes (6): Attempts and storage limits, Calibration work that remains, Current r
 Cohesion: 0.38
 Nodes (9): follows_following_idx, on_auth_user_created, profiles_created_at_idx, profiles_touch_updated_at, profiles_username_lower_key, public.follows, public.handle_new_user(), public.profiles (+1 more)
 
-### Community 354 - ".agents/skills/hallmark/SKILL.md"
-Cohesion: 0.20
-Nodes (4): H7 · Demo Video — Clipped-by-viewport-edge, H9 · Custom Illustration Centerpiece, Preview-block worked examples, `hallmark audit`
+### Community 354 - "print.ts"
+Cohesion: 0.12
+Nodes (16): asset(), Browser, { chromium }, escape(), leaves, out, page(), root (+8 more)
 
 ### Community 355 - "vercel.json"
 Cohesion: 0.29
@@ -2014,13 +2003,13 @@ Nodes (4): 12-section pack, 15. DEFAULT SITE PACKS, 4-section pack, 8-section pa
 Cohesion: 0.50
 Nodes (4): 20. EXAMPLE INTERPRETATIONS, Example 1, Example 2, Example 3
 
-### Community 392 - "padding-y"
-Cohesion: 0.67
-Nodes (4): padding-y, padding-y, $type, $value
+### Community 392 - "renderEmail"
+Cohesion: 0.25
+Nodes (9): drainOutbox(), hiddenRanges(), layout(), notificationHeadline(), notificationLink(), parsePost(), quotable(), redactSealed() (+1 more)
 
-### Community 393 - "ref_path"
-Cohesion: 0.22
-Nodes (7): @tailwindcss/vite@^4.1.14, vite@^6.2.3, @vitejs/plugin-react@^5.0.4, vite@^6.2.3, @tailwindcss/vite, vite, @vitejs/plugin-react
+### Community 393 - "PaperSession"
+Cohesion: 0.33
+Nodes (5): DigitsResponse(), PaperSession(), setAnswer(), setMark(), proofMarkKey()
 
 ### Community 394 - "Core Philosophy"
 Cohesion: 0.50
@@ -2062,185 +2051,109 @@ Nodes (3): Notes, Summary, Testing
 Cohesion: 0.50
 Nodes (3): graphify, Instructions for Claude, Weekly Arena routine (standing instruction from the repo owner)
 
-### Community 414 - "tutor.ts"
-Cohesion: 0.22
-Nodes (17): connectedModel(), readStoredGeminiKey(), chatKey(), CoachingStyle, forgetAllChats(), keyState(), read(), readChat() (+9 more)
-
-### Community 415 - "PlacementExperience.tsx"
-Cohesion: 0.23
-Nodes (8): BrandLogo(), PlacementExperience(), Props, IRTItem, recommendedSource(), ResponseRecord, ITEM_BANK, useSurfaceReveal()
-
-### Community 416 - "input"
-Cohesion: 0.29
-Nodes (8): padding-x, input, $type, $value, focus-ring, padding-x, $type, $value
-
-### Community 417 - ".claude/skills/hallmark/SKILL.md"
+### Community 415 - "WelcomeScreen"
 Cohesion: 0.20
-Nodes (4): H7 · Demo Video — Clipped-by-viewport-edge, H9 · Custom Illustration Centerpiece, Preview-block worked examples, `hallmark audit`
+Nodes (6): WelcomeScreen(), fetchLiveStats(), handleLoginSubmit(), handleRegisterSubmit(), renderLandingPage(), selectNextItem()
 
-### Community 419 - "$type"
-Cohesion: 0.60
-Nodes (5): $type, $value, border, border, border
+### Community 417 - "cloudflareEntry.ts"
+Cohesion: 0.16
+Nodes (19): buildApp(), buildApp(), emailRoutes(), buildApp(), buildApp(), DOCUMENT_HEADERS, Env, fetch() (+11 more)
 
-### Community 420 - "radius"
-Cohesion: 0.60
-Nodes (5): radius, radius, radius, $type, $value
+### Community 421 - "HowItWorks.tsx"
+Cohesion: 0.15
+Nodes (24): ARCHIVE_FIGURES, Eyebrow(), Magnetic(), ArchiveStudio(), framesAt(), FrameSequence(), draw(), schedule() (+16 more)
 
-### Community 421 - "ArchiveLadder.tsx"
-Cohesion: 0.17
-Nodes (13): ARCHIVE_CONTESTS, ARCHIVE_FIGURES, ArchiveFamilyFigure, ArchiveLadder(), GLYPHS, MarqueeRow(), MarqueeRowProps, STEP (+5 more)
+### Community 422 - "The landing page studio"
+Cohesion: 0.50
+Nodes (3): Re-rendering, The landing page studio, Where things are
 
-### Community 422 - "createStage"
-Cohesion: 0.20
-Nodes (10): createStage(), advance(), drawChain(), drawTrail(), trace(), setProgress(), show(), toScreen() (+2 more)
-
-### Community 423 - "lg"
-Cohesion: 0.60
-Nodes (5): lg, $type, $value, lg, lg
-
-### Community 424 - "sm"
-Cohesion: 0.60
-Nodes (5): sm, sm, sm, $type, $value
+### Community 423 - "Leaderboard.tsx"
+Cohesion: 0.21
+Nodes (11): Avatar(), curveThrough(), GhostPodium(), Leaderboard(), METALS, nameOf(), ordinalOf(), Podium() (+3 more)
 
 ### Community 425 - "community-seed.sql"
 Cohesion: 0.50
 Nodes (3): seed_comment, seed_post, seed_user
 
-### Community 426 - "xl"
-Cohesion: 0.67
-Nodes (4): xl, xl, $type, $value
+### Community 427 - "geminiClient.ts"
+Cohesion: 0.23
+Nodes (14): cacheModel(), describeError(), discoverModels(), GEMINI_KEY_STORAGE, GeminiKeyError, GeminiTurn, GenerateOptions, generateWithKey() (+6 more)
 
-### Community 427 - "none"
-Cohesion: 0.67
-Nodes (4): $type, $value, none, none
+### Community 428 - "Macrostructures"
+Cohesion: 0.29
+Nodes (7): Diversification rule (mandatory), Hero polish patterns, How to pick, Macrostructures, Nav and footer voice, SaaS page sequence, The 21 macrostructures — index
 
-### Community 428 - "16"
-Cohesion: 0.67
-Nodes (3): $type, $value, 16
+### Community 429 - "Macrostructures"
+Cohesion: 0.29
+Nodes (7): Diversification rule (mandatory), Hero polish patterns, How to pick, Macrostructures, Nav and footer voice, SaaS page sequence, The 21 macrostructures — index
 
-### Community 429 - "1"
-Cohesion: 0.67
-Nodes (3): $type, $value, 1
+### Community 431 - "offline.ts"
+Cohesion: 0.16
+Nodes (18): compareAnswer(), action(), catalog(), publicBase(), fetchArenaSchedule(), flushGradeQueue(), gradeLocally(), pendingGradeCount() (+10 more)
 
-### Community 430 - "destructive"
-Cohesion: 0.67
-Nodes (3): destructive, $type, $value
+### Community 432 - "account.ts"
+Cohesion: 0.20
+Nodes (13): downloadData(), clearLocalData(), DataExport, deleteMyAccount(), downloadJson(), exportableDeviceKeys(), exportMyData(), OWN_TABLES (+5 more)
 
-### Community 431 - "destructive-foreground"
-Cohesion: 0.67
-Nodes (3): destructive-foreground, $type, $value
+### Community 433 - "scanned_wood"
+Cohesion: 0.30
+Nodes (10): bsdf(), exam_sheet(), image(), link(), medal(), micro_bump(), node(), satin_material() (+2 more)
 
-### Community 432 - "muted"
-Cohesion: 0.67
-Nodes (3): muted, $type, $value
+### Community 434 - "Learn"
+Cohesion: 0.27
+Nodes (12): describeSaveError(), Learn(), applyVerdict(), handleCloseWorkspace(), handleRevealSolution(), handleSelectProblem(), handleSubmitAnswer(), hideProblem() (+4 more)
 
-### Community 433 - "primary-foreground"
-Cohesion: 0.67
-Nodes (3): primary-foreground, $type, $value
-
-### Community 434 - "ring"
-Cohesion: 0.67
-Nodes (3): ring, $type, $value
-
-### Community 435 - "secondary-foreground"
-Cohesion: 0.67
-Nodes (3): secondary-foreground, $type, $value
+### Community 435 - "renderEmail"
+Cohesion: 0.25
+Nodes (9): drainOutbox(), hiddenRanges(), layout(), notificationHeadline(), notificationLink(), parsePost(), quotable(), redactSealed() (+1 more)
 
 ### Community 436 - "config.ts"
-Cohesion: 0.25
-Nodes (10): checkCode(), hashCode(), mintAdminSession(), validAdminSession(), identityClient(), verifyAccessToken(), adminRoutes(), arenaSchema (+2 more)
-
-### Community 457 - "Eight enrichment archetypes"
-Cohesion: 0.22
-Nodes (9): E1 · Demo Video — Clipped-by-viewport-edge, E2 · Demo Video — Full-bleed muted loop with ghost overlay, E3 · Mock App Screenshot — Browser-framed split, E4 · Mock App Screenshot — Floating no-frame, E5 · Custom Illustration Centerpiece, E6 · Animated Loop — pure CSS / SVG / Motion, E7 · Abstract Background — subtle gradient + grain, E8 · Hero Photography — single tightly-cropped image (+1 more)
-
-### Community 458 - "Eight enrichment archetypes"
-Cohesion: 0.22
-Nodes (9): E1 · Demo Video — Clipped-by-viewport-edge, E2 · Demo Video — Full-bleed muted loop with ghost overlay, E3 · Mock App Screenshot — Browser-framed split, E4 · Mock App Screenshot — Floating no-frame, E5 · Custom Illustration Centerpiece, E6 · Animated Loop — pure CSS / SVG / Motion, E7 · Abstract Background — subtle gradient + grain, E8 · Hero Photography — single tightly-cropped image (+1 more)
-
-### Community 459 - "3"
-Cohesion: 0.67
-Nodes (3): $type, $value, 3
-
-### Community 460 - "8"
-Cohesion: 0.67
-Nodes (3): $type, $value, 8
+Cohesion: 0.24
+Nodes (12): checkCode(), hashCode(), mintAdminSession(), validAdminSession(), adminClient(), identityClient(), verifyAccessToken(), config() (+4 more)
 
 ### Community 461 - "Panel.tsx"
 Cohesion: 0.25
 Nodes (6): Elevation, ELEVATION, PanelProps, RADIUS, Tone, TONE
 
-### Community 462 - "avatar.ts"
-Cohesion: 0.22
-Nodes (11): PhotoDialog(), AVATAR_EDGE, avatarPathFromUrl(), canvasBlob(), clearAvatar(), croppedSquare(), removeOwnAvatar(), saveAvatar() (+3 more)
-
 ### Community 463 - "MacBookPrototype.tsx"
 Cohesion: 0.14
 Nodes (10): clock(), GATE, MacBookPrototype(), Phase, SCENES, SHOTS, SPECS, SCREEN_PX (+2 more)
 
-### Community 464 - "screens.ts"
-Cohesion: 0.22
-Nodes (10): lazyWithPreload(), Loader, Preloadable, whenIdle(), isScreen(), LIKELY_NEXT, openingTab(), preloadLikelyScreens() (+2 more)
+### Community 465 - "staircase"
+Cohesion: 0.14
+Nodes (14): asset(), assign_curve(), ceramic(), empty(), engraved_text(), parent(), prime_tiles(), protractor() (+6 more)
 
-### Community 465 - "NextAdventure.tsx"
-Cohesion: 0.26
-Nodes (10): Contest, LeaderboardEntry, WeeklyChallenge, CompeteProps, due(), NextAdventure(), NextAdventureProps, opens() (+2 more)
-
-### Community 466 - "clamp"
-Cohesion: 0.29
-Nodes (7): Hero space discipline, Fluid scaling, Nav · footer · hero structural slop, Hero space discipline, Fluid scaling, Nav · footer · hero structural slop, clamp()
-
-### Community 467 - "engineRun.ts"
-Cohesion: 0.33
-Nodes (9): ENGINE_RUN, EngineRun, EngineStep, SIMULATED_LEARNER, TIER_BANDS, ItemSource, PlacementDecision, TARGET_SEM (+1 more)
-
-### Community 468 - "WelcomeScreen"
-Cohesion: 0.22
-Nodes (5): WelcomeScreen(), fetchLiveStats(), handleLoginSubmit(), handleRegisterSubmit(), selectNextItem()
+### Community 468 - "PlacementExperience.tsx"
+Cohesion: 0.19
+Nodes (11): BrandLogo(), PlacementExperience(), Props, buildLearningPath(), tierFor(), IRTItem, recommendedSource(), ResponseRecord (+3 more)
 
 ### Community 469 - "BrandLogo.tsx"
 Cohesion: 0.42
 Nodes (5): MARK_DOT, MARK_PATH, MARK_STROKE, MARK_VIEWBOX, root
 
-### Community 470 - "UserAvatar"
-Cohesion: 0.28
-Nodes (7): EditDialog(), save(), DEFAULT_AVATAR_GREY, DefaultAvatar(), FigureAvatar(), FILL, UserAvatar()
-
-### Community 471 - "preflight.mjs"
-Cohesion: 0.39
-Nodes (7): OUT, argv, fail(), main(), pass(), rpc(), supabaseFromBundle()
-
-### Community 473 - "PaperSession"
-Cohesion: 0.33
-Nodes (5): DigitsResponse(), PaperSession(), setAnswer(), setMark(), proofMarkKey()
-
-### Community 475 - "PullToRefresh"
-Cohesion: 0.50
-Nodes (3): PullToRefresh(), atTop(), onPointerDown()
-
-### Community 479 - "TopicShape"
-Cohesion: 1.00
-Nodes (3): TopicShape(), at(), ring()
+### Community 475 - "Workspace.tsx"
+Cohesion: 0.08
+Nodes (33): AchievementToast(), AchievementToastProps, TabTransition(), PullToRefresh(), atTop(), onPointerDown(), ScreenSkeleton(), AITutorChat (+25 more)
 
 ## Knowledge Gaps
-- **4 isolated node(s):** `Capacitor`, `UIKit`, `RFC-9457`, `PackageDescription`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 4359 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **52 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **4 isolated node(s):** `UIKit`, `Capacitor`, `PackageDescription`, `RFC-9457`
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 4373 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **51 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `clamp()` connect `clamp` to `JourneyStack.tsx`?**
-  _High betweenness centrality (0.143) - this node is a cross-community bridge._
+- **Why does `react` connect `react` to `Media.tsx`, `Inbox.tsx`, `Reactions.tsx`, `generate.ts`, `Community.tsx`, `EpicycleStage.tsx`, `Opening.tsx`, `DeskSection.tsx`, `RaceDay.tsx`, `MathText`, `Dashboard.tsx`, `Profile.tsx`, `Settings.tsx`, `AdminWorkspace.tsx`, `ArenaStage.tsx`, `HowItWorks.tsx`, `archiveModel.ts`, `dependencies`, `Leaderboard.tsx`, `TutorConnect.tsx`, `Arena.tsx`, `LandingChapters.tsx`, `shareCard.ts`, `WorkspaceShell.tsx`, `ThemeContext.tsx`, `AITutorChat.tsx`, `offline.ts`, `feed.ts`, `Topic`, `lobbyModel.test.ts`, `PostCard.tsx`, `useAuth`, `ArchiveHero.tsx`, `ExamArchive.tsx`, `ArenaHero.tsx`, `plan.ts`, `Topic`, `TopicsStudio.tsx`, `MacBookPrototype.tsx`, `Panel.tsx`, `PlacementExperience.tsx`, `TopicsStudio.tsx`, `Workspace.tsx`, `model.ts`, `tutor.ts`, `WelcomeScreen.tsx`, `AuthContext.tsx`, `ChordPlayground.tsx`?**
+  _High betweenness centrality (0.044) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `TailwindConfigGenerator` (e.g. with `TestGeneratedConfigIsValidJs` and `TestTailwindConfigGenerator`) actually correct?**
   _`TailwindConfigGenerator` has 2 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `Capacitor`, `UIKit`, `RFC-9457` to the rest of the system?**
+- **What connects `UIKit`, `Capacitor`, `PackageDescription` to the rest of the system?**
   _4 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `.agents/skills/hallmark/references/component-cookbook.md` be split into smaller, more focused modules?**
-  _Cohesion score 0.020618556701030927 - nodes in this community are weakly interconnected._
-- **Why does `react` connect `react` to `TopicBoards.tsx`, `Inbox.tsx`, `feed.ts`, `Community.tsx`, `EpicycleStage.tsx`, `Opening.tsx`, `main.tsx`, `DeskSection.tsx`, `RaceDay.tsx`, `MathText`, `Dashboard.tsx`, `Profile.tsx`, `Workspace.tsx`, `Settings.tsx`, `PostComposer.tsx`, `tutor.ts`, `PlacementExperience.tsx`, `package.json`, `AdminWorkspace.tsx`, `ArenaStage.tsx`, `ArchiveLadder.tsx`, `archiveModel.test.ts`, `dependencies`, `database.types.ts`, `geminiClient.ts`, `Arena.tsx`, `Reactions.tsx`, `ParticleField.tsx`, `shareCard.ts`, `WorkspaceShell.tsx`, `AITutorChat.tsx`, `ThemeContext.tsx`, `Topic`, `lobbyModel.test.ts`, `PostCard.tsx`, `useAuth`, `ArchiveHero.tsx`, `ExamArchive.tsx`, `JourneyStack.tsx`, `plan.ts`, `Panel.tsx`, `Opening.tsx`, `MacBookPrototype.tsx`, `NextAdventure.tsx`, `screens.ts`, `data.ts`, `UserAvatar`, `DeskSection.tsx`, `Leaderboard.tsx`, `model.ts`, `WelcomeScreen.tsx`, `Media.tsx`, `AuthContext.tsx`, `ChordPlayground.tsx`, `LandingChapters.tsx`, `offline.ts`?**
-  _High betweenness centrality (0.102) - this node is a cross-community bridge._
+  _Cohesion score 0.019801980198019802 - nodes in this community are weakly interconnected._
+- **Why does `vitest` connect `vitest` to `Media.tsx`, `Inbox.tsx`, `generate.ts`, `Community.tsx`, `reminders.ts`, `DeskSection.tsx`, `RaceDay.tsx`, `Dashboard.tsx`, `examArchive.ts`, `pipeline.ts`, `app.ts`, `package.json`, `engineRun.ts`, `HowItWorks.tsx`, `dependencies`, `routes/billing.ts`, `TutorConnect.tsx`, `Arena.tsx`, `feed.ts`, `account.ts`, `config.ts`, `lobbyModel.test.ts`, `ExamArchive.tsx`, `Topic`, `PlacementExperience.tsx`, `BrandLogo.tsx`, `community-seed/build.mjs`, `figure.ts`, `model.ts`, `routes/email.ts`, `ai.ts`, `WelcomeScreen.tsx`, `AuthContext.tsx`, `ChordPlayground.tsx`, `offline.ts`?**
+  _High betweenness centrality (0.022) - this node is a cross-community bridge._
 - **Should `.claude/skills/hallmark/references/component-cookbook.md` be split into smaller, more focused modules?**
   _Cohesion score 0.020618556701030927 - nodes in this community are weakly interconnected._
-- **Why does `Hero enrichment — when, what, and how much` connect `Hero enrichment — when, what, and how much` to `.claude/skills/hallmark/SKILL.md`, `Eight enrichment archetypes`, `clamp`?**
-  _High betweenness centrality (0.043) - this node is a cross-community bridge._
+- **Why does `@supabase/supabase-js` connect `generate.ts` to `routes/email.ts`, `Inbox.tsx`, `dependencies`, `routes/billing.ts`, `AuthContext.tsx`, `event.mjs`, `[...path].mjs`, `Community.tsx`, `action.mjs`, `dispatch.mjs`, `config.ts`, `app.ts`?**
+  _High betweenness centrality (0.019) - this node is a cross-community bridge._

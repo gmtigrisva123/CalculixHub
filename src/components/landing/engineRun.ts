@@ -29,7 +29,7 @@ import {
   type ResponseRecord,
   type Tier,
 } from '../../domain/irt';
-import { mulberry32 } from './particleShapes';
+import { mulberry32 } from './random';
 
 export interface EngineStep {
   /** The item answered to reach this step; null for the prior. */

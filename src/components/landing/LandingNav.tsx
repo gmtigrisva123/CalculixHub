@@ -54,7 +54,8 @@ interface LandingNavProps {
 
 export default function LandingNav({ onSignIn, onRegister, chapters }: LandingNavProps) {
   const [hidden, setHidden] = useState(false);
-  const [tone, setTone] = useState<'ink' | 'paper'>('ink');
+  // The hero is paper, so the island starts in its paper glass.
+  const [tone, setTone] = useState<'ink' | 'paper'>('paper');
   const [active, setActive] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
   const [lifted, setLifted] = useState(false);
