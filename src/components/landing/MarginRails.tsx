@@ -49,7 +49,7 @@ const GRID_PERIOD = 110;
 const RULER_PERIOD = 50;
 
 const CHAPTERS: Chapter[] = [
-  { id: 'top', label: 'Opening', title: 'Stay with the question', fig: 'lorenz', figName: 'Lorenz attractor', note: 'never repeats, never gets lost' },
+  { id: 'top', label: 'Opening', title: 'At the edge', fig: 'lorenz', figName: 'Lorenz attractor', note: 'never repeats, never gets lost' },
   { id: 'idea', label: 'The idea', title: 'Just right', fig: 'bell', figName: 'A Gaussian bell', note: 'the sweet spot sits in the middle' },
   { id: 'engine', label: 'How it works', title: 'Finding your level', fig: 'hyperboloid', figName: 'Hyperboloid', note: 'straight lines, curved surface' },
   { id: 'playground', label: 'Try one', title: 'Two chords', fig: 'chords', figName: 'Circle & two chords', note: 'PA · PB = PC · PD' },

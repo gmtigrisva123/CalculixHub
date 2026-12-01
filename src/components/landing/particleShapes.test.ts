@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { flowLayout, lorenzPath, pathPoint } from './particleShapes';
+import { lorenzPath } from './particleShapes';
 
-describe('landing hero form', () => {
+describe('the Lorenz path', () => {
   it('traces the Lorenz attractor inside a bounded stage', () => {
     const path = lorenzPath(4000);
     expect(path.samples.every(Number.isFinite)).toBe(true);
@@ -23,25 +23,9 @@ describe('landing hero form', () => {
     expect(crossings).toBeGreaterThan(5);
   });
 
-  it('is deterministic, and interpolates between its samples', () => {
+  it('is deterministic', () => {
     const a = lorenzPath(500);
     const b = lorenzPath(500);
     expect(Array.from(a.samples)).toEqual(Array.from(b.samples));
-    const [x] = pathPoint(a, 10.5);
-    expect(x).toBeCloseTo((a.samples[40] + a.samples[44]) / 2, 6);
-  });
-
-  it('lays threads along the path and flags dust with a negative seed', () => {
-    const layout = flowLayout(300, 40);
-    expect(layout.count).toBe(340);
-    expect(layout.params.every(Number.isFinite)).toBe(true);
-    for (let i = 0; i < 300; i += 1) {
-      expect(layout.params[i * 4]).toBeGreaterThanOrEqual(0);
-      expect(layout.params[i * 4]).toBeLessThan(1);
-      expect(layout.params[i * 4 + 3]).toBeGreaterThan(0);
-      const length = Math.hypot(layout.offsets[i * 3], layout.offsets[i * 3 + 1], layout.offsets[i * 3 + 2]);
-      expect(length).toBeCloseTo(1, 5);
-    }
-    for (let i = 300; i < layout.count; i += 1) expect(layout.params[i * 4 + 3]).toBeLessThan(0);
   });
 });

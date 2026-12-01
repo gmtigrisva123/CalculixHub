@@ -55,14 +55,14 @@
       text on screen is this site's own CSS.
 
       The two files below are the faces the landing hero is set in: Geist for
-      "Stay with the", Newsreader's italic for "question". Preloading starts
-      them downloading alongside the stylesheet, so the headline is normally
-      drawn in its real type on the first frame instead of arriving in a
-      fallback and jumping. Everything else (Geist Mono, the upright
-      Newsreader, Caveat) is fetched when a page first uses it.
+      the headline, the upright Newsreader for the contest problem on its
+      card. Preloading starts them downloading alongside the stylesheet, so
+      both are normally drawn in their real type on the first frame instead
+      of arriving in a fallback and jumping. Everything else (Geist Mono,
+      Newsreader's italic, Caveat) is fetched when a page first uses it.
     -->
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2" />
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/newsreader/files/newsreader-latin-opsz-italic.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2" />
 
     <!--
       The colour the browser tints its own chrome with. Declared before the

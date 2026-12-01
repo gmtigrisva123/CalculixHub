@@ -1,14 +1,13 @@
 /**
- * The point set the landing hero's particle stage is drawn from.
+ * A seedable generator, and the Lorenz attractor the margin rail's opening
+ * figure is drawn from (marginFigures.ts).
  *
- * Pure functions with no WebGL in them, so the form can be tested and the 2D
- * fallback can draw exactly what the shader would.
+ * Pure functions with no canvas in them, so the forms can be tested.
  *
- * The form is the Lorenz attractor: three short equations whose one path loops
- * round two wings for ever, never crossing itself and never repeating, so that
- * two starts a hair apart end up anywhere. It is chaos, but not disorder — the
- * path never leaves the butterfly — which is what staying with a hard question
- * feels like.
+ * The Lorenz attractor: three short equations whose one path loops round two
+ * wings for ever, never crossing itself and never repeating, so that two
+ * starts a hair apart end up anywhere. It is chaos, but not disorder — the
+ * path never leaves the butterfly.
  */
 
 export type Rng = () => number;
@@ -91,57 +90,4 @@ export function lorenzPath(length: number, dt = 0.0024, start: Vec3 = [0.1, 0, 0
   }
   for (let i = 0; i < length; i += 1) samples[i * 4 + 3] = Math.max(0, Math.min(1, (samples[i * 4 + 3] - slowest) / (fastest - slowest || 1)));
   return { samples, length };
-}
-
-/** A sample of the path at a fractional index, interpolated between neighbours. */
-export function pathPoint(path: LorenzPath, at: number): [number, number, number, number] {
-  const wrapped = ((at % path.length) + path.length) % path.length;
-  const i = Math.floor(wrapped);
-  const j = Math.min(path.length - 1, i + 1);
-  const f = wrapped - i;
-  const s = path.samples;
-  return [0, 1, 2, 3].map(k => s[i * 4 + k] + (s[j * 4 + k] - s[i * 4 + k]) * f) as [number, number, number, number];
-}
-
-export interface FlowLayout {
-  /**
-   * Per particle: where along the path it starts (0–1), its speed factor, a
-   * seed in (0, 1], and how far it strays from the path's centre line. Dust
-   * particles store a direction and a radius in the first three instead, and
-   * carry a negative seed.
-   */
-  params: Float32Array;
-  /** Per particle: the direction it strays in, a unit vector. Unused by dust. */
-  offsets: Float32Array;
-  count: number;
-}
-
-/**
- * `threads` particles spread along the path, each a little off its centre line
- * so the path reads as a silk ribbon rather than a wire, plus loose dust round
- * the form for depth.
- */
-export function flowLayout(threads: number, dust: number, rng: Rng = mulberry32(11)): FlowLayout {
-  const count = threads + dust;
-  const params = new Float32Array(count * 4);
-  const offsets = new Float32Array(count * 3);
-  for (let i = 0; i < threads; i += 1) {
-    params[i * 4] = (i + rng()) / threads;
-    params[i * 4 + 1] = 0.82 + rng() * 0.36;
-    params[i * 4 + 2] = 0.02 + rng() * 0.98;
-    // Most stay close to the line; a few wander wider, as fibres do.
-    params[i * 4 + 3] = 0.002 + 0.03 * rng() ** 3;
-    const theta = rng() * Math.PI * 2;
-    const phi = Math.acos(2 * rng() - 1);
-    offsets[i * 3] = Math.sin(phi) * Math.cos(theta);
-    offsets[i * 3 + 1] = Math.cos(phi);
-    offsets[i * 3 + 2] = Math.sin(phi) * Math.sin(theta);
-  }
-  for (let i = threads; i < count; i += 1) {
-    params[i * 4] = rng() * Math.PI * 2;
-    params[i * 4 + 1] = Math.acos(2 * rng() - 1);
-    params[i * 4 + 2] = 2.7 + rng() * 2.6;
-    params[i * 4 + 3] = -(0.02 + rng() * 0.98);
-  }
-  return { params, offsets, count };
 }

@@ -14,7 +14,7 @@ import { whenIdle } from '../../lib/lazy';
  */
 import '../../styles/landing-margins.css';
 import '../../styles/landing-experience.css';
-import '../../styles/landing-frame.css';
+import '../../styles/landing-hero.css';
 import '../../styles/landing-desk.css';
 import '../../styles/landing-plans.css';
 import '../../styles/landing-motion.css';
@@ -30,10 +30,11 @@ const chaptersCode: Promise<Chapters | null> = import('./LandingChapters').catch
 
 /**
  * How long the hero's entrance is given before the chapters are mounted under
- * it, in ms. The last word lands about a second after the cue; by this point
- * the hero is still, so the work of mounting cannot be seen as a dropped frame.
+ * it, in ms. The headline lands about a second after the cue, and the ruler's
+ * marker then walks to its resting place (Hero.tsx); by this point the hero is
+ * still, so the work of mounting cannot be seen as a dropped frame.
  */
-const AFTER_ENTRANCE = 1350;
+const AFTER_ENTRANCE = 2600;
 
 interface LandingPageProps {
   liveStats: { registeredUsers: number; testsCompleted: number; problemsSolved: number };
@@ -45,9 +46,9 @@ interface LandingPageProps {
  * The public front page: a scroll through what CalculixHub is, told with the
  * product's own mathematics.
  *
- * Paper is the ground; ink stages hold the parts that move — the hero's
- * Lorenz butterfly, the engine replaying a real placement, the topics board, and
- * the closing note. Everything sits on one raised sheet that lifts at the end
+ * Paper is the ground. The hero is squared scratch paper with a difficulty
+ * ruler of real problems on it; ink stages hold the other parts that move —
+ * the engine replaying a real placement, the topics board, and the closing note. Everything sits on one raised sheet that lifts at the end
  * to uncover the footer.
  */
 export default function LandingPage({ onSignIn, onRegister }: LandingPageProps) {
