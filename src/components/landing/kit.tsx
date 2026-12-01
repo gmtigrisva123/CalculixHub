@@ -7,6 +7,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { useTransform, type MotionValue } from 'motion/react';
 import { useMediaQuery } from '../../hooks/useBreakpoint';
 import { MARK_DOT, MARK_PATH, MARK_STROKE, MARK_VIEWBOX } from '../brand';
+import { UPRIGHT } from './desk/poster';
 
 /** The page's one curve for things arriving: a fast start that glides into place. */
 export const GLIDE = [0.16, 1, 0.3, 1] as const;
@@ -17,7 +18,7 @@ export const useFinePointer = () => useMediaQuery('(hover: hover) and (pointer: 
 export const useWideScreen = () => useMediaQuery('(min-width: 60rem) and (min-aspect-ratio: 11/10)');
 
 /** A screen held upright, or a window taller than it is wide: the opening picture has a move composed for it. */
-export const useUprightScreen = () => useMediaQuery('(max-aspect-ratio: 1/1)');
+export const useUprightScreen = () => useMediaQuery(UPRIGHT);
 
 /** True once the faces a first screen is set in have arrived, or after a short wait if they are slow. */
 export function useFontsReady(...faces: string[]): boolean {

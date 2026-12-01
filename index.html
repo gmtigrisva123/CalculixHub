@@ -54,12 +54,14 @@
       come back from the first of them. Now the only thing between the HTML and
       text on screen is this site's own CSS.
 
-      The file below is the face the landing hero is set in: Geist, for the
-      headline and everything else on the first screen. Preloading starts it
-      downloading alongside the stylesheet, so the headline is normally drawn
-      in its real type on the first frame instead of arriving in a fallback
-      and jumping. Everything else (Geist Mono, Newsreader, Caveat) is fetched
-      when a page first uses it.
+      The file below is Geist, the face nearly every word of the product is set
+      in, the landing page's included. Preloading starts it downloading
+      alongside the stylesheet, so text is normally drawn in its real type on
+      the first frame instead of arriving in a fallback and jumping. Everything
+      else (Geist Mono, Newsreader, Caveat) is fetched when a page first uses
+      it. The landing page's headline face, Latin Modern, is asked for by the
+      app's entry, and only on a visit that is headed for the landing page
+      (src/components/landing/desk/poster.ts).
     -->
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2" />
 

@@ -150,7 +150,7 @@ export const deskObject = (id: DeskObjectId): DeskObject => DESK_OBJECTS.find(en
 
 /** Everything the opening picture labels: the six above, and what else is lying there. */
 export interface DeskLabel {
-  /** The name of its point in the camera track (see desk/manifest.ts). */
+  /** The name of its point in the camera track (see desk/tracks.ts). */
   spot: string;
   name: string;
   /** The archive's question id, where the thing is a single problem. */

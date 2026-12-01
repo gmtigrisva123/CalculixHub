@@ -15,11 +15,11 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useMotionValueEvent, type MotionValue } from 'motion/react';
-import { DESK, DESK_TRACKS, DESK_VERSION, type ShotName } from './manifest';
+import { DESK, type ShotName } from './manifest';
+import { frameSources, frameUrl } from './poster';
+import { DESK_TRACKS } from './tracks';
 
-export const frameUrl = (shot: ShotName, size: 'l' | 's', frame: number) =>
-  `/desk/${shot.replace('_', '-')}/${size}/${String(frame).padStart(3, '0')}.webp?v=${DESK_VERSION}`;
-export const thumbUrl = (shot: ShotName) => `/desk/${shot.replace('_', '-')}/thumb.webp?v=${DESK_VERSION}`;
+export { frameUrl, thumbUrl } from './poster';
 
 /** How many frames a move has along its whole length, rendered or not. */
 export const moveLength = (shot: ShotName): number => DESK_TRACKS[shot]?.frames ?? (DESK[shot].frames[DESK[shot].frames.length - 1] ?? 0) + 1;
@@ -207,8 +207,7 @@ export function Plate({ shot, alt, sizes, className, style, eager = false, frame
       data-arrived={arrived || undefined}
       onLoad={() => setArrived(true)}
       style={style}
-      src={frameUrl(shot, 's', index)}
-      srcSet={`${frameUrl(shot, 's', index)} ${entry.small[0]}w, ${frameUrl(shot, 'l', index)} ${entry.large[0]}w`}
+      {...frameSources(shot, index)}
       sizes={sizes}
       width={entry.large[0]}
       height={entry.large[1]}

@@ -4,7 +4,7 @@
  * Everything on the desk is a problem in the archive, and the picture says so
  * itself: each object carries the citation of the problem it comes from, and
  * the citations stay on their objects as the camera moves, because their places
- * were measured from the camera for every frame (see desk/manifest.ts).
+ * were measured from the camera for every frame (see desk/tracks.ts).
  *
  * As the reader scrolls, the camera comes across the room, up and over, and
  * ends looking down at the sheet under the lamp: the lampshade problem, which
@@ -21,7 +21,9 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
 import { m, useMotionValueEvent, useReducedMotion, useScroll, useSpring, type MotionStyle } from 'motion/react';
 import { ARCHIVE_FIGURES } from '../archiveFigures';
-import { DESK, DESK_TRACKS, type ShotName } from '../desk/manifest';
+import { DESK, type ShotName } from '../desk/manifest';
+import { openingShot } from '../desk/poster';
+import { DESK_TRACKS } from '../desk/tracks';
 import { DESK_LABELS, type DeskLabel, type DeskObjectId } from '../desk/objects';
 import { Film, Plate } from '../desk/Film';
 import { Arrow, Underlined, useFontsReady, useRange, useUprightScreen, useWideScreen } from '../kit';
@@ -122,7 +124,7 @@ export default function Hero({ onRegister, onPick, onGo }: HeroProps) {
   const upright = useUprightScreen();
   const ready = useFontsReady("400 1em 'LM Roman 17'");
   // Two moves were shot: one for a wide screen, one for a screen held upright.
-  const shot: ShotName = upright && DESK.hero_tall.frames.length > 0 ? 'hero_tall' : 'hero';
+  const shot = openingShot(upright);
   const crop = useCrop(stage, shot);
   const wide = useWideScreen();
   const copy = useRef<HTMLDivElement>(null);

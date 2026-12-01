@@ -110,6 +110,11 @@ then the middle, then the quarters, so what is on disk at any moment is a
 usable, coarser version of the whole; `encode.py` and the page work with
 whatever frames exist.
 
+Every address the page asks a picture from ends in `?v=` and a digest of all
+the pictures (`DESK_VERSION` in the manifest), so `vercel.json` and
+`scripts/build-cloudflare.mjs` let browsers keep `/desk/` for good: a new
+render is a new address.
+
 The card a shared link shows (`public/og-image.png`) is the opening picture's
 first frame with the headline set on it. After a new render, make it again and
 bump the `?v=` on the two image tags in `index.html`:

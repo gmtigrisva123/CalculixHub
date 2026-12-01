@@ -685,9 +685,9 @@ html.lp-root,
   letter-spacing: -0.018em;
   text-wrap: balance;
   overflow-wrap: anywhere;
+  /* The words come up after the picture, and only come up: nothing on this page slides into place. */
   opacity: 0;
-  transform: translateY(0.35em);
-  transition: opacity 700ms var(--lp-ease-out), transform 900ms var(--lp-ease-out);
+  transition: opacity var(--lp-dur-short) var(--lp-ease-out);
 }
 
 .lp-hero-lead {
@@ -696,14 +696,12 @@ html.lp-root,
   margin-top: var(--lp-space-md);
   max-width: 30rem;
   opacity: 0;
-  transform: translateY(0.6rem);
-  transition: opacity 700ms var(--lp-ease-out) 160ms, transform 900ms var(--lp-ease-out) 160ms;
+  transition: opacity var(--lp-dur-short) var(--lp-ease-out) 80ms;
 }
 
 .lp-hero-copy[data-ready] .lp-hero-title,
 .lp-hero-copy[data-ready] .lp-hero-lead {
   opacity: 1;
-  transform: none;
 }
 
 .lp-hero-lead p {
@@ -1034,12 +1032,23 @@ html.lp-root,
     pointer-events: none;
   }
 
-  /* Two shades, one for each corner the words are set in. */
+  /* A shade for each corner the words are set in: one down from the top, for the headline and the navigation... */
   .lp-hero-copy::before {
     inset: 0;
-    background:
-      linear-gradient(to bottom, color-mix(in oklch, var(--lp-night) 58%, transparent), color-mix(in oklch, var(--lp-night) 0%, transparent) 22%),
-      radial-gradient(52% 58% at 100% 100%, color-mix(in oklch, var(--lp-night) 82%, transparent), color-mix(in oklch, var(--lp-night) 0%, transparent) 72%);
+    background: linear-gradient(to bottom, color-mix(in oklch, var(--lp-night) 58%, transparent), color-mix(in oklch, var(--lp-night) 0%, transparent) 22%);
+  }
+
+  /*
+   * ...and one that belongs to the paragraph and goes where it goes. On a screen squarer than the
+   * picture, what lies under the paragraph is a sheet of white paper; this is what it is read against.
+   */
+  .lp-hero-lead::before {
+    content: '';
+    position: absolute;
+    inset: -4rem calc(-1 * var(--lp-gutter)) calc(-1 * clamp(2.25rem, 7svh, 4.5rem)) -5rem;
+    z-index: -1;
+    background: radial-gradient(closest-side, color-mix(in oklch, var(--lp-night) 88%, transparent) 52%, color-mix(in oklch, var(--lp-night) 0%, transparent));
+    pointer-events: none;
   }
 
   .lp-hero-title {
@@ -2443,7 +2452,7 @@ html.lp-root,
 
   .lp-hero-title,
   .lp-hero-lead {
-    transform: none;
+    transition: none;
   }
 
   .lp-nav[data-hidden] {

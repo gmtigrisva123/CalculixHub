@@ -3,7 +3,8 @@ import katex from 'katex';
 import { findArchivePaper, loadArchivePaper, type ArchiveQuestion } from '../../../domain/examArchive';
 import { DESK_LABELS, DESK_OBJECTS, SCRATCH_PROBLEM, TANGENT_PROBLEM, type DeskProblem } from './objects';
 import { BIG, SMALL, TANGENT_COUNTS, commonTangents, settle, tangentCount } from './tangents';
-import { DESK, DESK_PAGES, DESK_TRACKS } from './manifest';
+import { DESK, DESK_PAGES } from './manifest';
+import { DESK_TRACKS } from './tracks';
 import { nearestFrame, loadOrder } from './Film';
 
 // The segments MathText renders, as the archive test reads them.

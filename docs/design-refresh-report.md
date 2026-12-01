@@ -145,7 +145,7 @@ This environment has no Supabase project and no GPU. Signed-in states (the Inbox
 
 ## The landing page, rebuilt as one desk
 
-The landing page was taken down and rebuilt around one idea: a desk at night on which every object is a real problem in the archive, built to that problem's figures (the lampshade is the frustum of AMC 12B 2023 Problem 21, the clock reads 9:45, there are eleven dice). `docs/landing-studio.md` describes the scene, the shots and how to render them; `src/components/landing/desk/objects.ts` is the list of objects and problems, checked against the archive by the test beside it.
+Everything this report says about the landing page above this heading describes a page that no longer exists. The landing page was taken down and rebuilt around one idea: a desk at night on which every object is a real problem in the archive, built to that problem's figures (the lampshade is the frustum of AMC 12B 2023 Problem 21, the clock reads 9:45, there are eleven dice). `docs/landing-studio.md` describes the scene, the shots and how to render them; `src/components/landing/desk/objects.ts` is the list of objects and problems, checked against the archive by the test beside it.
 
 What changed for the page's own rules:
 
