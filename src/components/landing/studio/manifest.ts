@@ -14,7 +14,7 @@ export interface StudioSequence {
 
 export const STUDIO = {
   "hero": {
-    "frames": 12,
+    "frames": 48,
     "large": [
       1600,
       1000
@@ -150,7 +150,7 @@ export const STUDIO = {
 export type StudioName = keyof typeof STUDIO;
 
 /** Changes whenever any frame does, so a cache never serves an old render under the same name. */
-export const STUDIO_VERSION = '0e99c97d7e';
+export const STUDIO_VERSION = 'aa04919361';
 
 export interface StairsGeometry {
   width: number;

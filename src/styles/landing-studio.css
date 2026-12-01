@@ -109,6 +109,13 @@
   bottom: -3vh;
   width: min(72vw, 118vh);
   pointer-events: none;
+  transform-origin: 100% 100%;
+  will-change: transform;
+  /* The photograph's left and top edges dissolve into the page, so no edge of the frame ever shows. */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 14%), linear-gradient(to bottom, transparent, #000 12%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 14%), linear-gradient(to bottom, transparent, #000 12%);
+  mask-composite: intersect;
 }
 .st-hero-copy {
   position: absolute;
@@ -135,8 +142,9 @@
 .st-hero-caption {
   position: absolute;
   left: var(--lx-gutter);
-  bottom: clamp(28px, 6vh, 64px);
-  max-width: 22em;
+  top: 50%;
+  translate: 0 -50%;
+  max-width: 13em;
   font-size: 15px;
   line-height: 1.5;
   color: var(--st-body);
@@ -470,8 +478,9 @@
   .st-hero-lead { font-size: 16px; }
   .st-hero-actions { margin-top: 22px; }
   .st-hero-actions .lx-btn { min-height: 50px; font-size: 15px; }
-  .st-hero-picture { left: -26vw; right: auto; bottom: 0; width: 136vw; }
-  .st-hero-caption { left: 20px; right: 20px; bottom: 24px; font-size: 14px; }
+  /* On a phone the picture grows from the middle of its foot, so the problem stays on screen. */
+  .st-hero-picture { left: -26vw; right: auto; bottom: 0; width: 136vw; transform-origin: 50% 100%; }
+  .st-hero-caption { left: 20px; right: 20px; top: 108px; translate: none; max-width: 18em; font-size: 14px; }
   .st-cue { display: none; }
   .st-idea-lines { font-size: clamp(40px, 13vw, 64px); }
   .st-idea-shelf { gap: 4px; }

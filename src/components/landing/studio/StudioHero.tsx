@@ -48,18 +48,21 @@ export default function StudioHero({ onRegister }: { onRegister: () => void }) {
   const copyY = useScrollRange(raw, [0, 0.5], ['0vh', reduce ? '0vh' : '-9vh']);
   const caption = useScrollRange(raw, [0.72, 0.9], [0, 1]);
   const cue = useScrollRange(raw, [0, 0.08], [1, 0]);
+  // As the camera comes down over the sheet the picture grows from its lower right corner, so the
+  // close view fills the screen instead of sitting in a box with the page around it.
+  const grow = useScrollRange(smooth, [0.12, 0.9], [1, reduce ? 1 : 1.34]);
 
   return (
     <section ref={ref} className="st-hero" id="top" data-tone="paper" aria-labelledby="st-hero-title">
       <div className="st-pin">
-        <div className="st-hero-picture">
+        <m.div className="st-hero-picture" style={{ scale: grow }}>
           <FrameSequence
             name="hero"
             progress={camera}
             eager
             label="A photograph of a desk: an AIME exam sheet, a gold medal on a navy ribbon, a yellow pencil, two dice and a glass dodecahedron."
           />
-        </div>
+        </m.div>
 
         <m.div className="st-hero-copy" style={{ opacity: copyOpacity, y: copyY }}>
           <m.div initial={{ opacity: 0, y: 14 }} animate={shown} transition={{ ...SPRING.arrive, delay: 0.02, opacity: fade(0.02) }}>
