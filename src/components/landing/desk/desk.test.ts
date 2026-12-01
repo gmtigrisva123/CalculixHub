@@ -1,3 +1,5 @@
+import { existsSync, readdirSync, statSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import katex from 'katex';
 import { findArchivePaper, loadArchivePaper, type ArchiveQuestion } from '../../../domain/examArchive';
@@ -6,6 +8,7 @@ import { BIG, SMALL, TANGENT_COUNTS, commonTangents, settle, tangentCount } from
 import { DESK, DESK_PAGES } from './manifest';
 import { DESK_TRACKS } from './tracks';
 import { nearestFrame, loadOrder } from './Film';
+import { frameUrl, thumbUrl } from './poster';
 
 // The segments MathText renders, as the archive test reads them.
 const SEGMENT = /\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\]|\\\(([\s\S]+?)\\\)|\$([^$\n]+?)\$/g;
@@ -161,15 +164,55 @@ describe('two circles and their tangents', () => {
 });
 
 describe('the photographs', () => {
-  it('track every labelled object through every frame of the opening move', () => {
-    const track = DESK_TRACKS.hero;
-    expect(track).toBeDefined();
-    for (const label of DESK_LABELS) {
-      const points = track!.points[label.spot];
-      expect(points, label.spot).toBeDefined();
-      expect(points.length, label.spot).toBe(track!.frames);
+  const publicDir = join(process.cwd(), 'public');
+  const onDisk = (url: string) => join(publicDir, url.split('?')[0]);
+  const shots = Object.keys(DESK) as (keyof typeof DESK)[];
+
+  it('are all there: every picture the page can ask for is a file, at both sizes', () => {
+    // The manifest and the folder are written by one script. If it is cut short they disagree, and the
+    // page asks for pictures that do not exist; nothing else would notice until someone looked.
+    for (const shot of shots) {
+      expect(DESK[shot].frames.length, `${shot} has been rendered`).toBeGreaterThan(0);
+      for (const frame of DESK[shot].frames) {
+        for (const size of ['l', 's'] as const) {
+          const file = onDisk(frameUrl(shot, size, frame));
+          expect(existsSync(file) && statSync(file).size > 1000, `${shot} ${size} ${frame}`).toBe(true);
+        }
+      }
     }
-    for (const frame of DESK.hero.frames) expect(frame).toBeLessThan(track!.frames);
+    for (const object of DESK_OBJECTS) expect(existsSync(onDisk(thumbUrl(object.id))), `thumb of ${object.id}`).toBe(true);
+  });
+
+  it('and nothing else is: the folder holds only what the manifest lists', () => {
+    const listed = new Set<string>();
+    for (const shot of shots) for (const frame of DESK[shot].frames) for (const size of ['l', 's'] as const) listed.add(onDisk(frameUrl(shot, size, frame)));
+    for (const object of DESK_OBJECTS) listed.add(onDisk(thumbUrl(object.id)));
+    const found: string[] = [];
+    const walk = (dir: string) => { for (const entry of readdirSync(dir, { withFileTypes: true })) { if (entry.isDirectory()) walk(join(dir, entry.name)); else found.push(join(dir, entry.name)); } };
+    walk(join(publicDir, 'desk'));
+    expect(found.filter(file => !listed.has(file))).toEqual([]);
+    expect(found.length).toBe(listed.size);
+  });
+
+  it('are whole: each opening move has every one of its frames', () => {
+    for (const move of ['hero', 'hero_tall'] as const) {
+      const track = DESK_TRACKS[move];
+      expect(track, move).toBeDefined();
+      expect(DESK[move].frames, move).toEqual(Array.from({ length: track!.frames }, (_, index) => index));
+    }
+  });
+
+  it('track every labelled object through every frame of both opening moves', () => {
+    for (const move of ['hero', 'hero_tall'] as const) {
+      const track = DESK_TRACKS[move];
+      expect(track, move).toBeDefined();
+      for (const label of DESK_LABELS) {
+        const points = track!.points[label.spot];
+        expect(points, `${move} ${label.spot}`).toBeDefined();
+        expect(points.length, `${move} ${label.spot}`).toBe(track!.frames);
+      }
+      for (const frame of DESK[move].frames) expect(frame).toBeLessThan(track!.frames);
+    }
   });
 
   it('know where the sheet lies in the two pictures the page draws on', () => {

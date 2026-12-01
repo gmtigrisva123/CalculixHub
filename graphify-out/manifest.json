@@ -5952,9 +5952,9 @@
     "semantic_hash": ""
   },
   "scripts/studio/encode.py": {
-    "mtime": 1796136835.1997802,
-    "seen": 1796142359.0590687,
-    "ast_hash": "35374d56c179e207671a3ee819b0bbb5",
+    "mtime": 1796147512.6899679,
+    "seen": 1796147800.5259628,
+    "ast_hash": "a92a14d918d95c6480ca3844090f91fc",
     "semantic_hash": ""
   },
   "scripts/studio/print.ts": {
@@ -6018,15 +6018,15 @@
     "semantic_hash": ""
   },
   "src/components/landing/desk/desk.test.ts": {
-    "mtime": 1796136858.532211,
-    "seen": 1796142359.0593634,
-    "ast_hash": "dadbc90fd2e3031603d38519ca61f9f3",
+    "mtime": 1796147577.765893,
+    "seen": 1796147800.5261924,
+    "ast_hash": "e5730482604e23b34e23127eca8ce33d",
     "semantic_hash": ""
   },
   "src/components/landing/desk/manifest.ts": {
-    "mtime": 1796136875.132108,
-    "seen": 1796142359.0593648,
-    "ast_hash": "dc1f119dd0c38599c20bed10c1d229dd",
+    "mtime": 1796147557.8948722,
+    "seen": 1796147800.5261943,
+    "ast_hash": "586d1f0cb71d90619b844f0dfe9ac3e1",
     "semantic_hash": ""
   },
   "src/components/landing/desk/objects.ts": {
@@ -6120,8 +6120,8 @@
     "semantic_hash": ""
   },
   "src/components/landing/desk/tracks.ts": {
-    "mtime": 1796136875.1328626,
-    "seen": 1796142359.0593715,
+    "mtime": 1796147557.8954225,
+    "seen": 1796147800.526202,
     "ast_hash": "9fa4f483f758a2b884c9ba957f68446b",
     "semantic_hash": ""
   }

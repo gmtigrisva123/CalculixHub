@@ -1,17 +1,17 @@
 # Graph Report - CalculixHub  (2026-12-01)
 
 ## Corpus Check
-- 1009 files · ~1,410,335 words
+- 1009 files · ~1,410,788 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 70 file(s) not represented in the graph (top: .csv 51, (none) 8, .plist 2)
 
 ## Summary
-- 8502 nodes · 14481 edges · 463 communities (410 shown, 53 thin omitted)
+- 8502 nodes · 14486 edges · 463 communities (410 shown, 53 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 208 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `d2ff538c`
+- Built from commit: `eac464c9`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -2126,7 +2126,7 @@ Nodes (31): TabTransition(), ScreenSkeleton(), AITutorChat, ScratchPaper, Worksp
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `react` connect `react` to `feed.ts`, `Reactions.tsx`, `Comments.tsx`, `Community.tsx`, `EpicycleStage.tsx`, `Opening.tsx`, `DeskSection.tsx`, `RaceDay.tsx`, `examArchive.ts`, `Dashboard.tsx`, `desk.test.ts`, `Profile.tsx`, `Settings.tsx`, `package.json`, `InstallAppButton.tsx`, `AdminWorkspace.tsx`, `ArenaStage.tsx`, `Mentions.tsx`, `dependencies`, `Leaderboard.tsx`, `TutorConnect.tsx`, `Film.tsx`, `Inbox.tsx`, `shareCard.ts`, `WorkspaceShell.tsx`, `ThemeContext.tsx`, `AITutorChat.tsx`, `macbookStage.ts`, `PostCard.tsx`, `useAuth`, `lucide-react`, `live.ts`, `AchievementToast.tsx`, `plan.ts`, `Topic`, `PlacementExperience.tsx`, `BrandLogo.tsx`, `UserAvatar`, `Workspace.tsx`, `model.ts`, `tutor.ts`, `WelcomeScreen.tsx`, `AuthContext.tsx`, `LandingChapters.tsx`, `offline.ts`?**
-  _High betweenness centrality (0.036) - this node is a cross-community bridge._
+  _High betweenness centrality (0.032) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `TailwindConfigGenerator` (e.g. with `TestGeneratedConfigIsValidJs` and `TestTailwindConfigGenerator`) actually correct?**
   _`TailwindConfigGenerator` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `Capacitor`, `UIKit`, `RFC-9457` to the rest of the system?**
@@ -2134,8 +2134,8 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `.agents/skills/hallmark/references/component-cookbook.md` be split into smaller, more focused modules?**
   _Cohesion score 0.020618556701030927 - nodes in this community are weakly interconnected._
 - **Why does `@supabase/supabase-js` connect `config.ts` to `package.json`, `routes/email.ts`, `feed.ts`, `generate.ts`, `dependencies`, `routes/billing.ts`, `AuthContext.tsx`, `event.mjs`, `[...path].mjs`, `live.ts`, `action.mjs`, `dispatch.mjs`, `app.ts`?**
-  _High betweenness centrality (0.022) - this node is a cross-community bridge._
+  _High betweenness centrality (0.021) - this node is a cross-community bridge._
 - **Should `.claude/skills/hallmark/references/component-cookbook.md` be split into smaller, more focused modules?**
   _Cohesion score 0.019801980198019802 - nodes in this community are weakly interconnected._
 - **Why does `vitest` connect `vitest` to `Media.tsx`, `feed.ts`, `generate.ts`, `DeskSection.tsx`, `RaceDay.tsx`, `desk.test.ts`, `Dashboard.tsx`, `examArchive.ts`, `pipeline.ts`, `app.ts`, `package.json`, `engineRun.ts`, `routes/billing.ts`, `account.ts`, `TutorConnect.tsx`, `Inbox.tsx`, `react`, `lucide-react`, `apiUrl`, `irt.ts`, `BrandLogo.tsx`, `community-seed/build.mjs`, `figure.ts`, `model.ts`, `routes/email.ts`, `ai.ts`, `WelcomeScreen.tsx`, `AuthContext.tsx`, `offline.ts`?**
-  _High betweenness centrality (0.016) - this node is a cross-community bridge._
+  _High betweenness centrality (0.015) - this node is a cross-community bridge._
