@@ -6024,9 +6024,9 @@
     "semantic_hash": ""
   },
   "scripts/studio/hero.py": {
-    "mtime": 1796099454.9480145,
-    "seen": 1796101156.183923,
-    "ast_hash": "148839271c78b749dee663f6db268c12",
+    "mtime": 1796104545.997475,
+    "seen": 1796104820.8010986,
+    "ast_hash": "7f7d5d48f44c7915aeb8723e015d5c8c",
     "semantic_hash": ""
   },
   "scripts/studio/print.ts": {
@@ -6054,9 +6054,9 @@
     "semantic_hash": ""
   },
   "scripts/studio/studio.py": {
-    "mtime": 1796099944.1174757,
-    "seen": 1796101156.183933,
-    "ast_hash": "0fb775b10f1bdba87cc75d4ece3ecf17",
+    "mtime": 1796104599.951209,
+    "seen": 1796104820.801108,
+    "ast_hash": "73bb3f83336b336929c12c2d28bf9133",
     "semantic_hash": ""
   },
   "scripts/studio/topics.py": {
@@ -6120,9 +6120,9 @@
     "semantic_hash": ""
   },
   "src/components/landing/studio/manifest.ts": {
-    "mtime": 1796104266.752786,
-    "seen": 1796104502.809624,
-    "ast_hash": "9678aa1237fdb43add197ce194b6aa1d",
+    "mtime": 1796104743.5050852,
+    "seen": 1796104820.801382,
+    "ast_hash": "7918943d424739f7aa5848ef716a029b",
     "semantic_hash": ""
   },
   "src/components/landing/studio/scroll.ts": {
@@ -6156,9 +6156,9 @@
     "semantic_hash": ""
   },
   "src/styles/landing-studio.css": {
-    "mtime": 1796104423.4765525,
-    "seen": 1796104502.8100967,
-    "ast_hash": "a2b49271ebfc0728a49557b77e6a8b6e",
+    "mtime": 1796104790.8245609,
+    "seen": 1796104820.8018289,
+    "ast_hash": "d6b62e7ceee1273ca0a6091704a150d6",
     "semantic_hash": ""
   },
   "docs/landing-studio.md": {
