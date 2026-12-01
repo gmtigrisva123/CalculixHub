@@ -1,0 +1,2463 @@
+/* Hallmark · macrostructure: bespoke (one desk the page crosses; every section is a thing on it) · hero: a pinned camera move the scroll plays, words set into the picture
+ * theme: custom · vibe: "a desk at night, every object a cited problem" · paper: oklch(15.5% 0.022 248) · accent: oklch(81% 0.115 78)
+ * display: Latin Modern Roman 17 · body: Geist · axes: dark / classical-serif / warm-amber
+ * studied: no · context: explicit · nav: mark, two ways in, a contents sheet · footer: a colophon
+ * contrast: pass (40-41) · honest: pass (46) · chrome: pass (47) · tokens: pass (48) · responsive: pass (49) · icons: pass (30) · mobile: pass (34, 49, 50-57)
+ * pre-emit critique: P5 H4 E4 S5 R4 V5
+ */
+
+/*
+ * The landing page.
+ *
+ * One desk at night. The ground of the page is the dark of that room, the
+ * light things on it are paper, and the one colour that is not paper or ink is
+ * the lamp's. Type is two voices. The paper's own: Latin Modern for the
+ * headings and Computer Modern for the problems, which are one design cut for
+ * two sizes and the faces contest papers are printed in. And the page's: Geist,
+ * for everything said about them, citations included.
+ *
+ * Styles are written for a phone first; wider screens add to them.
+ */
+
+@font-face {
+  font-family: 'LM Roman 17';
+  src: url('../assets/fonts/latin-modern/lmroman17-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* A fallback cut to the same width, so the headline does not jump when the face arrives. */
+@font-face {
+  font-family: 'LM Roman 17 Fallback';
+  src: local('Georgia'), local('Times New Roman');
+  size-adjust: 93%;
+  ascent-override: 96%;
+  descent-override: 26%;
+  line-gap-override: 0%;
+}
+
+html.lp-root,
+html.lp-root body,
+html.lp-root #root {
+  background-color: var(--lp-night);
+}
+
+html.lp-root,
+html.lp-root body {
+  overflow-x: clip;
+}
+
+/* The tokens are the document's while the landing page is on screen, so the ground behind it can use them too. */
+html.lp-root,
+.lp {
+  /* The room. */
+  --lp-night: oklch(15.5% 0.022 248);
+  --lp-night-2: oklch(19.5% 0.026 246);
+  --lp-night-3: oklch(25% 0.03 244);
+  --lp-rule: oklch(34% 0.03 242);
+  --lp-mist: oklch(74% 0.022 240);
+  --lp-chalk: oklch(93.5% 0.012 85);
+  /* Paper, and what is put on it. */
+  --lp-paper: oklch(95.5% 0.016 86);
+  --lp-paper-2: oklch(91.5% 0.02 84);
+  --lp-paper-rule: oklch(80% 0.024 82);
+  --lp-ink: oklch(22% 0.022 252);
+  --lp-ink-2: oklch(40% 0.02 250);
+  --lp-graphite: oklch(37% 0.012 255);
+  --lp-red: oklch(52% 0.17 28);
+  /* The lamp. */
+  --lp-lamp: oklch(81% 0.115 78);
+  --lp-lamp-deep: oklch(58% 0.115 68);
+  --lp-focus: oklch(84% 0.14 82);
+  --lp-shadow: oklch(8% 0.02 250);
+
+  --lp-font-display: 'LM Roman 17', 'LM Roman 17 Fallback', 'Latin Modern Roman', Georgia, serif;
+  --lp-font-problem: 'KaTeX_Main', 'LM Roman 17', 'Times New Roman', serif;
+  --lp-font-ui: 'Geist', ui-sans-serif, system-ui, sans-serif;
+
+  --lp-text-display: clamp(1.9rem, min(9.4vw, 5.8svh), 3.6rem);
+  --lp-text-h2: clamp(2.05rem, 3.1vw + 1.1rem, 3.5rem);
+  --lp-text-h3: clamp(1.45rem, 1.2vw + 1.1rem, 1.9rem);
+  --lp-text-xl: 1.3125rem;
+  --lp-text-lg: 1.1875rem;
+  --lp-text-base: 1rem;
+  --lp-text-ui: 0.9375rem;
+  --lp-text-sm: 0.8125rem;
+  --lp-text-xs: 0.75rem;
+
+  --lp-space-2xs: 0.25rem;
+  --lp-space-xs: 0.5rem;
+  --lp-space-sm: 0.75rem;
+  --lp-space-md: 1rem;
+  --lp-space-lg: 1.5rem;
+  --lp-space-xl: 2.5rem;
+  --lp-space-2xl: 4rem;
+  --lp-space-3xl: 6rem;
+  --lp-space-4xl: 9rem;
+  --lp-gutter: clamp(1.125rem, 4.6vw, 4.5rem);
+
+  --lp-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --lp-ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --lp-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --lp-dur-micro: 120ms;
+  --lp-dur-short: 220ms;
+  --lp-dur-long: 420ms;
+
+  --lp-z-raised: 10;
+  --lp-z-sticky: 200;
+  --lp-z-modal: 400;
+}
+
+.lp {
+  position: relative;
+  background: var(--lp-night);
+  color: var(--lp-chalk);
+  font-family: var(--lp-font-ui);
+  font-size: var(--lp-text-base);
+  line-height: 1.55;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+.lp :focus-visible {
+  outline: 2px solid var(--lp-focus);
+  outline-offset: 3px;
+}
+
+.lp ::selection {
+  background: var(--lp-lamp);
+  color: var(--lp-ink);
+}
+
+.lp-defs {
+  position: absolute;
+}
+
+.lp-wrap {
+  width: min(100% - 2 * var(--lp-gutter), 80rem);
+  margin-inline: auto;
+}
+
+.lp-skip {
+  position: fixed;
+  left: var(--lp-gutter);
+  top: var(--lp-space-sm);
+  z-index: var(--lp-z-modal);
+  padding: var(--lp-space-xs) var(--lp-space-md);
+  background: var(--lp-paper);
+  color: var(--lp-ink);
+  white-space: nowrap;
+  transform: translateY(-220%);
+}
+
+.lp-skip:focus-visible {
+  transform: none;
+}
+
+.lp-hold {
+  height: 120svh;
+}
+
+/* ---------------------------------------------------------------------------
+ * Type
+ * ------------------------------------------------------------------------- */
+
+.lp-h2 {
+  margin: 0;
+  min-width: 0;
+  font-family: var(--lp-font-display);
+  font-size: var(--lp-text-h2);
+  font-weight: 400;
+  font-style: normal;
+  font-variant-numeric: normal;
+  font-feature-settings: normal;
+  line-height: 1.07;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.lp-lede {
+  margin: 0;
+  max-width: 34rem;
+  color: var(--lp-mist);
+  font-size: var(--lp-text-lg);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.lp-head {
+  display: grid;
+  gap: var(--lp-space-lg);
+  max-width: 44rem;
+}
+
+.lp-cite {
+  margin: 0;
+  color: var(--lp-lamp);
+  font-size: var(--lp-text-sm);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+
+.lp-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.lp-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lp-space-md) var(--lp-space-lg);
+}
+
+.lp-arrow {
+  flex: none;
+}
+
+/* A word a heading leans on: upright, with a pencil stroke under it. */
+.lp-under {
+  position: relative;
+  white-space: nowrap;
+}
+
+.lp-under-stroke {
+  position: absolute;
+  left: -1%;
+  bottom: -0.1em;
+  width: 100%;
+  height: 0.16em;
+  overflow: visible;
+  color: var(--lp-lamp);
+}
+
+/* ---------------------------------------------------------------------------
+ * Things to press
+ * ------------------------------------------------------------------------- */
+
+.lp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0 1.25rem;
+  border: 0;
+  border-radius: 3px;
+  font-family: var(--lp-font-ui);
+  font-size: var(--lp-text-ui);
+  font-weight: 550;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--lp-dur-micro) var(--lp-ease-out), transform var(--lp-dur-micro) var(--lp-ease-out);
+}
+
+.lp-btn-paper {
+  background: var(--lp-paper);
+  color: var(--lp-ink);
+}
+
+.lp-btn-ink {
+  background: var(--lp-ink);
+  color: var(--lp-paper);
+}
+
+.lp-btn-small {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+}
+
+.lp-btn:active {
+  transform: translateY(1px);
+}
+
+.lp-btn:disabled,
+.lp-btn[aria-disabled='true'] {
+  opacity: 0.42;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.lp-btn[aria-busy='true'] {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.lp-link,
+.lp-text-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--lp-chalk);
+  font-family: var(--lp-font-ui);
+  font-size: var(--lp-text-ui);
+  font-weight: 500;
+  line-height: 1.3;
+  /* A finger tall, though the words are not. */
+  min-height: 2.75rem;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-color: var(--lp-lamp);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  cursor: pointer;
+}
+
+.lp-link-ink,
+.lp-text-btn {
+  color: var(--lp-ink);
+  text-decoration-color: var(--lp-ink-2);
+}
+
+.lp-text-btn {
+  color: var(--lp-ink-2);
+  font-weight: 450;
+}
+
+.lp-link:active,
+.lp-text-btn:active,
+.lp-nav-link:active,
+.lp-brand:active,
+.lp-strip-item:active,
+.lp-cycle button:active,
+.lp-contents-list a:active,
+.lp-foot-links a:active,
+.lp-foot-links button:active,
+.lp-use:active .lp-use-action {
+  transform: translateY(1px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lp-btn-paper:hover:not(:disabled) {
+    background: var(--lp-chalk);
+  }
+
+  .lp-btn-ink:hover:not(:disabled) {
+    background: var(--lp-ink-2);
+  }
+
+  .lp-btn:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  .lp-link:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .lp-text-btn:hover {
+    color: var(--lp-ink);
+  }
+}
+
+/* A range the reader drags: a hairline and a paper knob. */
+.lp input[type='range'] {
+  appearance: none;
+  width: 100%;
+  height: 2.75rem;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.lp input[type='range']::-webkit-slider-runnable-track {
+  height: 2px;
+  background: var(--lp-rule);
+}
+
+.lp input[type='range']::-moz-range-track {
+  height: 2px;
+  background: var(--lp-rule);
+}
+
+.lp input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: calc(-0.625rem + 1px);
+  border: 2px solid var(--lp-night);
+  border-radius: 50%;
+  background: var(--lp-lamp);
+}
+
+.lp input[type='range']::-moz-range-thumb {
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid var(--lp-night);
+  border-radius: 50%;
+  background: var(--lp-lamp);
+}
+
+.lp input[type='range']:active::-webkit-slider-thumb {
+  background: var(--lp-chalk);
+}
+
+/* ---------------------------------------------------------------------------
+ * Navigation
+ * ------------------------------------------------------------------------- */
+
+.lp-nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: var(--lp-z-sticky);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lp-space-md);
+  padding: 0.75rem var(--lp-gutter);
+  transition: transform var(--lp-dur-long) var(--lp-ease-out);
+}
+
+/* The shade that keeps the corners readable once there is a page under them. */
+.lp-nav::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 -1.75rem 0;
+  z-index: -1;
+  background: linear-gradient(to bottom, color-mix(in oklch, var(--lp-night) 92%, transparent), color-mix(in oklch, var(--lp-night) 0%, transparent));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--lp-dur-short) var(--lp-ease-out);
+}
+
+.lp-nav[data-moved]::before {
+  opacity: 1;
+}
+
+.lp-nav[data-hidden] {
+  transform: translateY(-130%);
+  transition-timing-function: var(--lp-ease-in);
+  transition-duration: 300ms;
+}
+
+.lp-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  color: var(--lp-chalk);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.lp-mark {
+  width: 1.6rem;
+  height: 1.6rem;
+  color: var(--lp-lamp);
+}
+
+.lp-brand-word {
+  font-size: var(--lp-text-base);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.lp-brand-word span {
+  color: var(--lp-mist);
+  font-weight: 400;
+}
+
+.lp-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--lp-space-xs);
+}
+
+.lp-nav-link {
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
+  border: 0;
+  background: none;
+  color: var(--lp-chalk);
+  font-family: var(--lp-font-ui);
+  font-size: var(--lp-text-ui);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/*
+ * On a phone there is room for two of the three. The first screen already has its own way to begin,
+ * so the corner keeps the way back in, for someone who has an account, and the contents.
+ */
+@media (max-width: 29.99rem) {
+  .lp-nav-actions > .lp-btn {
+    display: none;
+  }
+}
+
+.lp-nav-contents {
+  text-decoration: underline;
+  text-decoration-color: var(--lp-lamp);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+.lp-contents {
+  position: fixed;
+  inset: 0;
+  z-index: var(--lp-z-modal);
+  background: var(--lp-night);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.lp-contents-inner {
+  display: grid;
+  gap: var(--lp-space-xl);
+  width: min(100% - 2 * var(--lp-gutter), 62rem);
+  margin-inline: auto;
+  padding-block: 5.5rem var(--lp-space-2xl);
+}
+
+.lp-contents-close {
+  position: absolute;
+  top: 0.75rem;
+  right: var(--lp-gutter);
+}
+
+.lp-contents-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--lp-rule);
+}
+
+.lp-contents-list a {
+  display: grid;
+  gap: 0.125rem;
+  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--lp-rule);
+  color: var(--lp-chalk);
+  text-decoration: none;
+}
+
+.lp-contents-label {
+  font-family: var(--lp-font-display);
+  font-size: var(--lp-text-h3);
+  line-height: 1.12;
+  white-space: nowrap;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lp-nav-link:hover {
+    color: var(--lp-lamp);
+  }
+
+  .lp-contents-list a:hover .lp-contents-label {
+    color: var(--lp-lamp);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * The opening: the desk at night
+ * ------------------------------------------------------------------------- */
+
+.lp-hero {
+  position: relative;
+  height: 270svh;
+  background: var(--lp-night);
+}
+
+.lp-hero-stage {
+  position: sticky;
+  top: 0;
+  display: grid;
+  /* One cell. The picture fills the screen, and the words are laid over the foot of it. */
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  height: 100svh;
+  overflow: hidden;
+}
+
+.lp-hero[data-still] {
+  height: auto;
+}
+
+.lp-hero[data-still] .lp-hero-stage {
+  position: relative;
+  height: auto;
+  min-height: 100svh;
+}
+
+/* The picture fills its window the way a photograph fills a frame: scaled to cover, centred, cropped. */
+.lp-film {
+  position: relative;
+  grid-area: 1 / 1;
+  overflow: hidden;
+  container-type: size;
+  background: var(--lp-night);
+}
+
+.lp-film-box {
+  --ratio: 1.6;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100cqw, calc(100cqh * var(--ratio)));
+  transform: translate(-50%, -50%);
+}
+
+.lp-hero[data-shot='hero_tall'] .lp-film-box {
+  --ratio: 0.5625;
+}
+
+.lp-film-poster,
+.lp-film-frames {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lp-film-frames {
+  opacity: 0;
+  transition: opacity 300ms linear;
+}
+
+.lp-film-frames[data-ready] {
+  opacity: 1;
+}
+
+/* The box the citations ride in: the same window as the picture's, over the words, and transparent to the pointer. */
+.lp-film-over {
+  z-index: 3;
+  background: none;
+  pointer-events: none;
+}
+
+.lp-film-over .lp-tags[data-live] .lp-tag-point {
+  pointer-events: auto;
+}
+
+/* Film grain: it takes the bands out of a dark gradient, and the print off a render. */
+.lp-film:not(.lp-film-over)::after,
+.lp-morning-picture::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.85 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+.lp-hero-copy,
+.lp-hero-close {
+  grid-area: 1 / 1;
+  z-index: 2;
+  align-self: end;
+}
+
+.lp-hero-copy {
+  position: relative;
+  padding: 0 var(--lp-gutter) clamp(1.25rem, 4svh, 2.5rem);
+}
+
+/* The dark the words are read against. It belongs to them, so it lifts off the picture when they do. */
+.lp-hero-copy::before {
+  content: '';
+  position: absolute;
+  inset: -7rem 0 0 0;
+  z-index: -1;
+  background: linear-gradient(to top, color-mix(in oklch, var(--lp-night) 94%, transparent) 46%, color-mix(in oklch, var(--lp-night) 0%, transparent));
+  pointer-events: none;
+}
+
+.lp-hero-title {
+  margin: 0;
+  max-width: 11em;
+  min-width: 0;
+  font-family: var(--lp-font-display);
+  font-size: var(--lp-text-display);
+  font-weight: 400;
+  font-style: normal;
+  font-variant-numeric: normal;
+  font-feature-settings: normal;
+  line-height: 1.02;
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  opacity: 0;
+  transform: translateY(0.35em);
+  transition: opacity 700ms var(--lp-ease-out), transform 900ms var(--lp-ease-out);
+}
+
+.lp-hero-lead {
+  display: grid;
+  gap: var(--lp-space-sm);
+  margin-top: var(--lp-space-md);
+  max-width: 30rem;
+  opacity: 0;
+  transform: translateY(0.6rem);
+  transition: opacity 700ms var(--lp-ease-out) 160ms, transform 900ms var(--lp-ease-out) 160ms;
+}
+
+.lp-hero-copy[data-ready] .lp-hero-title,
+.lp-hero-copy[data-ready] .lp-hero-lead {
+  opacity: 1;
+  transform: none;
+}
+
+.lp-hero-lead p {
+  margin: 0;
+  color: var(--lp-chalk);
+  font-size: var(--lp-text-base);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.lp-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lp-space-xs) clamp(1rem, 4vw, 1.5rem);
+  margin-top: var(--lp-space-xs);
+}
+
+/* A short upright screen: the paragraph steps down a size so the lamp is not behind the headline. */
+@media (max-height: 40rem) and (max-aspect-ratio: 1/1) {
+  .lp-hero-lead p {
+    font-size: var(--lp-text-ui);
+    line-height: 1.4;
+  }
+}
+
+/* The slip that names the sheet the camera has come down to. */
+.lp-hero-close {
+  display: grid;
+  gap: var(--lp-space-sm);
+  justify-items: start;
+  width: min(100% - 2 * var(--lp-gutter), 24rem);
+  margin: 0 var(--lp-gutter) clamp(1.25rem, 4svh, 2.5rem);
+  padding: var(--lp-space-md) var(--lp-space-lg) var(--lp-space-lg);
+  background: var(--lp-paper);
+  color: var(--lp-ink);
+  border-radius: 2px;
+  box-shadow: 0 1.5rem 3rem -1.5rem var(--lp-shadow);
+}
+
+.lp-hero-close .lp-cite {
+  color: var(--lp-ink-2);
+}
+
+.lp-hero-close-text {
+  margin: 0;
+  font-family: var(--lp-font-problem);
+  font-size: var(--lp-text-lg);
+  line-height: 1.4;
+}
+
+.lp-cue {
+  display: none;
+}
+
+/*
+ * The citations pinned to the objects. Their type is one size on every screen; how far the words stand
+ * off their dots is measured in --u, a length the page sets from the width the picture is drawn at, so
+ * a citation keeps its place beside its object whether the picture is a phone's or a wall's.
+ */
+.lp-tags {
+  --u: 0.75rem;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--lp-text-xs);
+}
+
+.lp-tag {
+  position: absolute;
+  width: 0;
+  height: 0;
+  transition: opacity var(--lp-dur-short) var(--lp-ease-out), visibility 0s;
+}
+
+/* Under the words: out of sight and out of reach until they have gone. */
+.lp-tag[data-under] {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity var(--lp-dur-short) var(--lp-ease-out), visibility 0s linear var(--lp-dur-short);
+}
+
+/* A point is small; a finger is not. The button is a finger wide, with the dot at its centre. */
+.lp-tag-point {
+  position: absolute;
+  left: -1.375rem;
+  top: -1.375rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--lp-chalk);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lp-tag-dot {
+  position: absolute;
+  left: calc(50% - 0.3125rem);
+  top: calc(50% - 0.3125rem);
+  width: 0.625rem;
+  height: 0.625rem;
+  border: 1.5px solid var(--lp-lamp);
+  border-radius: 50%;
+  background: var(--lp-night);
+  transition: background-color var(--lp-dur-micro) var(--lp-ease-out);
+}
+
+.lp-tag-point:active .lp-tag-dot {
+  background: var(--lp-lamp-deep);
+}
+
+/*
+ * The words and the line that leads to them. Some citations are written out; the rest are their dots
+ * until a pointer or the keyboard asks. Which is which is told by data-words: always, on a wide screen,
+ * or only when asked.
+ */
+.lp-tag-words {
+  position: absolute;
+  left: calc(50% + var(--dx) * var(--u));
+  top: calc(50% + var(--dy) * var(--u));
+  transform: translateY(-50%);
+  visibility: hidden;
+}
+
+.lp-tag[data-end] .lp-tag-words {
+  transform: translate(-100%, -50%);
+}
+
+.lp-tag-lead {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(var(--reach) * var(--u));
+  height: 1px;
+  background: var(--lp-lamp);
+  opacity: 0.7;
+  transform-origin: 0 50%;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.lp-tag[data-words='always'] .lp-tag-words,
+.lp-tag[data-words='always'] .lp-tag-lead,
+.lp-tag-point:focus-visible .lp-tag-words,
+.lp-tag:has(.lp-tag-point:focus-visible) .lp-tag-lead {
+  visibility: visible;
+}
+
+.lp-tag-cite {
+  display: block;
+  padding: 0.25rem 0.5rem;
+  background: color-mix(in oklch, var(--lp-night) 78%, transparent);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* The slip a citation opens: what the object is, and what the problem asks of it. */
+.lp-tag-slip {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 0.5rem);
+  z-index: var(--lp-z-raised);
+  display: grid;
+  gap: 0.25rem;
+  width: 14.5rem;
+  padding: 0.75rem 1rem;
+  background: var(--lp-paper);
+  color: var(--lp-ink);
+  border-radius: 2px;
+  box-shadow: 0 1.25rem 2.5rem -1.25rem var(--lp-shadow);
+  font-family: var(--lp-font-ui);
+  font-size: var(--lp-text-sm);
+  line-height: 1.4;
+  white-space: normal;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity var(--lp-dur-micro) var(--lp-ease-out), visibility 0s linear var(--lp-dur-micro);
+}
+
+.lp-tag[data-end] .lp-tag-slip {
+  left: auto;
+  right: 0;
+}
+
+.lp-tag[data-drop] .lp-tag-slip {
+  top: calc(100% + 0.5rem);
+  bottom: auto;
+}
+
+.lp-tag-slip b {
+  font-family: var(--lp-font-display);
+  font-size: var(--lp-text-lg);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.lp-tag-slip em {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 0.25rem;
+  color: var(--lp-ink-2);
+  font-style: normal;
+  font-weight: 550;
+}
+
+.lp-tag-point:focus-visible {
+  outline-offset: -0.75rem;
+}
+
+.lp-tag-point:focus-visible .lp-tag-dot {
+  background: var(--lp-lamp);
+}
+
+/* The keyboard is answered at once. */
+.lp-tag-point:focus-visible .lp-tag-slip {
+  visibility: visible;
+  opacity: 1;
+  transition-delay: 0s;
+}
+
+.lp-tag:has(.lp-tag-point:focus-visible) {
+  z-index: var(--lp-z-raised);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lp-tag-point:hover .lp-tag-dot {
+    background: var(--lp-lamp);
+  }
+
+  .lp-tag-point:hover .lp-tag-words,
+  .lp-tag:has(.lp-tag-point:hover) .lp-tag-lead {
+    visibility: visible;
+  }
+
+  /* A pointer is answered after a beat, so one that is only crossing the desk opens nothing. */
+  .lp-tag-point:hover .lp-tag-slip {
+    visibility: visible;
+    opacity: 1;
+    transition-delay: 180ms;
+  }
+
+  .lp-tag:has(.lp-tag-point:hover) {
+    z-index: var(--lp-z-raised);
+  }
+}
+
+/* The narrowest phones: the mark and the two ways in still share one line. */
+@media (max-width: 22.4rem) {
+  .lp-nav {
+    gap: var(--lp-space-xs);
+    padding-inline: 0.75rem;
+  }
+
+  .lp-brand {
+    gap: 0.25rem;
+  }
+
+  .lp-nav-actions {
+    gap: 0.125rem;
+  }
+
+  .lp-nav-link {
+    padding-inline: 0.25rem;
+  }
+
+  .lp-nav-contents {
+    padding-right: 0;
+  }
+}
+
+/* A phone on its side: the screen is short, so the headline and the paragraph share its foot side by side. */
+@media (min-aspect-ratio: 11/10) and (max-width: 59.99rem) {
+  .lp-hero-copy {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    align-items: end;
+    gap: var(--lp-space-lg);
+  }
+
+  .lp-hero-lead {
+    margin-top: 0;
+  }
+}
+
+/* A screen wide enough for the words to be set into the picture's quiet corners. */
+@media (min-width: 60rem) and (min-aspect-ratio: 11/10) {
+  .lp {
+    --lp-text-display: min(clamp(3.4rem, 5.3vw + 0.55rem, 5.5rem), 12.4svh);
+  }
+
+  .lp-contents-list a {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: var(--lp-space-lg);
+    padding-block: 1rem;
+  }
+
+  .lp-hero {
+    height: 330svh;
+  }
+
+  .lp-hero-stage {
+    display: block;
+  }
+
+  .lp-film {
+    position: absolute;
+    inset: 0;
+  }
+
+  .lp-hero-copy {
+    position: absolute;
+    inset: 0;
+    /* An absolutely placed box that is told where to align shrinks to its content; this one is the whole stage. */
+    align-self: stretch;
+    padding: 0;
+    pointer-events: none;
+  }
+
+  /* Two shades, one for each corner the words are set in. */
+  .lp-hero-copy::before {
+    inset: 0;
+    background:
+      linear-gradient(to bottom, color-mix(in oklch, var(--lp-night) 58%, transparent), color-mix(in oklch, var(--lp-night) 0%, transparent) 22%),
+      radial-gradient(52% 58% at 100% 100%, color-mix(in oklch, var(--lp-night) 82%, transparent), color-mix(in oklch, var(--lp-night) 0%, transparent) 72%);
+  }
+
+  .lp-hero-title {
+    position: absolute;
+    left: var(--lp-gutter);
+    top: clamp(5.75rem, 14svh, 9.25rem);
+    max-width: 8.6em;
+  }
+
+  .lp-hero-lead {
+    position: absolute;
+    right: var(--lp-gutter);
+    bottom: clamp(2.25rem, 7svh, 4.5rem);
+    width: min(24.5rem, 30vw);
+    margin: 0;
+    pointer-events: auto;
+  }
+
+  .lp-hero-close {
+    position: absolute;
+    left: var(--lp-gutter);
+    bottom: clamp(2.25rem, 8svh, 5rem);
+    align-self: auto;
+    width: 22.5rem;
+    margin: 0;
+    rotate: -1.1deg;
+  }
+
+  .lp-cue {
+    position: absolute;
+    left: var(--lp-gutter);
+    bottom: clamp(2.25rem, 7svh, 4.5rem);
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: var(--lp-space-sm);
+    margin: 0;
+    color: var(--lp-mist);
+    font-size: var(--lp-text-sm);
+    letter-spacing: 0.01em;
+    pointer-events: none;
+  }
+
+  .lp-cue i {
+    width: 1px;
+    height: 2.25rem;
+    background: var(--lp-lamp);
+  }
+
+  .lp-tag[data-words='wide'] .lp-tag-words,
+  .lp-tag[data-words='wide'] .lp-tag-lead {
+    visibility: visible;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Paper: the slip a problem is on
+ * ------------------------------------------------------------------------- */
+
+.lp-slip {
+  display: grid;
+  gap: var(--lp-space-lg);
+  min-width: 0;
+  padding: clamp(1.25rem, 3.2vw, 2.5rem);
+  background: var(--lp-paper);
+  color: var(--lp-ink);
+  border-radius: 2px;
+  box-shadow: 0 2rem 4rem -2rem var(--lp-shadow);
+}
+
+.lp-slip-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--lp-space-xs) var(--lp-space-md);
+  padding-bottom: var(--lp-space-sm);
+  border-bottom: 1px solid var(--lp-ink);
+}
+
+.lp-slip-kind {
+  font-size: var(--lp-text-sm);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.lp-slip .lp-cite {
+  color: var(--lp-ink-2);
+}
+
+.lp-slip-prompt {
+  margin: 0;
+  font-family: var(--lp-font-problem);
+  font-size: var(--lp-text-xl);
+  line-height: 1.46;
+  text-wrap: pretty;
+}
+
+.lp-slip-prompt .katex,
+.lp-choice .katex,
+.lp-slip-foot .katex {
+  font-size: 1em;
+}
+
+.lp-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+  gap: var(--lp-space-2xs) var(--lp-space-sm);
+}
+
+.lp-choice {
+  position: relative;
+  display: inline-flex;
+  justify-self: start;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.25rem 0.75rem;
+  border: 0;
+  border-radius: 2px;
+  background: none;
+  color: var(--lp-ink);
+  font-family: var(--lp-font-problem);
+  font-size: var(--lp-text-xl);
+  line-height: 1.2;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--lp-dur-micro) var(--lp-ease-out);
+}
+
+.lp-choice-letter {
+  font-weight: 700;
+}
+
+.lp-choice:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.lp-choice:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.lp-choice[data-state='wrong'] {
+  color: var(--lp-red);
+}
+
+/* On paper the ring is ink: the lamp's colour would not show against it. */
+.lp-slip :focus-visible,
+.lp-plan :focus-visible,
+.lp-notes-sheet :focus-visible,
+.lp-hero-close :focus-visible {
+  outline-color: var(--lp-ink);
+}
+
+/* The pencil ring round a choice: drawn, not switched on. */
+.lp-ring {
+  position: absolute;
+  inset: 0.1rem -0.1rem;
+  width: calc(100% + 0.2rem);
+  height: calc(100% - 0.2rem);
+  overflow: visible;
+  color: var(--lp-graphite);
+  pointer-events: none;
+}
+
+.lp-choice[data-state='wrong'] .lp-ring {
+  color: var(--lp-red);
+}
+
+.lp-ring path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: lp-draw 380ms var(--lp-ease-out) forwards;
+}
+
+@keyframes lp-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+.lp-answer {
+  display: grid;
+  gap: var(--lp-space-xs);
+}
+
+.lp-answer label {
+  color: var(--lp-ink-2);
+  font-size: var(--lp-text-sm);
+}
+
+.lp-answer-row {
+  display: flex;
+  align-items: stretch;
+  gap: var(--lp-space-sm);
+}
+
+.lp-answer input {
+  width: 6.5ch;
+  min-height: 3rem;
+  padding: 0 0.5rem;
+  border: 0;
+  border-bottom: 2px solid var(--lp-ink);
+  border-radius: 0;
+  background: var(--lp-paper-2);
+  color: var(--lp-ink);
+  font-family: var(--lp-font-problem);
+  font-size: var(--lp-text-h3);
+  line-height: 1;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.lp-answer[data-state='wrong'] input {
+  border-bottom-color: var(--lp-red);
+  color: var(--lp-red);
+}
+
+.lp-answer input:read-only {
+  background: none;
+}
+
+.lp-slip-foot {
+  display: grid;
+  gap: var(--lp-space-sm);
+  /* A line is kept for what comes back, so the first word of it does not push the page down. */
+  min-height: 1lh;
+}
+
+.lp-slip-foot p {
+  margin: 0;
+  font-size: var(--lp-text-base);
+  line-height: 1.5;
+}
+
+.lp-slip-foot .lp-slip-reason {
+  font-family: var(--lp-font-problem);
+  font-size: var(--lp-text-lg);
+}
+
+.lp-slip-reason b {
+  font-family: var(--lp-font-ui);
+  font-size: var(--lp-text-base);
+  font-weight: 600;
+}
+
+.lp-slip-miss {
+  color: var(--lp-red);
+}
+
+.lp-slip-foot .lp-slip-nudge {
+  padding-left: var(--lp-space-md);
+  border-left: 1px solid var(--lp-paper-rule);
+  color: var(--lp-ink-2);
+  font-family: var(--lp-font-problem);
+  font-size: var(--lp-text-lg);
+  font-style: italic;
+}
+
+.lp-slip-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--lp-space-lg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lp-choice:hover:not(:disabled):not([data-state]) {
+    background: var(--lp-paper-2);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Pick one up
+ * ------------------------------------------------------------------------- */
+
+.lp-try {
+  padding-block: var(--lp-space-3xl) var(--lp-space-2xl);
+}
+
+/* Six photographs to choose from. On a phone they are two rows of three, so none is off the edge of the screen. */
+.lp-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--lp-space-md) var(--lp-space-sm);
+  margin: var(--lp-space-xl) 0 var(--lp-space-lg);
+  padding: 0.25rem;
+}
+
+.lp-strip-item {
+  display: grid;
+  gap: 0.125rem;
+  justify-items: start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--lp-mist);
+  font-family: var(--lp-font-ui);
+  text-align: left;
+  cursor: pointer;
+}
+
+.lp-strip-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  margin-bottom: 0.25rem;
+  border-radius: 2px;
+  outline: 2px solid transparent;
+  outline-offset: 3px;
+  opacity: 0.6;
+  transition: opacity var(--lp-dur-short) var(--lp-ease-out);
+}
+
+.lp-strip-name {
+  color: var(--lp-chalk);
+  font-size: var(--lp-text-ui);
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* The citation is on the slip below as well; under a small photograph there is no room to repeat it. */
+.lp-strip-cite {
+  display: none;
+  font-size: var(--lp-text-xs);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.lp-strip-item[aria-selected='true'] img {
+  outline-color: var(--lp-lamp);
+  opacity: 1;
+}
+
+.lp-strip-item[aria-selected='true'] .lp-strip-cite {
+  color: var(--lp-lamp);
+}
+
+.lp-strip-item:focus-visible {
+  outline: none;
+}
+
+.lp-strip-item:focus-visible img {
+  outline-color: var(--lp-focus);
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lp-strip-item:hover img {
+    opacity: 1;
+  }
+}
+
+.lp-try-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--lp-space-lg);
+  align-items: start;
+}
+
+.lp-try-plate {
+  margin: 0;
+}
+
+.lp-try-frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--lp-night-2);
+}
+
+.lp-plate-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity var(--lp-dur-long) var(--lp-ease-out);
+}
+
+.lp-plate-image[data-arrived] {
+  opacity: 1;
+}
+
+.lp figcaption {
+  margin-top: var(--lp-space-sm);
+  color: var(--lp-mist);
+  font-size: var(--lp-text-sm);
+  line-height: 1.45;
+}
+
+.lp figcaption .katex {
+  font-size: 1.05em;
+}
+
+@media (min-width: 60rem) {
+  .lp-strip {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--lp-space-lg);
+  }
+
+  .lp-strip-cite {
+    display: block;
+  }
+
+  .lp-try-body {
+    grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 3vw, 3rem);
+  }
+
+  .lp-try-body .lp-slip {
+    margin-top: var(--lp-space-xl);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * The sheets the page draws on
+ * ------------------------------------------------------------------------- */
+
+.lp-hands,
+.lp-level {
+  padding-block: var(--lp-space-2xl);
+}
+
+.lp-hands-grid,
+.lp-level-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--lp-space-xl);
+  align-items: center;
+}
+
+.lp-hands-copy,
+.lp-level-copy {
+  display: grid;
+  gap: var(--lp-space-lg);
+  min-width: 0;
+}
+
+/* On a phone the sheet is the picture: the photograph is cropped to it. */
+.lp-sheet {
+  position: relative;
+  margin: 0 calc(-1 * var(--lp-gutter));
+}
+
+.lp-sheet-view {
+  position: relative;
+  aspect-ratio: calc(var(--w) * var(--pw)) / calc(var(--h) * var(--ph));
+  overflow: hidden;
+  background: var(--lp-paper-2);
+}
+
+.lp-sheet-view .lp-plate-image {
+  position: absolute;
+  left: calc(-100% * var(--pl) / var(--pw));
+  top: calc(-100% * var(--pt) / var(--ph));
+  width: calc(100% / var(--pw));
+  height: calc(100% / var(--ph));
+  max-width: none;
+  object-fit: fill;
+}
+
+.lp-sheet-drawing {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: multiply;
+  touch-action: pan-y;
+}
+
+.lp-sheet figcaption {
+  padding-inline: var(--lp-gutter);
+}
+
+/* What is printed on the sheet, and what is pencilled. The units are the sheet's millimetres. */
+.lp-print {
+  fill: var(--lp-ink);
+  stroke: none;
+  font-family: var(--lp-font-problem);
+  font-size: 7.6px;
+}
+
+.lp-print rect,
+.lp-print path {
+  fill: none;
+  stroke: var(--lp-ink);
+  stroke-width: 0.32;
+}
+
+.lp-print rect[data-next] {
+  stroke-width: 0.7;
+}
+
+.lp-print .lp-print-rule {
+  stroke: var(--lp-ink-2);
+  stroke-width: 0.25;
+  stroke-dasharray: 1.4 1.4;
+}
+
+.lp-print-small {
+  font-size: 7px;
+}
+
+/* The names of the levels along the scale. On a phone only the two ends are named: the rest would be too small to read. */
+.lp-print-label {
+  fill: var(--lp-ink-2);
+  font-family: var(--lp-font-ui);
+  font-size: 8.4px;
+  font-weight: 500;
+}
+
+.lp-print-label[data-mid] {
+  display: none;
+}
+
+.lp-print-label[data-here] {
+  fill: var(--lp-ink);
+  font-weight: 700;
+}
+
+.lp-pencil {
+  fill: none;
+  stroke: var(--lp-graphite);
+  stroke-width: 0.62;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: url(#lp-pencil);
+}
+
+/* A filter is redrawn whole on every change, so while something is being dragged the line goes plain. */
+.lp-sheet-drawing[data-dragging] .lp-pencil {
+  filter: none;
+}
+
+.lp-pencil-line {
+  stroke-width: 0.46;
+}
+
+.lp-pencil-fine {
+  stroke-width: 0.36;
+}
+
+.lp-pencil-curve {
+  stroke-width: 0.8;
+}
+
+.lp-pencil-text {
+  fill: var(--lp-graphite);
+  stroke: none;
+  font-family: var(--lp-font-problem);
+  font-size: 7.5px;
+  font-style: italic;
+}
+
+.lp-pencil-tick,
+.lp-pencil-cross {
+  stroke-width: 0.95;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: lp-draw 340ms var(--lp-ease-out) forwards;
+}
+
+.lp-pencil-cross {
+  stroke: var(--lp-red);
+}
+
+.lp-handle {
+  cursor: grab;
+  touch-action: none;
+}
+
+.lp-sheet-drawing[data-dragging] .lp-handle {
+  cursor: grabbing;
+}
+
+.lp-handle-hit {
+  fill: transparent;
+  stroke: none;
+}
+
+.lp-handle-grip {
+  fill: var(--lp-paper);
+  stroke: var(--lp-red);
+  stroke-width: 0.9;
+}
+
+.lp-slip-small {
+  gap: var(--lp-space-md);
+  padding: clamp(1rem, 2.4vw, 1.75rem);
+}
+
+.lp-slip-small .lp-slip-prompt {
+  font-size: var(--lp-text-lg);
+}
+
+.lp-slip-small .lp-choice {
+  font-size: var(--lp-text-lg);
+}
+
+.lp-hands-controls,
+.lp-level-controls {
+  display: grid;
+  gap: 0;
+}
+
+.lp-hands-controls label,
+.lp-level-controls label {
+  color: var(--lp-mist);
+  font-size: var(--lp-text-sm);
+}
+
+.lp-hands-read {
+  margin: 0;
+  color: var(--lp-mist);
+}
+
+.lp-figure {
+  color: var(--lp-chalk);
+  font-family: var(--lp-font-display);
+  font-size: var(--lp-text-h3);
+  line-height: 1;
+}
+
+.lp-readout {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--lp-space-md);
+  margin: 0;
+  padding-block: var(--lp-space-md);
+  border-block: 1px solid var(--lp-rule);
+}
+
+.lp-readout dt {
+  color: var(--lp-mist);
+  font-size: var(--lp-text-sm);
+}
+
+.lp-readout dd {
+  margin: 0;
+  font-size: var(--lp-text-lg);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.lp-readout dd span {
+  color: var(--lp-mist);
+  font-weight: 400;
+}
+
+.lp-level-result {
+  margin: 0;
+  min-height: 1.6em;
+  color: var(--lp-mist);
+  font-size: var(--lp-text-lg);
+}
+
+.lp-level-result[data-done] {
+  color: var(--lp-chalk);
+}
+
+.lp-level-result b {
+  color: var(--lp-lamp);
+  font-weight: 600;
+}
+
+.lp-level .lp-text-btn,
+.lp-morning .lp-text-btn {
+  color: var(--lp-chalk);
+  text-decoration-color: var(--lp-lamp);
+}
+
+@media (min-width: 60rem) {
+  .lp-hands,
+  .lp-level {
+    padding-block: var(--lp-space-3xl);
+  }
+
+  .lp-hands-grid {
+    grid-template-columns: minmax(0, 0.74fr) minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 4rem);
+  }
+
+  .lp-level-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.7fr);
+    gap: clamp(2rem, 4vw, 4rem);
+  }
+
+  /* Wide enough for the whole photograph: the sheet lies on the desk, pencil beside it. */
+  .lp-sheet {
+    margin: 0;
+  }
+
+  .lp-sheet-view {
+    aspect-ratio: var(--w) / var(--h);
+    border-radius: 2px;
+  }
+
+  .lp-sheet-view .lp-plate-image {
+    position: static;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .lp-sheet-drawing {
+    inset: auto;
+    left: calc(100% * var(--pl));
+    top: calc(100% * var(--pt));
+    width: calc(100% * var(--pw));
+    height: calc(100% * var(--ph));
+  }
+
+  .lp-sheet figcaption {
+    padding-inline: 0;
+  }
+
+  .lp-print-label {
+    font-size: 5.8px;
+  }
+
+  .lp-print-label[data-mid] {
+    display: inline;
+  }
+
+  .lp-print-small {
+    font-size: 5.6px;
+  }
+
+  .lp-hands .lp-sheet {
+    margin-right: calc(-1 * min(var(--lp-gutter), 3rem));
+  }
+
+  .lp-level .lp-sheet {
+    margin-left: calc(-1 * min(var(--lp-gutter), 3rem));
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * The pile
+ * ------------------------------------------------------------------------- */
+
+.lp-archive {
+  padding-block: var(--lp-space-2xl) var(--lp-space-3xl);
+}
+
+.lp-archive-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--lp-space-xl);
+}
+
+.lp-archive-pile {
+  margin: 0;
+  width: min(100%, 26rem);
+}
+
+.lp-archive-pile .lp-plate-image {
+  aspect-ratio: 2 / 3;
+  height: auto;
+  border-radius: 2px;
+}
+
+.lp-archive-copy {
+  display: grid;
+  gap: var(--lp-space-lg);
+  justify-items: start;
+  min-width: 0;
+}
+
+.lp-figures {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  gap: var(--lp-space-md) clamp(1.25rem, 5vw, 3rem);
+  margin: 0;
+}
+
+.lp-figures div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.lp-figures dt {
+  margin-top: 0.5rem;
+  color: var(--lp-mist);
+  font-size: var(--lp-text-sm);
+}
+
+.lp-figures dd {
+  margin: 0;
+  font-family: var(--lp-font-display);
+  font-size: var(--lp-text-h2);
+  line-height: 1;
+}
+
+.lp-ledger {
+  width: 100%;
+  max-width: 36rem;
+  border-collapse: collapse;
+  font-size: var(--lp-text-base);
+}
+
+.lp-ledger th,
+.lp-ledger td {
+  padding: 0.75rem 0.75rem 0.75rem 0;
+  border-bottom: 1px solid var(--lp-rule);
+  text-align: left;
+  vertical-align: baseline;
+}
+
+.lp-ledger thead th {
+  color: var(--lp-mist);
+  font-size: var(--lp-text-sm);
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.lp-ledger tbody th {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.lp-ledger td {
+  color: var(--lp-mist);
+}
+
+.lp-ledger .lp-num {
+  padding-right: 0;
+  padding-left: 0.75rem;
+  color: var(--lp-chalk);
+  text-align: right;
+}
+
+.lp-ledger thead .lp-num {
+  color: var(--lp-mist);
+}
+
+@media (min-width: 60rem) {
+  .lp-archive-grid {
+    grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 7vw, 7rem);
+    align-items: center;
+  }
+
+  .lp-archive-pile {
+    width: 100%;
+    margin-top: calc(-1 * var(--lp-space-2xl));
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * What an account is for
+ * ------------------------------------------------------------------------- */
+
+.lp-account {
+  padding-block: var(--lp-space-xl) var(--lp-space-3xl);
+}
+
+.lp-account-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--lp-space-xl);
+}
+
+.lp-account-copy {
+  display: grid;
+  gap: var(--lp-space-lg);
+  min-width: 0;
+}
+
+.lp-uses {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--lp-rule);
+}
+
+.lp-use {
+  display: grid;
+  gap: 0.25rem;
+  width: 100%;
+  padding: 1.25rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--lp-rule);
+  background: none;
+  color: var(--lp-chalk);
+  font-family: var(--lp-font-ui);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.lp-use-title {
+  font-family: var(--lp-font-display);
+  font-size: var(--lp-text-h3);
+  line-height: 1.15;
+}
+
+.lp-use-body {
+  max-width: 34rem;
+  color: var(--lp-mist);
+  font-size: var(--lp-text-base);
+}
+
+.lp-use-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.125rem;
+  color: var(--lp-lamp);
+  font-size: var(--lp-text-ui);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.lp-use-action .lp-arrow {
+  transition: transform var(--lp-dur-short) var(--lp-ease-out);
+}
+
+.lp-account-note {
+  margin: 0;
+  max-width: 34rem;
+  color: var(--lp-mist);
+}
+
+.lp-account-plate {
+  margin: 0;
+}
+
+.lp-account-plate .lp-plate-image {
+  aspect-ratio: 4 / 3;
+  height: auto;
+  border-radius: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lp-use:hover .lp-use-action .lp-arrow {
+    transform: translateX(3px);
+  }
+}
+
+@media (min-width: 60rem) {
+  .lp-account-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.78fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: start;
+  }
+
+  .lp-account-plate {
+    margin-top: calc(var(--lp-text-h2) * 1.07 + var(--lp-space-lg));
+  }
+
+  .lp-account-plate .lp-plate-image {
+    aspect-ratio: 1 / 1.04;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Pricing: three slips
+ * ------------------------------------------------------------------------- */
+
+.lp-plans {
+  padding-block: var(--lp-space-2xl) var(--lp-space-3xl);
+}
+
+.lp-plans-head {
+  max-width: none;
+}
+
+.lp-cycle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--lp-space-lg);
+}
+
+.lp-cycle button {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--lp-mist);
+  font-family: var(--lp-font-ui);
+  font-size: var(--lp-text-ui);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.lp-cycle button[aria-checked='true'] {
+  color: var(--lp-chalk);
+  text-decoration: underline;
+  text-decoration-color: var(--lp-lamp);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.45em;
+}
+
+.lp-plan-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--lp-space-lg);
+  margin-top: var(--lp-space-xl);
+  align-items: start;
+}
+
+.lp-plan {
+  display: grid;
+  gap: var(--lp-space-md);
+  align-content: start;
+  min-width: 0;
+  padding: clamp(1.25rem, 2.6vw, 2rem);
+  background: var(--lp-paper);
+  color: var(--lp-ink);
+  border-radius: 2px;
+  box-shadow: 0 2rem 4rem -2rem var(--lp-shadow);
+}
+
+.lp-plan[data-plan='team'] {
+  background: var(--lp-paper-2);
+}
+
+.lp-plan-name {
+  margin: 0;
+  font-family: var(--lp-font-ui);
+  font-size: var(--lp-text-base);
+  font-weight: 600;
+  font-variant-numeric: normal;
+}
+
+.lp-plan-price {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+}
+
+.lp-plan-price strong {
+  font-family: var(--lp-font-display);
+  font-size: var(--lp-text-h2);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.lp-plan-price span,
+.lp-plan-for,
+.lp-plan-plus,
+.lp-plan-fine {
+  margin: 0;
+  color: var(--lp-ink-2);
+  font-size: var(--lp-text-ui);
+  line-height: 1.45;
+}
+
+.lp-plan-for {
+  color: var(--lp-ink);
+  font-size: var(--lp-text-base);
+}
+
+.lp-plan-plus {
+  padding-top: var(--lp-space-sm);
+  border-top: 1px solid var(--lp-paper-rule);
+}
+
+.lp-plan-list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lp-plan-list li {
+  display: grid;
+  grid-template-columns: 1rem minmax(0, 1fr);
+  gap: 0.5rem;
+  align-items: start;
+  line-height: 1.4;
+}
+
+.lp-plan-list li[data-state='planned'] {
+  color: var(--lp-ink-2);
+}
+
+.lp-plan-list em {
+  font-size: var(--lp-text-sm);
+  font-style: normal;
+  white-space: nowrap;
+}
+
+.lp-plan-mark {
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.25rem;
+}
+
+.lp-plan-action {
+  display: grid;
+  gap: var(--lp-space-sm);
+  justify-items: start;
+  margin-top: var(--lp-space-xs);
+}
+
+.lp-promises {
+  display: grid;
+  gap: var(--lp-space-md) var(--lp-space-xl);
+  margin: var(--lp-space-2xl) 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--lp-mist);
+}
+
+.lp-promises b {
+  color: var(--lp-chalk);
+  font-weight: 600;
+}
+
+@media (min-width: 60rem) {
+  .lp-plans-head {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+
+  .lp-plan-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.14fr) minmax(0, 0.94fr);
+    gap: clamp(1rem, 2vw, 1.75rem);
+  }
+
+  /* Three slips put down by hand: none of them square to the others. */
+  .lp-plan[data-plan='free'] {
+    margin-top: var(--lp-space-xl);
+    rotate: -0.5deg;
+  }
+
+  .lp-plan[data-plan='pro'] {
+    rotate: 0.35deg;
+  }
+
+  .lp-plan[data-plan='team'] {
+    margin-top: var(--lp-space-3xl);
+    rotate: -0.25deg;
+  }
+
+  .lp-promises {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Notes for candidates
+ * ------------------------------------------------------------------------- */
+
+.lp-notes {
+  padding-block: var(--lp-space-xl) var(--lp-space-3xl);
+}
+
+.lp-notes-sheet {
+  max-width: 66rem;
+  padding: clamp(1.5rem, 5vw, 4.25rem);
+  background: var(--lp-paper);
+  color: var(--lp-ink);
+  border-radius: 2px;
+  box-shadow: 0 2.5rem 5rem -2.5rem var(--lp-shadow);
+}
+
+.lp-notes-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--lp-space-md) var(--lp-space-xl);
+  padding-bottom: var(--lp-space-lg);
+  border-bottom: 1px solid var(--lp-ink);
+}
+
+.lp-notes-list {
+  margin: var(--lp-space-lg) 0 0;
+}
+
+.lp-notes-list div {
+  padding-block: var(--lp-space-md);
+  break-inside: avoid;
+}
+
+.lp-notes-list dt {
+  font-family: var(--lp-font-display);
+  font-size: var(--lp-text-xl);
+  line-height: 1.2;
+}
+
+.lp-notes-list dd {
+  margin: 0.5rem 0 0;
+  max-width: 36rem;
+  color: var(--lp-ink-2);
+  line-height: 1.55;
+}
+
+@media (min-width: 60rem) {
+  .lp-notes-sheet {
+    margin-left: clamp(0rem, 6vw, 7rem);
+  }
+
+  .lp-notes-list {
+    columns: 2;
+    column-gap: clamp(2rem, 5vw, 4.5rem);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * The close: the same desk, the next morning
+ * ------------------------------------------------------------------------- */
+
+.lp-morning {
+  position: relative;
+  display: grid;
+  grid-template-rows: 54svh auto;
+  background: var(--lp-night);
+}
+
+.lp-morning-picture {
+  position: relative;
+  grid-area: 1 / 1;
+  overflow: hidden;
+  container-type: size;
+}
+
+.lp-morning-day {
+  position: absolute;
+  inset: 0;
+}
+
+.lp-morning-veil {
+  display: none;
+}
+
+.lp-morning-copy {
+  display: grid;
+  gap: var(--lp-space-lg);
+  padding: var(--lp-space-xl) var(--lp-gutter) var(--lp-space-2xl);
+}
+
+.lp-morning-lead {
+  display: grid;
+  gap: var(--lp-space-lg);
+  justify-items: start;
+  max-width: 30rem;
+}
+
+.lp-morning-lead p {
+  margin: 0;
+  font-size: var(--lp-text-lg);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+/* The last screen is the first one again, by daylight: the words sit where they sat then. */
+@media (min-width: 60rem) and (min-aspect-ratio: 11/10) {
+  .lp-morning {
+    display: block;
+    min-height: 100svh;
+  }
+
+  .lp-morning-picture {
+    position: absolute;
+    inset: 0;
+  }
+
+  .lp-morning-veil {
+    position: absolute;
+    inset: 0;
+    display: block;
+    background:
+      linear-gradient(to bottom, color-mix(in oklch, var(--lp-night) 100%, transparent), color-mix(in oklch, var(--lp-night) 0%, transparent) 30%),
+      radial-gradient(52% 58% at 100% 100%, color-mix(in oklch, var(--lp-night) 86%, transparent), color-mix(in oklch, var(--lp-night) 0%, transparent) 72%);
+    pointer-events: none;
+  }
+
+  .lp-morning-copy {
+    position: absolute;
+    inset: 0;
+    padding: 0;
+    pointer-events: none;
+  }
+
+  .lp-morning-title {
+    position: absolute;
+    left: var(--lp-gutter);
+    top: clamp(5.75rem, 14svh, 9.25rem);
+    max-width: 11.5em;
+    font-size: min(var(--lp-text-h2) * 1.18, 9.4svh);
+  }
+
+  .lp-morning-lead {
+    position: absolute;
+    right: var(--lp-gutter);
+    bottom: clamp(2.25rem, 7svh, 4.5rem);
+    width: min(24.5rem, 30vw);
+    pointer-events: auto;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * The foot
+ * ------------------------------------------------------------------------- */
+
+.lp-foot {
+  padding-block: var(--lp-space-2xl) var(--lp-space-xl);
+  border-top: 1px solid var(--lp-rule);
+  background: var(--lp-night);
+}
+
+.lp-foot-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--lp-space-xl);
+}
+
+.lp-foot-brand p,
+.lp-colophon p {
+  margin: var(--lp-space-xs) 0 0;
+  color: var(--lp-mist);
+}
+
+.lp-colophon h2 {
+  margin: 0;
+  font-family: var(--lp-font-ui);
+  font-size: var(--lp-text-sm);
+  font-weight: 600;
+  font-variant-numeric: normal;
+}
+
+.lp-colophon p {
+  max-width: 34rem;
+  font-size: var(--lp-text-ui);
+  line-height: 1.55;
+}
+
+.lp-foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  gap: 0 var(--lp-space-lg);
+}
+
+.lp-foot-links a,
+.lp-foot-links button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--lp-chalk);
+  font-family: var(--lp-font-ui);
+  font-size: var(--lp-text-ui);
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-color: var(--lp-rule);
+  text-underline-offset: 0.3em;
+  cursor: pointer;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lp-foot-links a:hover,
+  .lp-foot-links button:hover {
+    text-decoration-color: var(--lp-lamp);
+  }
+}
+
+@media (min-width: 60rem) {
+  .lp-foot-grid {
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr) auto;
+    gap: clamp(2rem, 5vw, 5rem);
+  }
+
+  .lp-foot-links {
+    flex-direction: column;
+    gap: 0;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Less motion
+ * ------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-ring path,
+  .lp-pencil-tick,
+  .lp-pencil-cross {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .lp-hero-title,
+  .lp-hero-lead {
+    transform: none;
+  }
+
+  .lp-nav[data-hidden] {
+    transform: none;
+  }
+
+  .lp-use:hover .lp-use-action .lp-arrow {
+    transform: none;
+  }
+
+  .lp-tag,
+  .lp-tag-slip,
+  .lp-film-frames,
+  .lp-plate-image {
+    transition: none;
+  }
+}

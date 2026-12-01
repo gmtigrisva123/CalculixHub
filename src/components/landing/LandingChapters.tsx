@@ -1,55 +1,39 @@
 /**
- * Everything on the landing page below the first two screens, as one bundle.
- * See chapters.ts for why it is mounted separately from the hero.
- *
- * The eight chapters are not mounted in one go either. Together they are some
- * eighteen screens of markup, and laying all of that out at once holds the
- * browser for the better part of a second. They go in one at a time, top to
- * bottom, each in a moment when the browser is idle, so no single frame waits
- * for more than one chapter. A reader would have to out-scroll the page's
- * first two screens in under two seconds to catch up with it, and if they
- * follow a link to a chapter, the rest are mounted at once (`all`).
+ * Everything on the landing page below the first screen, as one bundle.
+ * See chapters.ts for why it is mounted separately from the opening.
  */
 
-import { startTransition, useEffect, useLayoutEffect, useState, type ComponentType } from 'react';
-import HowItWorks from './studio/HowItWorks';
-import ChordPlayground from './ChordPlayground';
-import TopicsStudio from './studio/TopicsStudio';
-import ArchiveStudio from './studio/ArchiveStudio';
-import Features from './studio/Features';
-import PlansSection from './PlansSection';
-import FaqSection from './FaqSection';
-import FinalStudio from './studio/FinalStudio';
+import { useLayoutEffect } from 'react';
+import type { DeskObjectId } from './desk/objects';
+import PickUp from './sections/PickUp';
+import Tangents from './sections/Tangents';
+import Level from './sections/Level';
+import Archive from './sections/Archive';
+import Account from './sections/Account';
+import Plans from './sections/Plans';
+import Notes from './sections/Notes';
+import Morning from './sections/Morning';
 import { chaptersMounted } from './chapters';
-import { whenIdle } from '../../lib/lazy';
-
-const CHAPTERS: readonly ComponentType<{ onRegister: () => void }>[] = [
-  HowItWorks, ChordPlayground, TopicsStudio, ArchiveStudio, Features, PlansSection, FaqSection, FinalStudio,
-];
 
 interface LandingChaptersProps {
+  active: DeskObjectId;
+  onChoose: (id: DeskObjectId) => void;
   onRegister: () => void;
-  /** Mount every chapter now instead of one per idle moment. */
-  all: boolean;
+  onSignIn: () => void;
 }
 
-export default function LandingChapters({ onRegister, all }: LandingChaptersProps) {
-  const [count, setCount] = useState(all ? CHAPTERS.length : 1);
-  if (all && count < CHAPTERS.length) setCount(CHAPTERS.length);
-  const complete = count >= CHAPTERS.length;
-
-  useEffect(() => {
-    if (complete) return;
-    return whenIdle(() => startTransition(() => setCount(mounted => Math.min(CHAPTERS.length, mounted + 1))), 400);
-  }, [count, complete]);
-
-  useLayoutEffect(() => { if (complete) chaptersMounted(); }, [complete]);
-
+export default function LandingChapters({ active, onChoose, onRegister, onSignIn }: LandingChaptersProps) {
+  useLayoutEffect(() => { chaptersMounted(); }, []);
   return (
     <>
-      {CHAPTERS.slice(0, count).map((Chapter, index) => <Chapter key={index} onRegister={onRegister} />)}
-      {/* Blank paper below the last mounted chapter keeps the footer out of reach until the page is whole. */}
-      {!complete && <div className="lx-chapters-hold" aria-hidden="true" />}
+      <PickUp active={active} onChoose={onChoose} onRegister={onRegister} />
+      <Tangents onRegister={onRegister} />
+      <Level onRegister={onRegister} />
+      <Archive />
+      <Account onRegister={onRegister} />
+      <Plans onRegister={onRegister} />
+      <Notes />
+      <Morning onRegister={onRegister} onSignIn={onSignIn} />
     </>
   );
 }

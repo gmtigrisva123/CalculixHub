@@ -25,18 +25,18 @@
       bump the ?v= number (or re-scrape the link in the platform's debugger).
       Regenerated with scripts/generate-icons.py.
     -->
-    <meta property="og:image" content="https://calculixhub.com/og-image.png?v=2" />
+    <meta property="og:image" content="https://calculixhub.com/og-image.png?v=3" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="calculixhub, with its lowercase e logo: Stay with the question. A glowing Möbius strip floats beside the headline." />
+    <meta property="og:image:alt" content="calculixhub, with its lowercase e logo, over a desk at night under a table lamp: Everything on this desk is a problem." />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="CalculixHub — A place to think" />
     <meta name="twitter:description" content="Stay with the question. Contest math from AMC to IMO, with problems picked to fit your level and talked through one step at a time." />
-    <meta name="twitter:image" content="https://calculixhub.com/og-image.png?v=2" />
-    <meta name="twitter:image:alt" content="calculixhub, with its lowercase e logo: Stay with the question. A glowing Möbius strip floats beside the headline." />
+    <meta name="twitter:image" content="https://calculixhub.com/og-image.png?v=3" />
+    <meta name="twitter:image:alt" content="calculixhub, with its lowercase e logo, over a desk at night under a table lamp: Everything on this desk is a problem." />
 
     <!-- One logo, the "e", in every size: see src/components/brand.ts. -->
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
@@ -84,7 +84,7 @@
          this one.
 
       2. Which ground to paint while the app loads (`data-boot`). The landing
-         page opens on a night stage and the workspace on paper, so a single
+         page opens on a desk at night and the workspace on paper, so a single
          neutral colour would be wrong for one of them and would have to be
          swapped under the visitor's eyes. A stored session or a guest pass
          means the workspace; a sign-in or recovery link means the paper of the
@@ -119,7 +119,7 @@
         root.dataset.boot = boot;
 
         var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', boot === 'landing' ? '#f8f4ed' : resolved === 'dark' ? '#141d22' : '#efece4');
+        if (meta) meta.setAttribute('content', boot === 'landing' ? '#050d15' : resolved === 'dark' ? '#141d22' : '#efece4');
       })();
     </script>
 
@@ -129,8 +129,8 @@
 
       `#boot` is one fixed element over the page. It is drawn entirely with
       backgrounds: no images, no fonts, nothing to fetch. Its colours repeat
-      what the real screens use (the landing's night stage in
-      styles/landing-experience.css, the workspace's desk and sheet in
+      what the real screens use (the dark of the landing page's room in
+      styles/landing.css, the workspace's desk and sheet in
       styles/shell.css), so when src/boot/boot.ts fades it out, what is
       underneath is already the same picture.
 
@@ -140,7 +140,7 @@
       says "this is loading" rather than "this is broken".
     -->
     <style>
-      html { background: #f8f4ed; }
+      html { background: #050d15; }
       html[data-boot='workspace'] { background: #efece4; }
       html[data-boot='paper'] { background: #f7f5ef; }
       html[data-theme='dark'][data-boot='workspace'] { background: #141d22; }
@@ -152,17 +152,13 @@
       #boot.is-leaving { opacity: 0; pointer-events: none; }
       .boot-hold { position: static; min-height: 100dvh; }
 
-      /* Landing: paper frame, night stage. */
-      #boot { background: #f8f4ed; }
-      .boot-stage { position: absolute; inset: clamp(8px, 1.05vw, 16px); border-radius: clamp(10px, 1.1vw, 16px);
-        background:
-          radial-gradient(26% 34% at 72% 46%, rgba(0, 78, 88, .55), transparent 70%),
-          radial-gradient(52% 62% at 70% 44%, rgba(0, 58, 72, .85), transparent 72%),
-          linear-gradient(170deg, #001822 0%, #000c15 100%); }
+      /* Landing: the room before the lamp is on. */
+      #boot { background: #050d15; }
+      .boot-stage { position: absolute; display: none; }
 
       /* Workspace: the desk, the rail, the sheet. Widths match styles/shell.css. */
       html[data-boot='workspace'] #boot { background: #efece4; }
-      html[data-boot='workspace'] .boot-stage { inset: 0 0 0 264px; border-radius: 22px 0 0 0; background: #f7f5ef; box-shadow: 0 0 0 1px #e2dfd5; }
+      html[data-boot='workspace'] .boot-stage { display: block; inset: 0 0 0 264px; border-radius: 22px 0 0 0; background: #f7f5ef; box-shadow: 0 0 0 1px #e2dfd5; }
       html[data-boot='paper'] #boot { background: #f7f5ef; }
       html[data-boot='paper'] .boot-stage { display: none; }
       html[data-theme='dark'][data-boot='workspace'] #boot { background: #141d22; }
@@ -170,7 +166,7 @@
       html[data-theme='dark'][data-boot='paper'] #boot { background: #1b272d; }
       @media (max-width: 767px) { html[data-boot='workspace'] .boot-stage { inset: 0; border-radius: 0; } }
 
-      .boot-mark { position: relative; width: 44px; height: 44px; color: #7ddfee; opacity: 0; animation: boot-in .5s .34s ease forwards; }
+      .boot-mark { position: relative; width: 44px; height: 44px; color: #eab866; opacity: 0; animation: boot-in .5s .34s ease forwards; }
       html[data-boot='workspace'] .boot-mark, html[data-boot='paper'] .boot-mark, .boot-hold .boot-mark { color: #426c7b; }
       html[data-theme='dark'][data-boot='workspace'] .boot-mark, html[data-theme='dark'][data-boot='paper'] .boot-mark, html[data-theme='dark'] .boot-hold .boot-mark { color: #afcbd3; }
       @media (min-width: 768px) { html[data-boot='workspace'] #boot .boot-mark { left: 132px; } }
