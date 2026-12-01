@@ -5976,9 +5976,9 @@
     "semantic_hash": ""
   },
   "docs/landing-studio.md": {
-    "mtime": 1796136702.3678396,
-    "seen": 1796142359.060442,
-    "ast_hash": "e3ce04126a6f12967213f8bf372239e7",
+    "mtime": 1796142962.915783,
+    "seen": 1796144633.1080952,
+    "ast_hash": "6f50f96a85a6e16a2dc6dfff92e97d06",
     "semantic_hash": ""
   },
   ".hallmark/log.json": {
@@ -6054,15 +6054,15 @@
     "semantic_hash": ""
   },
   "src/components/landing/sections/Hero.tsx": {
-    "mtime": 1796136858.5277696,
-    "seen": 1796142359.0593832,
-    "ast_hash": "3bebc51c398a508b7b79b579ba7857e5",
+    "mtime": 1796142708.2517452,
+    "seen": 1796144633.1073265,
+    "ast_hash": "843660853d9c0a6d12248954fa532dd5",
     "semantic_hash": ""
   },
   "src/components/landing/sections/Level.tsx": {
-    "mtime": 1796134336.83437,
-    "seen": 1796135122.4746068,
-    "ast_hash": "43d9b432bd6e5a4df8487505cd3129fd",
+    "mtime": 1796142897.0050294,
+    "seen": 1796144633.1073282,
+    "ast_hash": "dd6e270882c8053cac359ad8a4efdbd7",
     "semantic_hash": ""
   },
   "src/components/landing/sections/Morning.tsx": {
@@ -6096,9 +6096,9 @@
     "semantic_hash": ""
   },
   "src/styles/landing.css": {
-    "mtime": 1796142276.0758123,
-    "seen": 1796142359.0599353,
-    "ast_hash": "aeb74dd7f6fe1de6a3f6ccf0cf2e6fb2",
+    "mtime": 1796142736.591802,
+    "seen": 1796144633.107709,
+    "ast_hash": "e59953cbc741a8f08b8f233d618401fe",
     "semantic_hash": ""
   },
   "src/assets/fonts/latin-modern/GUST-FONT-LICENSE.txt": {

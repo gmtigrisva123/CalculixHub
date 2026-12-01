@@ -75,8 +75,8 @@ writes down where each object is in every frame.
 | `scripts/studio/print.ts` | The flat artwork: exam sheets typeset by KaTeX from the archive, pencil work, the coin's relief, the book's gold stamp |
 | `scripts/studio/fetch_assets.py` | Downloads the scans |
 | `scripts/studio/render-all.sh` | Renders every shot. Frames already on disk are skipped |
-| `scripts/studio/encode.py` | Renders to WebP (two sizes) under `public/desk/`, and writes `desk/manifest.ts` |
-| `src/components/landing/desk/` | The frame player, the manifest, the objects and their problems, the tangent geometry |
+| `scripts/studio/encode.py` | Renders to WebP (two sizes) under `public/desk/`, and writes `desk/manifest.ts` (which pictures exist) and `desk/tracks.ts` (where the labelled objects are in every frame of the two moves) |
+| `src/components/landing/desk/` | The frame player, the two generated files, the objects and their problems, the tangent geometry, and `poster.ts`, which lets the app's entry ask for the first picture before the page's code has arrived |
 | `src/components/landing/sections/` | The page's sections |
 | `src/styles/landing.css` | All of the page's styles |
 | `src/assets/fonts/latin-modern/` | Latin Modern Roman 17, the headings' face, with its licence |

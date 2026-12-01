@@ -110,6 +110,25 @@ function useCrop(stage: RefObject<HTMLElement | null>, shot: ShotName): Crop {
   return crop;
 }
 
+/**
+ * Which side of its dot a citation's words go on. They go where they were placed unless that would
+ * carry them off the edge of the screen, as it can once the camera has moved; then they change sides,
+ * and if neither side has room for them they are left unwritten and the dot stands alone.
+ */
+function sideFor(cite: string, set: Placing, dot: number, unit: number, stage: number): { dx: number; end: boolean; cramped: boolean } {
+  const placed = { dx: set.dx, end: Boolean(set.end), cramped: false };
+  if (!unit || !stage) return placed;
+  // Near enough the width of the words in their own small type, with the padding they sit in.
+  const words = cite.length * 6.7 + 18;
+  const fits = (dx: number, end: boolean) => {
+    const edge = dot + dx * unit;
+    return end ? edge - words >= 8 && edge <= stage - 8 : edge >= 8 && edge + words <= stage - 8;
+  };
+  if (fits(placed.dx, placed.end)) return placed;
+  if (fits(-placed.dx, !placed.end)) return { dx: -placed.dx, end: !placed.end, cramped: false };
+  return { ...placed, cramped: true };
+}
+
 interface HeroProps {
   onRegister: () => void;
   /** Open one of the six objects in "Pick one up" and go there. */
@@ -163,6 +182,8 @@ export default function Hero({ onRegister, onPick, onGo }: HeroProps) {
 
   const track = DESK_TRACKS[shot];
   const placing = shot === 'hero_tall' ? SET_TALL : SET;
+  // One unit of stand-off, in pixels on this screen; nothing until the stage has been measured.
+  const unit = crop.drawn * UNIT[shot === 'hero_tall' ? 'hero_tall' : 'hero'];
   const act = (label: DeskLabel) => {
     if (label.opens) onPick(label.opens);
     else if (label.href) onGo(label.href);
@@ -201,7 +222,7 @@ export default function Hero({ onRegister, onPick, onGo }: HeroProps) {
         {track && (
           <div className="lp-film lp-film-over">
             <div className="lp-film-box" style={{ aspectRatio: `${DESK[shot].large[0]} / ${DESK[shot].large[1]}` }}>
-              <m.ul className="lp-tags" style={{ ...(still ? null : { opacity: tagsOpacity }), ...(crop.drawn ? { '--u': `${(crop.drawn * UNIT[shot === 'hero_tall' ? 'hero_tall' : 'hero']).toFixed(2)}px` } : null) } as MotionStyle}
+              <m.ul className="lp-tags" style={{ ...(still ? null : { opacity: tagsOpacity }), ...(unit ? { '--u': `${unit.toFixed(2)}px` } : null) } as MotionStyle}
                 data-live={phase === 'close' ? undefined : ''} aria-label="What is on the desk">
                 {DESK_LABELS.map(label => {
                   const point = track.points[label.spot]?.[Math.min(frame, track.frames - 1)];
@@ -213,10 +234,12 @@ export default function Hero({ onRegister, onPick, onGo }: HeroProps) {
                   const down = (y - crop.top) / crop.height;
                   const seen = across > 0.06 && across < 0.94 && down > 0.11 && down < 0.96;
                   const under = phase === 'open' && down > foot - 0.015;
+                  const side = sideFor(label.cite, set, across * crop.width * crop.drawn, unit, crop.width * crop.drawn);
                   return (
-                    <li key={label.spot} className="lp-tag" data-words={set.words} data-end={set.end || undefined} data-drop={set.drop || undefined} data-under={under || undefined} hidden={!seen}
-                      style={{ left: `${(x * 100).toFixed(2)}%`, top: `${(y * 100).toFixed(2)}%`, '--dx': set.dx, '--dy': set.dy, '--reach': Math.hypot(set.dx, set.dy).toFixed(3) } as CSSProperties}>
-                      <i className="lp-tag-lead" style={{ transform: `rotate(${Math.atan2(set.dy, set.dx)}rad)` }} aria-hidden="true" />
+                    <li key={label.spot} className="lp-tag" data-words={set.words} data-end={side.end || undefined} data-drop={set.drop || undefined} data-under={under || undefined}
+                      data-cramped={side.cramped || undefined} hidden={!seen}
+                      style={{ left: `${(x * 100).toFixed(2)}%`, top: `${(y * 100).toFixed(2)}%`, '--dx': side.dx, '--dy': set.dy, '--reach': Math.hypot(side.dx, set.dy).toFixed(3) } as CSSProperties}>
+                      <i className="lp-tag-lead" style={{ transform: `rotate(${Math.atan2(set.dy, side.dx)}rad)` }} aria-hidden="true" />
                       <button type="button" className="lp-tag-point" onClick={() => act(label)} tabIndex={phase === 'close' ? -1 : 0}
                         aria-label={`${label.name}: ${label.cite}. ${label.line}`}>
                         <span className="lp-tag-dot" aria-hidden="true" />

@@ -156,6 +156,7 @@ html.lp-root,
 }
 
 .lp-hold {
+  height: 120vh;
   height: 120svh;
 }
 
@@ -380,7 +381,8 @@ html.lp-root,
   appearance: none;
   width: 1.25rem;
   height: 1.25rem;
-  margin-top: calc(-0.625rem + 1px);
+  /* Centred on the hairline it rides: half the line's two pixels, less half the knob. */
+  margin-top: calc((2px - 1.25rem) / 2);
   border: 2px solid var(--lp-night);
   border-radius: 50%;
   background: var(--lp-lamp);
@@ -561,6 +563,7 @@ html.lp-root,
 
 .lp-hero {
   position: relative;
+  height: 270vh;
   height: 270svh;
   background: var(--lp-night);
 }
@@ -571,6 +574,7 @@ html.lp-root,
   display: grid;
   /* One cell. The picture fills the screen, and the words are laid over the foot of it. */
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  height: 100vh;
   height: 100svh;
   overflow: hidden;
 }
@@ -582,6 +586,7 @@ html.lp-root,
 .lp-hero[data-still] .lp-hero-stage {
   position: relative;
   height: auto;
+  min-height: 100vh;
   min-height: 100svh;
 }
 
@@ -599,6 +604,9 @@ html.lp-root,
   position: absolute;
   left: 50%;
   top: 50%;
+  /* The window is the screen, so a browser that cannot measure the window itself measures the screen. */
+  width: max(100vw, calc(100vh * var(--ratio)));
+  width: max(100vw, calc(100svh * var(--ratio)));
   width: max(100cqw, calc(100cqh * var(--ratio)));
   transform: translate(-50%, -50%);
 }
@@ -850,8 +858,9 @@ html.lp-root,
   pointer-events: none;
 }
 
-.lp-tag[data-words='always'] .lp-tag-words,
-.lp-tag[data-words='always'] .lp-tag-lead,
+/* (Cramped: there is no room for the words on either side of the dot just now, so it stands alone.) */
+.lp-tag[data-words='always']:not([data-cramped]) .lp-tag-words,
+.lp-tag[data-words='always']:not([data-cramped]) .lp-tag-lead,
 .lp-tag-point:focus-visible .lp-tag-words,
 .lp-tag:has(.lp-tag-point:focus-visible) .lp-tag-lead {
   visibility: visible;
@@ -1011,6 +1020,7 @@ html.lp-root,
   }
 
   .lp-hero {
+    height: 330vh;
     height: 330svh;
   }
 
@@ -1098,8 +1108,8 @@ html.lp-root,
     background: var(--lp-lamp);
   }
 
-  .lp-tag[data-words='wide'] .lp-tag-words,
-  .lp-tag[data-words='wide'] .lp-tag-lead {
+  .lp-tag[data-words='wide']:not([data-cramped]) .lp-tag-words,
+  .lp-tag[data-words='wide']:not([data-cramped]) .lp-tag-lead {
     visibility: visible;
   }
 }
@@ -1208,9 +1218,9 @@ html.lp-root,
 /* The pencil ring round a choice: drawn, not switched on. */
 .lp-ring {
   position: absolute;
-  inset: 0.1rem -0.1rem;
-  width: calc(100% + 0.2rem);
-  height: calc(100% - 0.2rem);
+  inset: 0.125rem -0.125rem;
+  width: calc(100% + 0.25rem);
+  height: calc(100% - 0.25rem);
   overflow: visible;
   color: var(--lp-graphite);
   pointer-events: none;
@@ -2272,6 +2282,7 @@ html.lp-root,
 .lp-morning {
   position: relative;
   display: grid;
+  grid-template-rows: 54vh auto;
   grid-template-rows: 54svh auto;
   background: var(--lp-night);
 }
@@ -2316,6 +2327,7 @@ html.lp-root,
 @media (min-width: 60rem) and (min-aspect-ratio: 11/10) {
   .lp-morning {
     display: block;
+    min-height: 100vh;
     min-height: 100svh;
   }
 

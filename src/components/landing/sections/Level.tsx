@@ -92,7 +92,9 @@ export default function Level({ onRegister }: { onRegister: () => void }) {
               className="lp-sheet-drawing"
               viewBox={`0 0 ${SHEET.width} ${SHEET.height}`}
               role="img"
-              aria-label={`A bell-shaped curve over a scale from Foundation to Olympiad. After ${step} of ${ANSWERS} answers its peak is in ${now.tier}.`}
+              aria-label={step === 0
+                ? 'A wide, low curve over a scale from Foundation to Olympiad: before the first answer, any level is possible.'
+                : `A bell-shaped curve over a scale from Foundation to Olympiad. After ${step} of ${ANSWERS} answers its peak is in ${now.tier}.`}
             >
               <g className="lp-print">
                 <path d={`M${X(-3.4)} ${BASE}H${X(3.4)}`} />
@@ -133,13 +135,13 @@ export default function Level({ onRegister }: { onRegister: () => void }) {
           </p>
           <dl className="lp-readout">
             <div><dt>Answers</dt><dd className="lp-tabular">{step} <span>of {ANSWERS}</span></dd></div>
-            <div><dt>Level</dt><dd>{now.tier}</dd></div>
+            <div><dt>Level</dt><dd>{step === 0 ? 'Unknown' : now.tier}</dd></div>
             <div><dt>How sure</dt><dd className="lp-tabular">{sure}%</dd></div>
           </dl>
           <div className="lp-level-controls">
             <label htmlFor="lp-level-step">Walk through it, one answer at a time</label>
             <input id="lp-level-step" type="range" min={0} max={ANSWERS} step={1} value={step} onChange={event => { stop(); setPosition(Number(event.target.value)); }}
-              aria-valuetext={`After ${step} of ${ANSWERS} answers: ${now.tier}, ${sure}% sure`} />
+              aria-valuetext={step === 0 ? 'Before the first answer: level unknown' : `After ${step} of ${ANSWERS} answers: ${now.tier}, ${sure}% sure`} />
           </div>
           <p className="lp-level-result" data-done={done || undefined} aria-live="polite">
             {done ? <>Level found: <b>{RUN.tier}</b>. Start with {RUN.source} problems.</> : 'Still asking.'}
@@ -150,7 +152,7 @@ export default function Level({ onRegister }: { onRegister: () => void }) {
               <Arrow />
             </button>
             <button type="button" className="lp-text-btn" onClick={() => (running ? stop() : play(done ? 0 : position))}>
-              {running ? 'Pause' : done ? 'Replay it' : 'Carry on'}
+              {running ? 'Pause' : done ? 'Replay it' : step === 0 ? 'Play it' : 'Carry on'}
             </button>
           </div>
         </div>
