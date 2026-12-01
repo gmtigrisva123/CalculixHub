@@ -19,16 +19,20 @@ from mathutils import Matrix, Vector  # noqa: E402
 
 S.reset()
 S.render_settings(args.width, args.height, samples=args.samples)
-S.world_hdri('studio_small_09.hdr', strength=0.42, rotation=math.radians(110))
-S.area_light('Key', (-0.5, -0.4, 0.9), (0, 0.05, 0), 0.7, 12)
-S.area_light('Rim', (0.4, 0.6, 0.5), (0, 0.05, 0), 0.5, 5)
+# White paper on a pale page needs less exposure than the other scenes and a lower light from the side,
+# so the paper keeps its tone and every sheet throws a thin shadow on the one beneath it.
+bpy.context.scene.view_settings.exposure = 0.0
+S.world_hdri('studio_small_09.hdr', strength=0.3, rotation=math.radians(110))
+S.area_light('Key', (-0.62, -0.2, 0.42), (0, 0.02, 0), 0.32, 15)
+S.area_light('Fill', (0.2, -0.7, 0.7), (0, 0.02, 0), 0.8, 3)
+S.area_light('Rim', (0.4, 0.6, 0.5), (0, 0.05, 0), 0.5, 3)
 S.floor()
 
 PIVOT = Vector((0.0, -0.3, 0.0))
 COUNT = 12
 sheets = []
 for index in range(COUNT):
-    sheet = S.exam_sheet(f'Sheet-{index}', S.asset('print', f'sheet-{index:02d}.png'), curl=0.002 + 0.0005 * (index % 3))
+    sheet = S.exam_sheet(f'Sheet-{index}', S.asset('print', f'sheet-{index:02d}.png'), curl=0.003 + 0.0011 * (index % 3), ink=2.2)
     holder = S.empty(f'Hold-{index}', tuple(PIVOT))
     sheet.parent = holder
     sheet.location = Vector((0, 0.02, 0)) - PIVOT + Vector((0, 0, index * 0.00022))

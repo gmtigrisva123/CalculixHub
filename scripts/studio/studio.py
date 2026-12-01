@@ -141,8 +141,10 @@ def world_hdri(name, strength=1.0, rotation=0.0):
     return world
 
 
-def area_light(name, location, target, size, power, color=(1.0, 0.97, 0.92), shape='RECTANGLE', size_y=None):
+def area_light(name, location, target, size, power, color=(1.0, 0.97, 0.92), shape='RECTANGLE', size_y=None, shadow=True):
+    """A softbox. One that only lights edges can leave its shadow out, so a prop has a single shadow on the page."""
     data = bpy.data.lights.new(name, 'AREA')
+    data.use_shadow = shadow
     data.shape = shape
     data.size = size
     data.size_y = size_y or size
@@ -404,8 +406,13 @@ def text(name, body, size, font_path=None, extrude=0.0, align='CENTER'):
 # Props
 # ---------------------------------------------------------------------------
 
-def exam_sheet(name, print_path, curl=0.004):
-    """An A4 sheet with a printed problem, lying flat with a soft lift at one corner."""
+def exam_sheet(name, print_path, curl=0.004, ink=1.0):
+    """
+    An A4 sheet with a printed problem, lying flat with a soft lift at one corner.
+
+    Seen from far off, type a few pixels tall averages out to a pale grey. An ink above 1 darkens the
+    print's greys more than its paper white, the way a press prints type a shade heavier.
+    """
     bm = bmesh.new()
     bmesh.ops.create_grid(bm, x_segments=40, y_segments=56, size=1.0)
     span = max(vert.co.x for vert in bm.verts) * 2
@@ -431,7 +438,13 @@ def exam_sheet(name, print_path, curl=0.004):
     material = principled(f'{name}-paper', Roughness=0.62, Subsurface_Weight=0.04, Specular_IOR_Level=0.35)
     mapping = uv_mapping(material)
     printed = image(material, print_path, mapping=mapping)
-    link(material, printed.outputs['Color'], bsdf(material).inputs['Base Color'])
+    color = printed.outputs['Color']
+    if ink != 1.0:
+        heavier = node(material, 'ShaderNodeGamma')
+        heavier.inputs['Gamma'].default_value = ink
+        link(material, color, heavier.inputs['Color'])
+        color = heavier.outputs['Color']
+    link(material, color, bsdf(material).inputs['Base Color'])
     micro_bump(material, scale=1400, strength=0.08, distance=0.00015)
     assign(obj, material)
     return obj
@@ -1059,8 +1072,21 @@ def protractor(name='Protractor', radius=0.06):
     mapping.inputs['Location'].default_value = (0.5, 0.0, 0)
     tree.links.new(coords.outputs['Object'], mapping.inputs['Vector'])
     tree.links.new(mapping.outputs['Vector'], scale.inputs['Vector'])
+    # The ink is on the underside only. Projected straight down, the scale would also land on the top face
+    # and the walls, and through the clear plastic the reader would see every mark twice.
+    geometry = tree.nodes.new('ShaderNodeNewGeometry')
+    normal = tree.nodes.new('ShaderNodeSeparateXYZ')
+    tree.links.new(geometry.outputs['Normal'], normal.inputs['Vector'])
+    underside = tree.nodes.new('ShaderNodeMath')
+    underside.operation = 'LESS_THAN'
+    underside.inputs[1].default_value = -0.5
+    tree.links.new(normal.outputs['Z'], underside.inputs[0])
+    ink = tree.nodes.new('ShaderNodeMath')
+    ink.operation = 'MULTIPLY'
+    tree.links.new(scale.outputs['Alpha'], ink.inputs[0])
+    tree.links.new(underside.outputs['Value'], ink.inputs[1])
     mix = tree.nodes.new('ShaderNodeMixShader')
-    tree.links.new(scale.outputs['Alpha'], mix.inputs['Fac'])
+    tree.links.new(ink.outputs['Value'], mix.inputs['Fac'])
     tree.links.new(surface.outputs['Shader'], mix.inputs[1])
     tree.links.new(ink_node.outputs['BSDF'], mix.inputs[2])
     out = tree.nodes.new('ShaderNodeOutputMaterial')

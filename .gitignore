@@ -53,3 +53,7 @@ supabase/.temp/
 
 # graphify local cache
 graphify-out/cache/
+
+# Python bytecode (scripts/studio)
+__pycache__/
+*.pyc

@@ -31,7 +31,7 @@ for name, make in SOLIDS.items():
     # A big softbox almost overhead, so the one shadow falls straight down under the floating solid.
     S.world_hdri('studio_small_09.hdr', strength=0.3, rotation=math.radians(110))
     S.area_light('Key', (-0.08, -0.12, 0.55), (0, 0, 0.05), 0.5, 7)
-    S.area_light('Rim', (0.3, 0.35, 0.25), (0, 0, 0.05), 0.3, 2.5)
+    S.area_light('Rim', (0.3, 0.35, 0.25), (0, 0, 0.05), 0.3, 2.5, shadow=False)
     S.floor()
     solid = make()
     holder = S.empty('Turn', (0, 0, 0.055))

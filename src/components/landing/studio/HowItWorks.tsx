@@ -14,7 +14,7 @@
  */
 
 import { useRef, useState } from 'react';
-import { m, useMotionValueEvent, useTransform, type MotionValue } from 'motion/react';
+import { m, useMotionValueEvent, useTransform, type MotionStyle, type MotionValue } from 'motion/react';
 import { tierForTheta } from '../../../domain/irt';
 import { ENGINE_RUN, TIER_BANDS, certainty } from '../engineRun';
 import { Arrow, Magnetic, SplitText } from '../kit';
@@ -93,7 +93,8 @@ export default function HowItWorks({ onRegister }: { onRegister: () => void }) {
           </ol>
         </div>
 
-        <div className="st-engine-stage">
+        {/* --verdict follows the result card in, so a phone can let the readout give way to it. */}
+        <m.div className="st-engine-stage" style={{ '--verdict': result } as MotionStyle}>
           <div className="st-engine-picture">
             <Still name="stairs" alt="Four white ceramic steps, engraved Foundation, Intermediate, Advanced and Olympiad, rising left to right." />
             <Ball playhead={playhead} />
@@ -122,7 +123,7 @@ export default function HowItWorks({ onRegister }: { onRegister: () => void }) {
               </button>
             </Magnetic>
           </m.div>
-        </div>
+        </m.div>
       </div>
     </section>
   );

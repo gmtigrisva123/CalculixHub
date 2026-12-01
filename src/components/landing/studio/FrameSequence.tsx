@@ -6,7 +6,10 @@
  * Each is a run of frames, and this component shows the one the reader has
  * scrolled to, on a canvas. Between two frames it shows both, weighted by how
  * far between them the reader is (an exact cross-fade, added in premultiplied
- * light), so the picture moves continuously rather than in steps.
+ * light), so the picture moves continuously rather than in steps. Once the
+ * scroll comes to rest the picture glides the last fraction onto the nearer
+ * frame: a blend of two frames is right in motion, but held still it shows
+ * fine detail, like the type on the exam sheet, twice.
  *
  * Loading is in the reader's favour. The frame for the current position is
  * fetched first; then the rest in halving order (first, last, middle,
@@ -54,6 +57,10 @@ export function framesAt(position: number, loaded: (index: number) => boolean, c
   return null;
 }
 
+/** How long the scroll must stay still before the picture settles, and how long settling takes. */
+const REST_MS = 140;
+const SETTLE_MS = 260;
+
 export const frameUrl = (name: StudioName, size: 'l' | 's', index: number) => `/studio/${name}/${size}/${String(index).padStart(3, '0')}.webp?v=${STUDIO_VERSION}`;
 export const stillUrl = (name: StudioName, size: 'l' | 's') => `/studio/${name}/${size}/still.webp?v=${STUDIO_VERSION}`;
 
@@ -77,6 +84,10 @@ export default function FrameSequence({ name, progress, label, className, eager 
     queued: false,
     near: eager,
     generation: 0,
+    /** The fractional frame drawn: the scroll's while it moves, then eased onto a whole frame. */
+    position: Math.round(progress.get() * (STUDIO[name].frames - 1)),
+    idle: 0,
+    settling: 0,
   });
   const sequence = STUDIO[name];
   const count = sequence.frames;
@@ -87,7 +98,7 @@ export default function FrameSequence({ name, progress, label, className, eager 
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext('2d');
     if (!canvas || !ctx) return;
-    const pick = framesAt(progress.get() * (count - 1), index => s.ready[index], count);
+    const pick = framesAt(s.position, index => s.ready[index], count);
     ctx.globalCompositeOperation = 'source-over';
     ctx.globalAlpha = 1;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -117,7 +128,35 @@ export default function FrameSequence({ name, progress, label, className, eager 
     requestAnimationFrame(draw);
   };
 
-  useMotionValueEvent(progress, 'change', schedule);
+  /** At rest between two frames: ease onto the nearer one, or jump there when motion is reduced. */
+  const settle = () => {
+    const s = state.current;
+    const from = s.position;
+    const to = Math.round(from);
+    if (Math.abs(to - from) < 0.002) return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      s.position = to;
+      schedule();
+      return;
+    }
+    const start = performance.now();
+    const step = (now: number) => {
+      const t = Math.min(1, (now - start) / SETTLE_MS);
+      s.position = from + (to - from) * (1 - (1 - t) ** 3);
+      draw();
+      s.settling = t < 1 ? requestAnimationFrame(step) : 0;
+    };
+    s.settling = requestAnimationFrame(step);
+  };
+
+  useMotionValueEvent(progress, 'change', value => {
+    const s = state.current;
+    cancelAnimationFrame(s.settling);
+    window.clearTimeout(s.idle);
+    s.position = value * (count - 1);
+    schedule();
+    s.idle = window.setTimeout(settle, REST_MS);
+  });
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -137,7 +176,7 @@ export default function FrameSequence({ name, progress, label, className, eager 
       const generation = ++s.generation;
       s.images = new Array(count).fill(null);
       s.ready = new Array(count).fill(false);
-      const first = Math.round(progress.get() * (count - 1));
+      const first = Math.round(s.position);
       const order = [first, ...halvingOrder(count).filter(index => index !== first)];
       let cursor = 0;
       let running = 0;
@@ -198,6 +237,8 @@ export default function FrameSequence({ name, progress, label, className, eager 
 
     return () => {
       alive = false;
+      cancelAnimationFrame(s.settling);
+      window.clearTimeout(s.idle);
       sizer.disconnect();
       nearby.disconnect();
       distant.disconnect();
