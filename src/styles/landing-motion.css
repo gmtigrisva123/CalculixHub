@@ -3,9 +3,8 @@
  * things move wins over the older per-section rules.
  *
  *   1. Springs for CSS: two easings sampled from a real damped spring.
- *   2. The ground: full-screen tone layers the scroll cross-fades between.
- *   3. Hover and press: every control answers the pointer and the finger.
- *   4. Repairs: places that animated layout or paint, moved onto transforms.
+ *   2. Hover and press: every control answers the pointer and the finger.
+ *   3. Repairs: places that animated layout or paint, moved onto transforms.
  *
  * The rule throughout: only `transform` and `opacity` (and their shorthands
  * `translate`, `scale`, `rotate`) are animated while the page scrolls. Those
@@ -33,55 +32,7 @@
 }
 
 /* --------------------------------------------------------------------------
- * 2. The ground
- *
- * One sticky, screen-sized box at the top of the content sheet, pulled out of
- * the flow by a negative margin so it takes up no room. Because it is sticky
- * it stays with the viewport for the whole length of the sheet, and because
- * its z-index is -1 inside the sheet's own stacking context it paints above
- * the sheet's paper and below every section. GroundTones.tsx sets each
- * layer's opacity from the scroll position; nothing else here changes.
- * ------------------------------------------------------------------------ */
-
-.lx-ground { position: sticky; top: 0; z-index: -1; height: 100lvh; margin-bottom: -100lvh; overflow: hidden; pointer-events: none; contain: strict; }
-/*
- * Hidden until the script says a tone is present. A hidden tone has nothing to
- * draw, so it holds no texture. A present one is promoted to its own layer
- * (`will-change`), painted once, and from then on the compositor only blends
- * it at a new opacity; without the hint each step of a fade repainted the
- * whole screen behind the text.
- */
-.lx-ground-tone { position: absolute; inset: 0; opacity: 0; visibility: hidden; will-change: opacity; }
-
-/*
- * The tones. Every one is the page's own warm paper, leaned a little one way:
- * a touch cooler, a touch more golden, a touch greener. Lightness stays within
- * two points of the paper and chroma under 0.03, so body text keeps its
- * contrast on all of them and none reads as a block of colour. (A first pass
- * used sky blue and peach. On cream paper they looked like stickers.) Each is
- * a wash from the top of the screen that thins toward the foot.
- */
-.lx-ground-tone.is-morning { background: radial-gradient(130% 95% at 50% -10%, oklch(95.6% 0.01 205), oklch(96.5% 0.008 150) 60%, oklch(96.9% 0.011 84 / 0)); }
-.lx-ground-tone.is-parchment { background: radial-gradient(130% 95% at 30% -10%, oklch(95.2% 0.026 82), oklch(96.3% 0.018 84) 60%, oklch(96.9% 0.011 84 / 0)); }
-.lx-ground-tone.is-sage { background: radial-gradient(130% 95% at 70% -10%, oklch(95.4% 0.017 148), oklch(96.4% 0.012 120) 60%, oklch(96.9% 0.011 84 / 0)); }
-.lx-ground-tone.is-cream { background: radial-gradient(130% 95% at 50% -10%, oklch(95.6% 0.03 92), oklch(96.5% 0.02 90) 60%, oklch(96.9% 0.011 84 / 0)); }
-/* The two that gather around a night stage: the paper dims, as a room does when the lamp is the only light. */
-.lx-ground-tone.is-dusk { background: linear-gradient(oklch(93.4% 0.012 230), oklch(94.2% 0.012 250)); }
-.lx-ground-tone.is-lamplight { background: linear-gradient(oklch(94% 0.024 78), oklch(93.6% 0.014 60)); }
-
-/*
- * The two short night stages scale in as they arrive (kit.tsx, useStageArrival),
- * growing from their top edge so the edge the reader is watching leads.
- * `will-change` tells the browser to keep each one as a single texture and
- * move that, rather than re-drawing the stage at every size on the way up.
- * The topics stage is left alone on purpose: it is three screens tall and full
- * of chalk filters, and a layer that size is too much to keep or to re-draw.
- */
-.lx-desk-stage, .lx-final-stage { transform-origin: 50% 0%; will-change: transform; }
-.lx-engine-stage { border-radius: var(--lx-stage-r); }
-
-/* --------------------------------------------------------------------------
- * 3. Hover and press
+ * 2. Hover and press
  *
  * A control leans toward the pointer on a spring and gives under a press. The
  * press is quick on the way down (you should feel it land) and springs back
@@ -103,43 +54,33 @@
 .lx-path { transition: background-color 0.4s ease, transform 0.7s var(--lx-glide); transition: background-color 0.4s ease, transform 0.7s var(--lx-spring); }
 .lx-top { transition: background-color 0.3s ease, color 0.3s ease, transform 0.5s var(--lx-glide); transition: background-color 0.3s ease, color 0.3s ease, transform 0.5s var(--lx-spring-snap); }
 .lx-cycle button { transition: color 0.3s, transform 0.5s var(--lx-glide); transition: color 0.3s, transform 0.5s var(--lx-spring-snap); }
-.lx-desk-tools [role='radio'] { transition: background 0.25s, transform 0.5s var(--lx-glide); transition: background 0.25s, transform 0.5s var(--lx-spring-snap); }
-.lx-desk-clear { transition: color 0.25s, transform 0.5s var(--lx-glide); transition: color 0.25s, transform 0.5s var(--lx-spring-snap); }
 .lx-faq-sign { transition: background-color 0.4s ease, box-shadow 0.4s ease, color 0.4s ease, scale 0.4s var(--lx-glide); transition: background-color 0.4s ease, box-shadow 0.4s ease, color 0.4s ease, scale 0.5s var(--lx-spring-snap); }
 
 /* The press: quick on the way down, so it is felt; the release rides the spring above. */
 .lx-plan-inner:active, .lx-path:active { transform: scale(0.985); transition-duration: 0.12s; transition-timing-function: ease-out; }
-.lx-cycle button:active, .lx-top:active, .lx-desk-clear:active { transform: scale(0.96); transition-duration: 0.1s; transition-timing-function: ease-out; }
-.lx-desk-tools [role='radio']:active { scale: 1; transform: scale(0.88); transition-duration: 0.1s; transition-timing-function: ease-out; }
 .lx-faq-item h3 button:active .lx-faq-sign { scale: 0.9; }
 .lx-link:active { translate: 0 1px; }
 
 /* The two desk objects straighten on a spring, the way a sheet settles when you square it up. */
-.lx-desk-sheet, .lx-desk-card { transition: rotate 0.8s var(--lx-glide), translate 0.8s var(--lx-glide); transition: rotate 0.8s var(--lx-spring), translate 0.8s var(--lx-spring); }
 
 @media (hover: hover) and (pointer: fine) {
   .lx-plan-inner:hover { transform: translateY(-5px); }
   .lx-plan.is-featured .lx-plan-inner:hover { transform: translateY(-7px); }
-  .lx-desk-sheet:hover, .lx-desk-card:hover { translate: 0 -4px; }
-  .lx-desk-tools [role='radio']:hover { transform: scale(1.1); }
   .lx-cycle button:hover:not([aria-checked='true']) { color: var(--lx-ink); }
   .lx-faq-item h3 button:hover .lx-faq-sign { scale: 1.08; }
 }
 
 /* --------------------------------------------------------------------------
- * 4. Repairs
+ * 3. Repairs
  * ------------------------------------------------------------------------ */
 
 /* The countdown's week track re-divides at once when the date changes. Animating
    flex-grow laid the card out again on every frame for a bar ten pixels tall. */
-.lx-desk-track li { transition: none; }
 
 /* --------------------------------------------------------------------------
  * Reduced motion: everything above that moves, stops. Fades are kept.
  * ------------------------------------------------------------------------ */
 
 @media (prefers-reduced-motion: reduce) {
-  .lx-btn, .lx-btn-icon, .lx-plan-inner, .lx-path, .lx-desk-sheet, .lx-desk-card, .lx-desk-tools [role='radio'], .lx-cycle button, .lx-top, .lx-faq-sign, .lx-desk-clear { transition-property: background, background-color, color, box-shadow, opacity; }
   .lx-plan-inner:hover, .lx-plan.is-featured .lx-plan-inner:hover { transform: none; }
-  .lx-desk-sheet:hover, .lx-desk-card:hover { translate: none; }
 }

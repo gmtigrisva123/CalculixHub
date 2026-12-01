@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import katex from 'katex';
 import { findArchivePaper, loadArchivePaper } from '../../domain/examArchive';
-import { ARCHIVE_SAMPLES } from './archiveSamples';
 import { TOPIC_ROOMS } from './topicRooms';
 
 // The segments MathText renders, as the archive test reads them.
@@ -22,28 +21,6 @@ function mathErrors(text: string): string[] {
 }
 
 describe('mathematics quoted on the landing page', () => {
-  it('quotes archive problems exactly as the archive holds them', async () => {
-    for (const sample of ARCHIVE_SAMPLES) {
-      const paperId = sample.id.replace(/-p?\d+$/, '');
-      const paper = findArchivePaper(paperId);
-      expect(paper, sample.id).toBeDefined();
-      const questions = await loadArchivePaper(paperId);
-      const question = questions.find(entry => entry.id === sample.id);
-      expect(question?.prompt, sample.id).toBe(sample.prompt);
-      // The label names the right contest, year and problem number.
-      expect(sample.ref).toContain(String(paper!.year));
-      expect(sample.ref.endsWith(`Problem ${question!.label}`)).toBe(true);
-    }
-  });
-
-  it('renders every formula without a KaTeX error', () => {
-    for (const sample of ARCHIVE_SAMPLES) expect(mathErrors(sample.prompt), sample.id).toEqual([]);
-    for (const room of TOPIC_ROOMS) {
-      const { prompt, options } = room.problem;
-      for (const text of [prompt, ...options, room.hint, room.reason]) expect(mathErrors(text), room.topic).toEqual([]);
-    }
-  });
-
   it('quotes each topic room’s problem, choices and answer exactly as the archive holds them', async () => {
     for (const room of TOPIC_ROOMS) {
       const { id, ref, prompt, options, answer } = room.problem;
@@ -58,5 +35,11 @@ describe('mathematics quoted on the landing page', () => {
       expect(ref.endsWith(`Problem ${question!.label}`)).toBe(true);
     }
     expect(TOPIC_ROOMS.map(room => room.topic)).toEqual(['Algebra', 'Geometry', 'Combinatorics', 'Number Theory']);
+  });
+
+  it('renders every formula in the topic rooms without a KaTeX error', () => {
+    for (const room of TOPIC_ROOMS) {
+      for (const text of [room.problem.prompt, ...room.problem.options, room.hint, room.reason]) expect(mathErrors(text), room.topic).toEqual([]);
+    }
   });
 });

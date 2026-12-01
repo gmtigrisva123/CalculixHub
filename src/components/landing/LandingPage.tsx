@@ -1,9 +1,9 @@
 import { startTransition, useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'motion/react';
 import LandingNav from './LandingNav';
-import Opening from './Opening';
+import StudioHero from './studio/StudioHero';
+import IdeaChapter from './studio/IdeaChapter';
 import LandingFooter from './LandingFooter';
-import GroundTones from './GroundTones';
 import { afterChapters, onChapterDemand } from './chapters';
 import { scrollToTarget, useSmoothScroll } from './smoothScroll';
 import { whenIdle } from '../../lib/lazy';
@@ -12,12 +12,10 @@ import { whenIdle } from '../../lib/lazy';
  * whose markup arrives later with the chapters. The order is the cascade:
  * landing-motion.css is written to come last and win.
  */
-import '../../styles/landing-margins.css';
 import '../../styles/landing-experience.css';
-import '../../styles/landing-hero.css';
-import '../../styles/landing-desk.css';
 import '../../styles/landing-plans.css';
 import '../../styles/landing-motion.css';
+import '../../styles/landing-studio.css';
 
 type Chapters = typeof import('./LandingChapters');
 
@@ -34,7 +32,7 @@ const chaptersCode: Promise<Chapters | null> = import('./LandingChapters').catch
  * marker then walks to its resting place (Hero.tsx); by this point the hero is
  * still, so the work of mounting cannot be seen as a dropped frame.
  */
-const AFTER_ENTRANCE = 2600;
+const AFTER_ENTRANCE = 1600;
 
 interface LandingPageProps {
   liveStats: { registeredUsers: number; testsCompleted: number; problemsSolved: number };
@@ -46,9 +44,11 @@ interface LandingPageProps {
  * The public front page: a scroll through what CalculixHub is, told with the
  * product's own mathematics.
  *
- * Paper is the ground. The hero is squared scratch paper with a difficulty
- * ruler of real problems on it; ink stages hold the other parts that move —
- * the engine replaying a real placement, the topics board, and the closing note. Everything sits on one raised sheet that lifts at the end
+ * Every object on it is a photograph from the studio: props built at real
+ * size in Blender and rendered with Cycles (scripts/studio), several of them
+ * as sequences the scroll plays — the camera rising over the desk, the
+ * placement replayed on a staircase, the exam sheets fanning out, the medal
+ * turning at the close. Everything sits on one raised sheet that lifts at the end
  * to uncover the footer.
  */
 export default function LandingPage({ onSignIn, onRegister }: LandingPageProps) {
@@ -99,18 +99,16 @@ export default function LandingPage({ onSignIn, onRegister }: LandingPageProps) 
     if (target) requestAnimationFrame(() => scrollToTarget(target, { immediate: true }));
   }, [whole]);
 
-  const Rails = whole ? chapters?.MarginRails : undefined;
   const Rest = chapters?.default;
 
   return (
-    <div className="lx">
+    <div className="lx st">
       <a className="lx-skip" href="#idea">Skip to the content</a>
       <LandingNav onSignIn={onSignIn} onRegister={onRegister} chapters={whole} />
       <div className="lx-content" ref={contentRef}>
-        <GroundTones />
-        {Rails && <Rails />}
         <main className="lx-main">
-          <Opening onRegister={onRegister} />
+          <StudioHero onRegister={onRegister} />
+          <IdeaChapter />
           {/* Until the chapters are in, a stretch of blank paper keeps the footer out of reach. */}
           {Rest ? <Rest onRegister={onRegister} all={all} /> : <div className="lx-chapters-hold" aria-hidden="true" />}
         </main>

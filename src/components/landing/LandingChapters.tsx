@@ -2,7 +2,7 @@
  * Everything on the landing page below the first two screens, as one bundle.
  * See chapters.ts for why it is mounted separately from the hero.
  *
- * The nine chapters are not mounted in one go either. Together they are some
+ * The eight chapters are not mounted in one go either. Together they are some
  * eighteen screens of markup, and laying all of that out at once holds the
  * browser for the better part of a second. They go in one at a time, top to
  * bottom, each in a moment when the browser is idle, so no single frame waits
@@ -12,22 +12,19 @@
  */
 
 import { startTransition, useEffect, useLayoutEffect, useState, type ComponentType } from 'react';
-import EngineStory from './EngineStory';
+import HowItWorks from './studio/HowItWorks';
 import ChordPlayground from './ChordPlayground';
-import TopicsChapter from './TopicsChapter';
-import ArchiveLadder from './ArchiveLadder';
-import JourneyStack from './JourneyStack';
-import DeskSection from './DeskSection';
+import TopicsStudio from './studio/TopicsStudio';
+import ArchiveStudio from './studio/ArchiveStudio';
+import Features from './studio/Features';
 import PlansSection from './PlansSection';
 import FaqSection from './FaqSection';
-import FinalStage from './FinalStage';
+import FinalStudio from './studio/FinalStudio';
 import { chaptersMounted } from './chapters';
 import { whenIdle } from '../../lib/lazy';
 
-export { default as MarginRails } from './MarginRails';
-
 const CHAPTERS: readonly ComponentType<{ onRegister: () => void }>[] = [
-  EngineStory, ChordPlayground, TopicsChapter, ArchiveLadder, JourneyStack, DeskSection, PlansSection, FaqSection, FinalStage,
+  HowItWorks, ChordPlayground, TopicsStudio, ArchiveStudio, Features, PlansSection, FaqSection, FinalStudio,
 ];
 
 interface LandingChaptersProps {
