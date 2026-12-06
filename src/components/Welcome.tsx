@@ -8,7 +8,6 @@ import type { Level } from '../../shared/types';
 import { useAuth } from '../context/AuthContext';
 import { lazyWithPreload, whenIdle } from '../lib/lazy';
 import { bootVariant } from '../boot/boot';
-import { preloadOpening } from './landing/desk/poster';
 import BootLift, { BootHold } from '../boot/BootLift';
 import { initialConfirmationElsewhere, initialEmailConfirmation, initialPasswordRecovery } from '../services/socialAuth';
 
@@ -25,14 +24,9 @@ import { initialConfirmationElsewhere, initialEmailConfirmation, initialPassword
 export const LandingPage = lazyWithPreload(() => import('./landing/LandingPage'));
 export const AuthFlow = lazyWithPreload(() => import('./WelcomeScreen'));
 
-if (bootVariant === 'landing') {
-  void LandingPage.preload();
-  // The page's first picture and its headline's face, asked for now so they arrive with its code.
-  preloadOpening();
-}
+// The landing page is drawn in code, so its script is the only thing a first visit waits for.
+if (bootVariant === 'landing') void LandingPage.preload();
 if (bootVariant === 'paper') void AuthFlow.preload();
-
-const NO_STATS = { registeredUsers: 0, testsCompleted: 0, problemsSolved: 0 };
 
 /** True when this page load opens on the landing page rather than on a form. */
 const opensOnLanding = (): boolean =>
@@ -79,7 +73,7 @@ export default function Welcome({ onLoginSuccess }: WelcomeProps) {
 
   return (
     <Suspense fallback={null}>
-      <LandingPage liveStats={NO_STATS} onSignIn={() => open('login')} onRegister={() => open('register')} />
+      <LandingPage onSignIn={() => open('login')} onRegister={() => open('register')} />
       <BootLift />
     </Suspense>
   );

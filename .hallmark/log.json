@@ -1,5 +1,16 @@
 [
   {
+    "date": "2026-12-06",
+    "macrostructure": "Workbench",
+    "theme": "custom",
+    "vibe": "paper, ink and one live instrument",
+    "theme_axes": { "paper": "light", "display": "grotesque-sans", "accent": "muted-slate-blue" },
+    "nav": "N5 floating pill",
+    "footer": "Ft5 statement",
+    "enrichment": "code-drawn: the placement running on a ladder of four levels, and a chart of the archive's coverage by year",
+    "brief": "CalculixHub landing page, deleted and rebuilt for a student: no model formulas, plain language"
+  },
+  {
     "date": "2026-12-01",
     "macrostructure": "bespoke: one desk the page crosses; every section is a thing on it",
     "theme": "custom",

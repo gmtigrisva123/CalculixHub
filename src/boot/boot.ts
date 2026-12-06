@@ -4,11 +4,12 @@
  *
  * The first frame.
  *
- * index.html paints a ground before any script has loaded: night for a visitor
- * about to see the landing page, the workspace's paper and rails for someone
- * coming back to their work. It is a single fixed element, `#boot`, drawn by
- * inline CSS, so it appears with the HTML itself. The page then never shows
- * white, and never shows a ground of the wrong colour that has to be corrected.
+ * index.html paints a ground before any script has loaded: bare paper for a
+ * visitor about to see the landing page or a form, the workspace's desk and
+ * sheet for someone coming back to their work. It is a single fixed element,
+ * `#boot`, drawn by inline CSS, so it appears with the HTML itself. The page
+ * then never shows white, and never shows a ground of the wrong colour that has
+ * to be corrected.
  *
  * Which ground to paint is decided by the inline script in index.html and left
  * on `<html data-boot>`. This module reads that decision so the app can fetch
@@ -48,9 +49,6 @@ export function liftBoot(): void {
     window.setTimeout(remove, 700);
   }));
 }
-
-/** Whether the cover is still up. The landing hero waits for it before it starts to move. */
-export const bootLifted = (): boolean => lifted;
 
 // If nothing ever asks for the cover to lift (a script failed, say), it must
 // not sit over the page for good.

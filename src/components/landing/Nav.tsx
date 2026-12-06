@@ -1,0 +1,68 @@
+/**
+ * The navigation: one small pill, detached from the edges of the window,
+ * holding the mark, four places on the page and the two ways in. Under 60rem
+ * it keeps only the mark and the two ways in, so nothing has to open.
+ */
+
+import { useEffect, useState } from 'react';
+import { Mark, Wordmark } from './ui';
+
+const PLACES = [
+  ['how', 'How it works'],
+  ['archive', 'Archive'],
+  ['plans', 'Plans'],
+  ['questions', 'Questions'],
+] as const;
+
+export default function Nav({ onSignIn, onRegister }: { onSignIn: () => void; onRegister: () => void }) {
+  // Which of the four places is under the middle of the window, if any.
+  const [here, setHere] = useState<string | null>(null);
+  // Whether the page has moved off its top, so the pill should lift off it.
+  const [lifted, setLifted] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setLifted(window.scrollY > 16);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (typeof IntersectionObserver !== 'function') return;
+    const inView = new Set<string>();
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) inView.add(entry.target.id);
+        else inView.delete(entry.target.id);
+      }
+      setHere(PLACES.map(([id]) => id).find(id => inView.has(id)) ?? null);
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    for (const [id] of PLACES) {
+      const section = document.getElementById(id);
+      if (section) observer.observe(section);
+    }
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <header className="lx-nav-shell" data-lifted={lifted || undefined}>
+      <nav className="lx-nav" aria-label="Primary">
+        <a className="lx-brand" href="#top" aria-label="CalculixHub, top of the page">
+          <Mark />
+          <Wordmark />
+        </a>
+        <ul className="lx-nav-places" role="list">
+          {PLACES.map(([id, label]) => (
+            <li key={id}>
+              <a className="lx-nav-link" href={`#${id}`} aria-current={here === id ? 'true' : undefined}>{label}</a>
+            </li>
+          ))}
+        </ul>
+        <div className="lx-nav-ways">
+          <button type="button" className="lx-nav-link" onClick={onSignIn}>Sign in</button>
+          <button type="button" className="lx-btn lx-btn-ink lx-btn-small" onClick={onRegister}>Sign up</button>
+        </div>
+      </nav>
+    </header>
+  );
+}

@@ -1,0 +1,21 @@
+{
+  "scanned": "2026-12-06",
+  "design_md": null,
+  "framework": "React 19 + Vite 6 (single-page app, Express dev server); Tailwind v4 via @tailwindcss/vite",
+  "font_stack": {
+    "source": "@fontsource-variable packages, self-hosted through src/styles/fonts.css",
+    "families": ["Geist", "Geist Mono", "Newsreader", "Caveat"],
+    "preloaded": "Geist (index.html)"
+  },
+  "palette": {
+    "source": "src/styles/refresh.css :root and :root[data-theme='dark']",
+    "light": { "ground": "#f7f5ef", "raised": "#fdfcf7", "sunken": "#eeede7", "ink": "#293d46", "accent": "#426c7b" },
+    "dark": { "ground": "#1b272d", "raised": "#22333b", "sunken": "#182329", "ink": "#eeeae0", "accent": "#afcbd3" },
+    "tokens_css": "tokens.css at the project root (scoped Hallmark token blocks; append-only)"
+  },
+  "motion": "motion 12 installed (MotionProvider wraps the app); the landing page itself moves with CSS transitions and keyframes only",
+  "spacing": "4-pt scale as --space-* custom properties in each scoped token block",
+  "theme": "resolved theme on <html data-theme>, set before first paint by the boot script in index.html and owned by src/lib/theme.ts",
+  "preserve": ["font stack", "palette (the product's paper, ink and slate-blue, in both themes)", "brand mark (src/components/brand.ts)", "plan data (shared/plans.ts)"],
+  "introduce": ["macrostructure", "landing token block", "microinteraction discipline", "slop-test gates"]
+}

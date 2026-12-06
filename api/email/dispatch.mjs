@@ -385,7 +385,7 @@ async function checkRateLimit(store, clientKey2, routeClass, policy) {
 // server/security.ts
 var API_CSP = "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
 var GEMINI_ORIGIN = "https://generativelanguage.googleapis.com";
-var THEME_BOOT_SCRIPT_HASH = "'sha256-mMNxy1YbSrYTpfRZ+eFQj7ArqVbGaZehsgyBss1QTEY='";
+var THEME_BOOT_SCRIPT_HASH = "'sha256-2Y4ajAE0Gh68IwDeZnDYy5pPp1w4gzaunKyQvcxnGAU='";
 var DOCUMENT_CSP = [
   "default-src 'self'",
   `script-src 'self' ${THEME_BOOT_SCRIPT_HASH}`,

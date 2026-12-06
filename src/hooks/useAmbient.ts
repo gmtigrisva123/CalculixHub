@@ -8,9 +8,8 @@ import { useEffect, useRef } from 'react';
 /**
  * Pauses a perpetually-looping CSS animation whenever nobody can see it.
  *
- * The product uses a handful of infinite loops as ambient signal — the tutor
- * launcher's notification ping, the "live" status dots, the slowly rotating
- * ring in the landing hero. Each is cheap per frame, but `animation-play-state`
+ * The product uses a handful of infinite loops as ambient signal, such as the
+ * sparkle on the tutor launcher. Each is cheap per frame, but `animation-play-state`
  * defaults to running forever: offscreen, in a background tab, and on a locked
  * phone. Inside a WKWebView that is a battery drain the user pays for
  * continuously and never sees.

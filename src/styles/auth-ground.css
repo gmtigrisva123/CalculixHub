@@ -1,0 +1,86 @@
+/*
+ * The ground the sign-in, sign-up and placement screens stand on: the
+ * .quiet-calculix scope with its paper, ink and type, and the mark beside the
+ * wordmark. The screens' own layout is in auth-refresh.css and placement.css;
+ * the colours and fonts named here are the .quiet-calculix tokens in the
+ * project's tokens.css.
+ */
+@import '../../tokens.css';
+
+html,
+body {
+  overflow-x: clip;
+}
+
+.quiet-calculix {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  overflow-x: clip;
+}
+
+.quiet-calculix * {
+  box-sizing: border-box;
+}
+
+.quiet-calculix ::selection {
+  background: var(--color-accent-soft);
+  color: var(--color-ink);
+}
+
+.quiet-calculix :focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 5px;
+}
+
+.quiet-calculix a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.quiet-calculix button {
+  font-family: inherit;
+}
+
+.quiet-calculix h1,
+.quiet-calculix h2,
+.quiet-calculix h3 {
+  font-family: var(--font-display);
+  font-style: normal;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.quiet-calculix svg {
+  flex-shrink: 0;
+}
+
+.cq-symbol {
+  display: inline-flex;
+  margin-right: 10px;
+  width: 31px;
+  height: 36px;
+  color: var(--color-accent);
+}
+
+.cq-symbol svg {
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 767px) {
+  .cq-symbol {
+    width: 28px;
+    margin-right: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quiet-calculix *,
+  .quiet-calculix *::before,
+  .quiet-calculix *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
