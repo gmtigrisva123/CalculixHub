@@ -22,7 +22,7 @@
  *      letting the UI show its offline state instead of a stale answer.
  */
 
-const VERSION = 'v2-live';
+const VERSION = 'v3-logo';
 const SHELL_CACHE = `calculix-shell-${VERSION}`;
 const ASSET_CACHE = `calculix-assets-${VERSION}`;
 
@@ -40,9 +40,10 @@ const SCOPE_PATH = new URL(self.registration.scope).pathname;
 const SHELL_URLS = [
   SCOPE_PATH,
   `${SCOPE_PATH}manifest.webmanifest`,
-  `${SCOPE_PATH}icons/icon-180.png`,
-  `${SCOPE_PATH}icons/icon-192.png`,
-  `${SCOPE_PATH}icons/icon-512.png`,
+  `${SCOPE_PATH}favicon.svg?v=2`,
+  `${SCOPE_PATH}icons/icon-180.png?v=2`,
+  `${SCOPE_PATH}icons/icon-192.png?v=2`,
+  `${SCOPE_PATH}icons/icon-512.png?v=2`,
 ];
 
 self.addEventListener('install', (event) => {

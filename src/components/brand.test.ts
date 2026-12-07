@@ -38,8 +38,10 @@ describe('the CalculixHub logo', () => {
 
   it('has every file the page head points at, at the size it promises', () => {
     const html = read('index.html');
-    const local = [...html.matchAll(/(?:href|src)="(\/[^"]+\.(?:svg|png|ico|webmanifest))"/g)].map(match => match[1]);
+    const local = [...html.matchAll(/(?:href|src)="(\/[^"?]+\.(?:svg|png|ico|webmanifest))(?:\?v=\d+)?"/g)].map(match => match[1]);
     expect(local).toEqual(expect.arrayContaining(['/favicon.svg', '/favicon.ico', '/icons/icon-180.png']));
+    // Browsers keep a favicon by its URL long after the file changes, so every icon link carries a ?v= to bump.
+    for (const icon of html.matchAll(/<link rel="(?:icon|apple-touch-icon)"[^>]*href="([^"]+)"/g)) expect(icon[1], icon[1]).toMatch(/\?v=\d+$/);
     for (const path of local) expect(existsSync(join(root, 'public', path)), path).toBe(true);
 
     // The share card is announced as 1200x630; make sure it is.
