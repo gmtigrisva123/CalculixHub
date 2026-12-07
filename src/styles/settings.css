@@ -1,12 +1,12 @@
 /*
  * Settings — goal, pace and reminders, then the device and the account.
  *
- * The hero shows the plan back as a week: seven beats filled to the daily
- * pace, with the weekly total beside them. Below it, each setting draws what
- * it means — the goal as a staircase in the order the competitions climb, the
- * pace as a slice of an hour, the reminder as the notification it will send,
- * the theme as the page it will paint. The hero is a night surface in both
- * themes, like the leaderboard and profile; the rest follows the theme.
+ * It opens with the shared page heading (styles/page.css): the title, the plan
+ * read back in one sentence, and beside it what the pace adds up to in a week.
+ * The settings follow straight away. Each one draws what it means: the goal as
+ * a staircase in the order the competitions climb, the pace as a slice of an
+ * hour, the reminder as the notification it will send, the theme as the page
+ * it will paint. Everything follows the theme.
  */
 .settings-page {
   --se-ink: var(--ct);
@@ -17,18 +17,36 @@
   --se-surface: var(--sf-raised);
   --se-sunken: var(--sf-sunken);
 
-  --se-night: #0f1d23;
-  --se-night-hi: #1b3039;
-  --se-shade: #07121799;
-  --se-chalk: #f1ece2;
-  --se-chalk-muted: #b6c2bf;
-  --se-chalk-faint: #81928f;
-  --se-brass: #e6bd73;
-  --se-mint: #5fd0bd;
-  --se-tone: #a87a2f;
+  /* The shell's shared slate (styles/shell.css), which is already night in both themes. */
+  --se-night: var(--ws-slate, #0f1d23);
+  --se-night-hi: var(--ws-slate-hi, #1b3039);
+  --se-chalk: var(--ws-slate-ink, #f1ece2);
+  --se-brass: var(--ws-mark, #e6bd73);
+  --se-brass-line: color-mix(in srgb, var(--se-brass) 20%, transparent);
+  /* Amber: one tone for marks, icons and edges, and a deeper one for words, which have to be read. */
+  --se-tone: var(--ws-brass, #a8742a);
+  --se-tone-ink: var(--ws-brass-ink, #8f6120);
   --se-tone-soft: color-mix(in srgb, var(--se-tone) 12%, var(--se-surface));
+  /* The chosen step and the lit keys are filled with the mark itself, lettered in slate. */
+  --se-mark-on: var(--ws-slate, #0f1d23);
+  --se-mark-hatch: color-mix(in srgb, var(--se-surface) 34%, transparent);
   --se-good: var(--pf, #2d7858);
-  --se-bad: #b13a26;
+  /* Green words on a green tint are set a step toward ink, so that they can be read at tag size. */
+  --se-good-ink: color-mix(in srgb, var(--se-good) 70%, var(--se-ink));
+  --se-bad: var(--ws-bad, #b13a26);
+  --se-on-bad: var(--ws-on-bad, #fff);
+  /* The dialog that asks twice: what it dims the page with, and the shadow it casts. */
+  --se-scrim: color-mix(in srgb, var(--se-night) 60%, transparent);
+  --se-shade-deep: #000000a6;
+  /* Shadows: a tint of the page's ink under paper, a tint of amber under what is chosen. */
+  --se-shade: color-mix(in srgb, var(--se-ink) 30%, transparent);
+  --se-shade-tone: color-mix(in srgb, var(--se-tone) 70%, transparent);
+  --se-sheen: color-mix(in srgb, var(--se-surface) 60%, transparent);
+  --se-hairline: color-mix(in srgb, var(--se-ink) 9%, transparent);
+  /* A picture of each theme: the two pages' real paper, rail, card, rule and ink, fixed so that Night stays night while the page is in Day. */
+  --se-day-bg: #f7f5ef; --se-day-rail: #eeede7; --se-day-card: #fdfcf7; --se-day-line: #d9d6cb; --se-day-ink: #293d46;
+  --se-night-bg: #1b272d; --se-night-rail: #182329; --se-night-card: #22333b; --se-night-line: #384950; --se-night-ink: #eeeae0;
+  --se-between: #8a9b98;
 
   --se-serif: 'Newsreader', Georgia, serif;
   --se-sans: 'Geist', system-ui, sans-serif;
@@ -41,70 +59,26 @@
   color: var(--se-ink);
   font-family: var(--se-sans);
 }
-:root[data-theme='dark'] .settings-page { --se-night: #0b161b; --se-night-hi: #15262e; --se-shade: #050c10b3; --se-tone: #e6bd73; --se-bad: #f0957c; }
+:root[data-theme='dark'] .settings-page { --se-shade: #000000a6; --se-sheen: color-mix(in srgb, var(--se-ink) 6%, transparent); }
 
-.settings-page :is(button, input, [tabindex]):focus-visible { outline: 2px solid var(--se-tone); outline-offset: 3px; }
+/* Focus is the working blue, so it never reads as the amber of a chosen option. */
+.settings-page :is(button, input, [tabindex]):focus-visible { outline: 2px solid var(--ac); outline-offset: 3px; }
 .settings-page h1, .settings-page h2, .settings-page p, .settings-page fieldset { margin: 0; }
 .settings-page fieldset { min-width: 0; padding: 0; border: 0; }
 .se-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* --------------------------------------------------------------------------
- * Hero: the week at a glance
+ * Heading: the plan in a sentence, and the week it adds up to
  * ------------------------------------------------------------------------ */
 
-.se-hero {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(280px, .9fr);
-  gap: clamp(28px, 5vw, 64px);
-  align-items: center;
-  padding: clamp(28px, 4vw, 52px);
-  border-radius: 30px;
-  color: var(--se-chalk);
-  background:
-    radial-gradient(60% 80% at 85% 30%, #e6bd7324, transparent 64%),
-    radial-gradient(60% 70% at 0% 100%, #4fb8a817, transparent 64%),
-    linear-gradient(158deg, var(--se-night-hi), var(--se-night) 60%);
-  box-shadow: inset 0 1px 0 #fff1d812, inset 0 0 0 1px #e6bd7314, 0 34px 70px -38px var(--se-shade), 0 14px 28px -20px var(--se-shade);
-}
-.se-hero::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image:
-    linear-gradient(#e6bd731a 1px, transparent 1px), linear-gradient(90deg, #e6bd731a 1px, transparent 1px),
-    linear-gradient(#e6bd730b 1px, transparent 1px), linear-gradient(90deg, #e6bd730b 1px, transparent 1px);
-  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
-  background-position: -1px -1px;
-  -webkit-mask-image: radial-gradient(100% 100% at 75% 50%, #000 20%, transparent 80%);
-  mask-image: radial-gradient(100% 100% at 75% 50%, #000 20%, transparent 80%);
-}
-.se-hero-copy { min-width: 0; animation: se-rise .7s var(--se-ease) both; }
-.se-hero h1 { margin: 0 0 18px; font: 560 clamp(36px, 4.1vw, 58px)/1 var(--se-sans); letter-spacing: -.05em; text-wrap: balance; font-variant-numeric: normal; }
-/* Emphasis stays roman: a brass pencil stroke under the phrase, redrawn on each line it wraps to. */
-.se-hero h1 em {
-  font: inherit; font-style: normal; letter-spacing: inherit; color: inherit;
-  padding-bottom: .1em;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8 C 70 2, 170 1, 298 6' fill='none' stroke='%23e6bd73' stroke-width='2.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") left bottom / 100% .3em no-repeat;
-  -webkit-box-decoration-break: clone; box-decoration-break: clone;
-}
-.se-summary { max-width: 44ch; font-size: 16px; line-height: 1.6; color: var(--se-chalk-muted); text-wrap: pretty; }
-.se-summary b { font-weight: 600; color: var(--se-chalk); }
-
-.se-rhythm { margin: 0; padding: 22px 22px 18px; border: 1px solid #f2ece11f; border-radius: 22px; background: #0a151980; backdrop-filter: blur(4px); animation: se-rise .8s var(--se-ease) .1s both; }
-.se-rhythm-bars { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; height: 168px; }
-.se-beat { display: grid; grid-template-rows: 1fr auto; justify-items: center; gap: 10px; min-width: 0; }
-.se-beat-track { position: relative; width: min(100%, 30px); height: 100%; border-radius: 999px; background: repeating-linear-gradient(0deg, #f2ece11a 0 1px, transparent 1px 25%), #f2ece10a; box-shadow: inset 0 0 0 1px #f2ece114; }
-.se-beat-fill { position: absolute; inset: auto 0 0; height: calc(var(--fill) * 100%); border-radius: inherit; background: linear-gradient(0deg, #e6bd7333, var(--se-brass)); box-shadow: 0 0 16px #e6bd7340; transition: height .6s var(--se-ease); transition-delay: calc(var(--i) * 40ms); animation: se-grow .9s var(--se-ease) both; animation-delay: calc(var(--i) * 70ms + 200ms); transform-origin: bottom; }
-.se-beat-bell { position: absolute; left: 50%; bottom: calc(var(--fill) * 100% + 8px); width: 7px; height: 7px; translate: -50% 0; border-radius: 50%; background: var(--se-mint); box-shadow: 0 0 0 3px #5fd0bd33, 0 0 10px var(--se-mint); transition: bottom .6s var(--se-ease); }
-.se-beat small { font: 600 10px/1 var(--se-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--se-chalk-faint); }
-.se-rhythm figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 16px; padding-top: 14px; border-top: 1px solid #f2ece11a; }
-.se-rhythm figcaption strong { font: 600 26px/1 var(--se-sans); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
-.se-rhythm figcaption span { font-size: 13px; color: var(--se-chalk-muted); }
+/* The page is a grid with its own gap; that gap is the space under the heading. */
+.settings-page .pg-head { margin-bottom: 0; }
+/* The page's reset of `p` outranks the shared `.pg-lede`, so its space above is restated here. */
+.settings-page .pg-lede { margin-top: 13px; }
+.settings-page .pg-lede b { font-weight: 600; color: var(--se-ink); }
+.se-week { display: grid; justify-items: end; gap: 5px; text-align: right; }
+.se-week strong { font: 600 22px/1 var(--se-sans); letter-spacing: -.035em; font-variant-numeric: tabular-nums; color: var(--se-ink); }
+.se-week span { font-size: 13px; line-height: 1.2; color: var(--se-subtle); }
 
 /* --------------------------------------------------------------------------
  * Body: section index and cards
@@ -113,20 +87,24 @@
 .se-body { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: clamp(20px, 3vw, 36px); align-items: start; }
 .se-index { position: sticky; top: var(--ws-sticky, 24px); display: grid; gap: 2px; padding: 8px; border: 1px solid var(--se-line); border-radius: 20px; background: var(--se-surface); }
 .se-index button { position: relative; display: flex; align-items: center; gap: 11px; min-height: 42px; padding: 0 12px; border-radius: 12px; color: var(--se-muted); font-size: 13.5px; font-weight: 550; text-align: left; cursor: pointer; transition: background .2s, color .2s; }
-.se-index button:hover { background: var(--se-sunken); color: var(--se-ink); }
+@media (hover: hover) and (pointer: fine) { .se-index button:hover { background: var(--se-sunken); color: var(--se-ink); } }
 .se-index button[aria-current='true'] { background: var(--se-tone-soft); color: var(--se-ink); }
-.se-index button[aria-current='true']::before { content: ''; position: absolute; left: -8px; top: 10px; bottom: 10px; width: 3px; border-radius: 0 3px 3px 0; background: var(--se-tone); }
+/* The same mark the shell's own navigation uses for "you are here": one amber dot on the item's edge. */
+.se-index button[aria-current='true']::before { content: ''; position: absolute; left: -4px; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: var(--se-tone); box-shadow: 0 0 0 2px var(--se-surface); }
 .se-index button[aria-current='true'] svg { color: var(--se-tone); }
 
-.se-sections { display: grid; gap: 18px; min-width: 0; }
+/* The cards answer to the width of their own column, which the rail and the section list both take from. */
+.se-sections { display: grid; gap: 18px; min-width: 0; container: se / inline-size; }
 .se-card { min-width: 0; padding: clamp(20px, 2.6vw, 30px); border: 1px solid var(--se-line); border-radius: 26px; background: var(--se-surface); box-shadow: var(--ev-2); scroll-margin-top: 90px; }
 .se-card-head { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 22px; }
 .se-card-head > div { flex: 1; min-width: 0; }
 .se-card-head h2 { font: 560 clamp(20px, 2vw, 23px)/1.2 var(--se-sans); letter-spacing: -.03em; }
 .se-card-head p { margin-top: 6px; max-width: 58ch; font-size: 14px; line-height: 1.55; color: var(--se-muted); }
 .se-card-icon { display: grid; flex: none; place-items: center; width: 42px; height: 42px; border-radius: 14px; background: var(--se-tone-soft); color: var(--se-tone); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--se-tone) 22%, transparent); }
-.se-hint { margin-top: 12px; font-size: 13px; color: var(--se-subtle); }
+/* The page's reset of `p` outranks a single class, so a paragraph that asks for space above says so at the page's weight. */
+.settings-page .se-hint { margin-top: 12px; font-size: 13px; color: var(--se-subtle); }
 .se-notice { margin-top: 14px; padding: 12px 14px; border: 1px solid; border-radius: 14px; font-size: 13.5px; line-height: 1.5; }
+.settings-page .se-card > .se-notice { margin-top: 14px; }
 .se-notice.is-ok { border-color: color-mix(in srgb, var(--se-good) 35%, transparent); background: color-mix(in srgb, var(--se-good) 9%, transparent); color: var(--se-good); }
 .se-notice.is-error { border-color: color-mix(in srgb, var(--se-bad) 35%, transparent); background: color-mix(in srgb, var(--se-bad) 8%, transparent); color: var(--se-bad); }
 .se-notice.is-warning { border-color: color-mix(in srgb, var(--se-tone) 35%, transparent); background: color-mix(in srgb, var(--se-tone) 9%, transparent); color: var(--se-ink); }
@@ -144,25 +122,25 @@
   box-shadow: inset 0 0 0 1px var(--se-line);
   transition: background .35s, box-shadow .35s, translate .35s var(--se-ease);
 }
-.se-step:hover .se-step-column { box-shadow: inset 0 0 0 1px var(--se-line-strong, var(--ln-strong)); translate: 0 -2px; }
+@media (hover: hover) and (pointer: fine) { .se-step:hover .se-step-column { box-shadow: inset 0 0 0 1px var(--se-line-strong, var(--ln-strong)); translate: 0 -2px; } }
 .se-step.is-climbed .se-step-column { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--se-tone) 22%, transparent) 0 1px, transparent 1px 8px), var(--se-tone-soft); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--se-tone) 28%, transparent); }
-.se-step.is-chosen .se-step-column { background: repeating-linear-gradient(135deg, #ffffff38 0 1px, transparent 1px 8px), linear-gradient(180deg, #f2d498, #c99540); box-shadow: inset 0 1px 0 #fff8e6a6, 0 14px 28px -14px #a8772cb3; }
-.se-step input:focus-visible + .se-step-column { outline: 2px solid var(--se-tone); outline-offset: 3px; }
-.se-step-flag { position: absolute; top: -14px; left: 50%; display: grid; place-items: center; width: 28px; height: 28px; translate: -50% 0; border-radius: 50%; background: var(--se-night); color: var(--se-brass); box-shadow: 0 0 0 3px var(--se-surface), 0 6px 14px -4px #00000059; animation: se-plant .45s cubic-bezier(.34, 1.56, .64, 1); }
+.se-step.is-chosen .se-step-column { background: repeating-linear-gradient(135deg, var(--se-mark-hatch) 0 1px, transparent 1px 8px), var(--se-brass); box-shadow: 0 14px 28px -16px var(--se-shade-tone); }
+.se-step input:focus-visible + .se-step-column { outline: 2px solid var(--ac); outline-offset: 3px; }
+.se-step-flag { position: absolute; top: -14px; left: 50%; display: grid; place-items: center; width: 28px; height: 28px; translate: -50% 0; border-radius: 50%; background: var(--se-night); color: var(--se-brass); box-shadow: 0 0 0 3px var(--se-surface), 0 6px 14px -4px var(--se-shade); animation: se-plant .45s cubic-bezier(.34, 1.56, .64, 1); }
 .se-step-label { display: grid; gap: 2px; min-width: 0; }
 .se-step-label b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14.5px; font-weight: 650; }
 .se-step-label small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: var(--se-subtle); }
-.se-step.is-chosen .se-step-label b { color: var(--se-tone); }
-.se-chosen { display: flex; align-items: center; gap: 8px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--se-line-faint); font-size: 14px; color: var(--se-muted); }
+.se-step.is-chosen .se-step-label b { color: var(--se-tone-ink); }
+.settings-page .se-chosen { display: flex; align-items: center; gap: 8px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--se-line-faint); font-size: 14px; color: var(--se-muted); }
 .se-chosen svg { flex: none; color: var(--se-tone); }
 
 /* Pace: a slice of the hour. */
 .se-paces { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .se-pace { position: relative; display: flex; align-items: center; gap: 14px; min-width: 0; padding: 16px; border: 1px solid var(--se-line); border-radius: 20px; background: var(--se-surface); cursor: pointer; transition: border-color .25s, background .25s, box-shadow .25s, translate .25s var(--se-ease); }
-.se-pace:hover { translate: 0 -2px; border-color: var(--se-line-strong, var(--ln-strong)); }
+@media (hover: hover) and (pointer: fine) { .se-pace:hover { translate: 0 -2px; border-color: var(--se-line-strong, var(--ln-strong)); } }
 .se-pace input { position: absolute; opacity: 0; pointer-events: none; }
-.se-pace:has(input:focus-visible) { outline: 2px solid var(--se-tone); outline-offset: 3px; }
-.se-pace.is-chosen { border-color: color-mix(in srgb, var(--se-tone) 55%, var(--se-line)); background: var(--se-tone-soft); box-shadow: 0 14px 30px -22px #a8772ccc; }
+.se-pace:has(input:focus-visible) { outline: 2px solid var(--ac); outline-offset: 3px; }
+.se-pace.is-chosen { border-color: color-mix(in srgb, var(--se-tone) 55%, var(--se-line)); background: var(--se-tone-soft); box-shadow: 0 14px 30px -22px var(--se-shade-tone); }
 .se-dial { flex: none; width: 58px; height: 58px; }
 .se-dial-face { fill: var(--se-sunken); stroke: var(--se-line); }
 .se-dial-tick { stroke: var(--se-subtle); stroke-width: 1; opacity: .6; }
@@ -173,19 +151,21 @@
 .se-pace-text b { font: 600 21px/1 var(--se-sans); letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
 .se-pace-text b small { font: 500 12px var(--se-sans); letter-spacing: 0; color: var(--se-subtle); }
 .se-pace-text > small { font-size: 12px; color: var(--se-subtle); }
+/* On the tinted card that is chosen, the small print steps up a tone to stay readable. */
+.se-pace.is-chosen .se-pace-text small { color: var(--se-muted); }
 .se-pace-tag { justify-self: start; padding: 2px 8px; border-radius: 999px; background: var(--se-sunken); font: 600 9.5px/1.5 var(--se-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--se-muted); }
-.se-pace-tag.is-recommended { background: color-mix(in srgb, var(--se-good) 14%, transparent); color: var(--se-good); }
+.se-pace-tag.is-recommended { background: color-mix(in srgb, var(--se-good) 14%, transparent); color: var(--se-good-ink); }
 .se-radio-mark { position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 20px; height: 20px; border: 1.5px solid var(--se-line-strong, var(--ln-strong)); border-radius: 50%; color: transparent; transition: background .2s, border-color .2s, color .2s; }
 .se-pace.is-chosen .se-radio-mark { border-color: var(--se-tone); background: var(--se-tone); color: var(--se-surface); }
 
 /* Reminders: the switch, and the notification it will send. */
 .se-switch { position: relative; flex: none; width: 56px; height: 32px; margin-top: 4px; padding: 0; border-radius: 999px; background: var(--se-sunken); box-shadow: inset 0 0 0 1px var(--se-line-strong, var(--ln-strong)); cursor: pointer; transition: background .25s, box-shadow .25s; }
-.se-switch span { position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; border-radius: 50%; background: var(--se-surface); box-shadow: 0 2px 6px #0000004d; transition: translate .3s cubic-bezier(.34, 1.4, .64, 1); }
-.se-switch[aria-checked='true'] { background: var(--se-good); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--se-good) 60%, #000); }
+.se-switch span { position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; border-radius: 50%; background: var(--se-surface); box-shadow: 0 2px 6px var(--se-shade); transition: translate .3s cubic-bezier(.34, 1.4, .64, 1); }
+.se-switch[aria-checked='true'] { background: var(--se-good); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--se-good) 60%, var(--se-night)); }
 .se-switch[aria-checked='true'] span { translate: 24px 0; }
-.se-notification { display: flex; align-items: flex-start; gap: 12px; max-width: 460px; padding: 14px 16px; border-radius: 20px; background: color-mix(in srgb, var(--se-surface) 70%, var(--se-sunken)); box-shadow: inset 0 0 0 1px var(--se-line), 0 18px 34px -24px #0000008c; opacity: .55; filter: grayscale(.6); transition: opacity .35s, filter .35s, translate .35s var(--se-ease); }
+.se-notification { display: flex; align-items: flex-start; gap: 12px; max-width: 460px; padding: 14px 16px; border-radius: 20px; background: color-mix(in srgb, var(--se-surface) 70%, var(--se-sunken)); box-shadow: inset 0 0 0 1px var(--se-line), 0 18px 34px -24px var(--se-shade); opacity: .55; filter: grayscale(.6); transition: opacity .35s, filter .35s, translate .35s var(--se-ease); }
 .se-notification.is-on { opacity: 1; filter: none; translate: 0 -2px; }
-.se-notification-app { display: flex; flex: none; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 11px; background: linear-gradient(160deg, var(--se-night-hi), var(--se-night)); color: var(--se-chalk); font: 600 17px/1 var(--se-sans); box-shadow: inset 0 0 0 1px #e6bd7333; }
+.se-notification-app { display: flex; flex: none; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 11px; background: linear-gradient(160deg, var(--se-night-hi), var(--se-night)); color: var(--se-chalk); font: 600 17px/1 var(--se-sans); box-shadow: inset 0 0 0 1px var(--se-brass-line); }
 .se-notification-app span { color: var(--se-brass); }
 .se-notification > div { min-width: 0; }
 .se-notification-meta { display: flex; justify-content: space-between; gap: 10px; font-size: 11.5px; color: var(--se-subtle); }
@@ -196,7 +176,7 @@
 /* When the reminder arrives. */
 .se-times { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
 .se-times button { height: 34px; padding: 0 12px; border: 1px solid var(--se-line); border-radius: 999px; background: none; color: var(--se-muted); font: 500 13px/1 var(--se-sans); font-variant-numeric: tabular-nums; cursor: pointer; transition: border-color .2s, background .2s, color .2s, transform .16s var(--se-ease); }
-.se-times button:hover { border-color: var(--se-line-strong, var(--ln-strong)); color: var(--se-ink); }
+@media (hover: hover) and (pointer: fine) { .se-times button:hover { border-color: var(--se-line-strong, var(--ln-strong)); color: var(--se-ink); } }
 .se-times button:active { transform: scale(.96); }
 .se-times button[aria-checked='true'] { border-color: color-mix(in srgb, var(--se-tone) 55%, var(--se-line)); background: var(--se-tone-soft); color: var(--se-ink); font-weight: 600; }
 
@@ -205,7 +185,7 @@
 .se-row.is-stacked { flex-direction: column; align-items: stretch; gap: 12px; }
 .se-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .se-choices button { display: grid; gap: 3px; align-content: start; min-width: 0; padding: 12px 14px; border: 1px solid var(--se-line); border-radius: 14px; background: var(--se-surface); text-align: left; cursor: pointer; transition: border-color .2s, background .2s, transform .16s var(--se-ease); }
-.se-choices button:hover { border-color: var(--se-line-strong, var(--ln-strong)); }
+@media (hover: hover) and (pointer: fine) { .se-choices button:hover { border-color: var(--se-line-strong, var(--ln-strong)); } }
 .se-choices button:active { transform: scale(.985); }
 .se-choices button[aria-checked='true'] { border-color: color-mix(in srgb, var(--se-tone) 55%, var(--se-line)); background: var(--se-tone-soft); }
 .se-choices b { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
@@ -217,21 +197,17 @@
 /* The index says what each setting is set to. */
 .se-index button > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .se-index button > small { flex: none; max-width: 76px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--se-subtle); font: 500 11px/1 var(--se-mono); font-variant-numeric: tabular-nums; transition: color .2s; }
-.se-index button[aria-current='true'] > small { color: var(--se-tone); }
-
-/* Today, on the week in the hero. */
-.se-beat.is-today small { color: var(--se-brass); }
-.se-beat.is-today .se-beat-track { box-shadow: inset 0 0 0 1px #e6bd7366; }
+.se-index button[aria-current='true'] > small { color: var(--se-tone-ink); }
 
 /* Help level: the three choices, and one question answered the chosen way. */
 .se-help { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 14px; align-items: stretch; }
 .se-help .se-choices { grid-template-columns: minmax(0, 1fr); align-content: start; }
 .se-sample { position: relative; display: flex; flex-direction: column; gap: 12px; min-width: 0; margin: 0; padding: 16px 18px 18px; overflow: hidden; border: 1px solid var(--se-line); border-radius: 16px; background-color: var(--sf, var(--se-sunken)); background-image: linear-gradient(color-mix(in srgb, var(--se-ink) 5%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--se-ink) 5%, transparent) 1px, transparent 1px); background-size: 22px 22px; background-position: -1px -1px; }
 .se-sample figcaption { color: var(--se-subtle); font: 500 10px/1 var(--se-mono); letter-spacing: .12em; text-transform: uppercase; }
-.settings-page .se-row .se-sample-ask { margin: 0; max-width: 92%; align-self: flex-end; max-width: 92%; padding: 9px 13px; border-radius: 16px 16px 5px 16px; background: #14262e; color: #f4f1e8; font-size: 13.5px; line-height: 1.5; }
+.settings-page .se-row .se-sample-ask { margin: 0; max-width: 92%; align-self: flex-end; max-width: 92%; padding: 9px 13px; border-radius: 16px 16px 5px 16px; background: var(--se-night); color: var(--se-chalk); font-size: 13.5px; line-height: 1.5; }
 :root[data-theme='dark'] .settings-page .se-row .se-sample-ask { background: var(--sf-overlay); box-shadow: inset 0 0 0 1px var(--ln-strong); color: var(--se-ink); }
-.se-sample-reply { padding: 10px 13px; border-radius: 12px; background: var(--se-surface); box-shadow: 0 0 0 1px var(--se-line-faint), 0 8px 18px -14px #14242c59; color: var(--se-ink); font-size: 13.5px; line-height: 1.65; animation: se-answer .45s var(--se-ease) both; }
-.se-sample-reply strong { font-weight: 650; color: var(--se-tone); }
+.se-sample-reply { padding: 10px 13px; border-radius: 12px; background: var(--se-surface); box-shadow: 0 0 0 1px var(--se-line-faint), 0 8px 18px -14px var(--se-shade); color: var(--se-ink); font-size: 13.5px; line-height: 1.65; animation: se-answer .45s var(--se-ease) both; }
+.se-sample-reply strong { font-weight: 650; color: var(--se-tone-ink); }
 
 /* Shortcuts: the list, and the keys it means lit on a drawn keyboard. */
 .se-keys { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 28px; align-items: center; }
@@ -241,14 +217,14 @@
 .se-shortcuts dt { display: flex; align-items: center; gap: 5px; flex: none; min-width: 112px; }
 .se-shortcuts dd { margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--se-muted); text-wrap: pretty; }
 .se-shortcuts > div.is-lit dd { color: var(--se-ink); }
+.se-shortcuts > div.is-lit i { color: var(--se-muted); }
 .se-shortcuts kbd, .se-board span { display: inline-grid; place-items: center; border: 1px solid var(--se-line); border-bottom-width: 2px; border-radius: 7px; background: var(--sf, var(--se-sunken)); color: var(--se-ink); font: 500 11.5px/1 var(--se-mono); }
 .se-shortcuts kbd { min-width: 26px; height: 26px; padding: 0 7px; }
 .se-shortcuts i { font: 400 11.5px/1 var(--se-sans); font-style: normal; color: var(--se-subtle); }
-.se-board { display: grid; gap: 5px; padding: 14px; border: 1px solid var(--se-line); border-radius: 18px; background: linear-gradient(180deg, var(--se-surface), var(--se-sunken)); box-shadow: inset 0 1px 0 #ffffff80, 0 18px 30px -24px #14242c80; }
-:root[data-theme='dark'] .se-board { box-shadow: inset 0 1px 0 #ffffff0d, 0 18px 30px -22px #000; }
+.se-board { display: grid; gap: 5px; padding: 14px; border: 1px solid var(--se-line); border-radius: 18px; background: linear-gradient(180deg, var(--se-surface), var(--se-sunken)); box-shadow: inset 0 1px 0 var(--se-sheen), 0 18px 30px -24px var(--se-shade); }
 .se-board > div { display: flex; gap: 5px; padding-left: calc(var(--inset) * 7%); }
 .se-board span { flex: var(--w) 1 0; min-width: 0; height: 30px; color: var(--se-subtle); font-size: 10px; transition: background .25s, color .25s, border-color .25s, translate .3s var(--se-ease), box-shadow .3s; transition-delay: calc(var(--o, 0) * 90ms); }
-.se-board span.is-lit { border-color: #b98432; background: linear-gradient(180deg, #f2d498, #dcab58); color: #2a1d08; translate: 0 1px; border-bottom-width: 1px; margin-bottom: 1px; box-shadow: 0 0 0 3px color-mix(in srgb, var(--se-tone) 20%, transparent); }
+.se-board span.is-lit { border-color: var(--se-tone); background: var(--se-brass); color: var(--se-mark-on); translate: 0 1px; border-bottom-width: 1px; margin-bottom: 1px; box-shadow: 0 0 0 3px color-mix(in srgb, var(--se-tone) 20%, transparent); }
 
 /* Rows that start with what they are about. */
 .se-row-mark { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 11px; background: var(--se-sunken); color: var(--se-muted); box-shadow: inset 0 0 0 1px var(--se-line-faint); }
@@ -260,30 +236,30 @@
 .se-export ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .se-export li { height: 26px; padding: 0 10px; border: 1px solid var(--se-line); border-radius: 8px; background: var(--se-surface); color: var(--se-muted); font: 500 12px/24px var(--se-sans); }
 .se-export-flow { flex: 1; min-width: 28px; height: 1px; background: repeating-linear-gradient(90deg, var(--se-tone) 0 5px, transparent 5px 11px); background-size: 22px 1px; animation: se-flow 1.4s linear infinite; }
-.se-export-file { display: inline-flex; align-items: center; gap: 8px; flex: none; max-width: 46%; height: 34px; padding: 0 12px; overflow: hidden; border-radius: 10px; background: var(--se-night); color: var(--se-chalk); font: 500 11.5px/1 var(--se-mono); white-space: nowrap; text-overflow: ellipsis; box-shadow: inset 0 0 0 1px #e6bd7333; }
+.se-export-file { display: inline-flex; align-items: center; gap: 8px; flex: none; max-width: 46%; height: 34px; padding: 0 12px; overflow: hidden; border-radius: 10px; background: var(--se-night); color: var(--se-chalk); font: 500 11.5px/1 var(--se-mono); white-space: nowrap; text-overflow: ellipsis; box-shadow: inset 0 0 0 1px var(--se-brass-line); }
 .se-export-file svg { flex: none; color: var(--se-brass); }
 
 .se-card { transition: border-color .3s, box-shadow .3s; }
-.se-card:hover { border-color: var(--se-line-strong, var(--ln-strong)); }
-.se-card:hover .se-card-icon { background: color-mix(in srgb, var(--se-tone) 20%, var(--se-surface)); }
+@media (hover: hover) and (pointer: fine) { .se-card:hover { border-color: var(--se-line-strong, var(--ln-strong)); } }
+@media (hover: hover) and (pointer: fine) { .se-card:hover .se-card-icon { background: color-mix(in srgb, var(--se-tone) 20%, var(--se-surface)); } }
 .se-card-icon { transition: background .3s; }
 
 /* Appearance: the page each choice paints. */
 .se-themes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .se-theme { display: grid; gap: 10px; min-width: 0; padding: 10px 10px 14px; border: 1px solid var(--se-line); border-radius: 20px; background: var(--se-surface); text-align: left; cursor: pointer; transition: border-color .25s, box-shadow .25s, translate .25s var(--se-ease); }
-.se-theme:hover { translate: 0 -2px; }
+@media (hover: hover) and (pointer: fine) { .se-theme:hover { translate: 0 -2px; } }
 .se-theme[aria-checked='true'] { border-color: var(--se-tone); box-shadow: 0 0 0 3px color-mix(in srgb, var(--se-tone) 22%, transparent); }
-.se-theme-preview { --p-bg: #f7f5ef; --p-rail: #eeede7; --p-card: #fdfcf7; --p-line: #d9d6cb; --p-ink: #293d46; position: relative; display: block; height: 92px; overflow: hidden; border-radius: 13px; background: var(--p-bg); box-shadow: inset 0 0 0 1px #00000014; }
-.se-theme.is-dark .se-theme-preview { --p-bg: #1b272d; --p-rail: #182329; --p-card: #22333b; --p-line: #384950; --p-ink: #eeeae0; }
-.se-theme.is-system .se-theme-preview { background: linear-gradient(115deg, #f7f5ef 0 50%, #1b272d 50% 100%); }
+.se-theme-preview { --p-bg: var(--se-day-bg); --p-rail: var(--se-day-rail); --p-card: var(--se-day-card); --p-line: var(--se-day-line); --p-ink: var(--se-day-ink); position: relative; display: block; height: 92px; overflow: hidden; border-radius: 13px; background: var(--p-bg); box-shadow: inset 0 0 0 1px var(--se-hairline); }
+.se-theme.is-dark .se-theme-preview { --p-bg: var(--se-night-bg); --p-rail: var(--se-night-rail); --p-card: var(--se-night-card); --p-line: var(--se-night-line); --p-ink: var(--se-night-ink); }
+.se-theme.is-system .se-theme-preview { background: linear-gradient(115deg, var(--se-day-bg) 0 50%, var(--se-night-bg) 50% 100%); }
 .se-theme-preview i { position: absolute; display: block; border-radius: 6px; }
 .se-theme-preview i:nth-child(1) { inset: 0 auto 0 0; width: 26%; border-radius: 0; background: var(--p-rail); box-shadow: 1px 0 0 var(--p-line); }
 .se-theme-preview i:nth-child(2) { top: 14px; left: 34%; width: 44%; height: 9px; background: var(--p-ink); opacity: .8; }
 .se-theme-preview i:nth-child(3) { top: 32px; left: 34%; right: 10px; height: 46px; border-radius: 9px; background: var(--p-card); box-shadow: 0 0 0 1px var(--p-line); }
-.se-theme-preview i:nth-child(4) { top: 44px; left: 40%; width: 30%; height: 6px; background: #c99540; }
-.se-theme.is-system .se-theme-preview i:nth-child(1) { background: #eeede7; }
-.se-theme.is-system .se-theme-preview i:nth-child(2) { background: #8a9b98; }
-.se-theme.is-system .se-theme-preview i:nth-child(3) { background: linear-gradient(115deg, #fdfcf7 0 38%, #22333b 38% 100%); box-shadow: 0 0 0 1px #8a9b9866; }
+.se-theme-preview i:nth-child(4) { top: 44px; left: 40%; width: 30%; height: 6px; background: var(--se-brass); }
+.se-theme.is-system .se-theme-preview i:nth-child(1) { background: var(--se-day-rail); }
+.se-theme.is-system .se-theme-preview i:nth-child(2) { background: var(--se-between); }
+.se-theme.is-system .se-theme-preview i:nth-child(3) { background: linear-gradient(115deg, var(--se-day-card) 0 38%, var(--se-night-card) 38% 100%); box-shadow: 0 0 0 1px color-mix(in srgb, var(--se-between) 40%, transparent); }
 .se-theme-label { display: flex; align-items: center; gap: 7px; padding: 0 4px; font-size: 14px; font-weight: 650; }
 .se-theme-label small { margin-left: auto; font: 500 11px var(--se-mono); color: var(--se-subtle); }
 .se-theme[aria-checked='true'] .se-theme-label svg { color: var(--se-tone); }
@@ -291,58 +267,72 @@
 
 /* Tutor key */
 .se-key-state { flex: none; margin-top: 4px; padding: 4px 10px; border-radius: 999px; background: var(--se-sunken); font: 600 10px/1.4 var(--se-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--se-subtle); white-space: nowrap; }
-.se-key-state.is-saved { background: var(--se-tone-soft); color: var(--se-tone); }
-.se-key-state.is-verified { background: color-mix(in srgb, var(--se-good) 14%, transparent); color: var(--se-good); }
+.se-key-state.is-saved { background: var(--se-tone-soft); color: var(--se-tone-ink); }
+.se-key-state.is-verified { background: color-mix(in srgb, var(--se-good) 14%, transparent); color: var(--se-good-ink); }
 
 .se-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 0 16px; border: 1px solid transparent; border-radius: 12px; font: 600 13.5px/1 var(--se-sans); white-space: nowrap; cursor: pointer; transition: background .2s, border-color .2s, box-shadow .2s; }
 .se-btn:disabled { opacity: .45; cursor: not-allowed; }
 .se-btn.is-quiet { border-color: var(--se-line); background: var(--se-surface); color: var(--se-ink); box-shadow: var(--ev-1); }
-.se-btn.is-quiet:hover:not(:disabled) { background: var(--se-sunken); }
+@media (hover: hover) and (pointer: fine) { .se-btn.is-quiet:hover:not(:disabled) { background: var(--se-sunken); } }
 .se-btn.is-danger { border-color: color-mix(in srgb, var(--se-bad) 30%, transparent); color: var(--se-bad); }
-.se-btn.is-danger:hover { background: color-mix(in srgb, var(--se-bad) 8%, transparent); }
-.se-btn.is-primary { min-height: 46px; padding: 0 20px; background: linear-gradient(180deg, #f2d498, #dcab58); color: #21180a; box-shadow: inset 0 1px 0 #fff8e6a6, inset 0 -1px 0 #8a5f1f40, 0 10px 22px -12px #c99540; }
-.se-btn.is-primary:hover { box-shadow: inset 0 1px 0 #fff8e6a6, inset 0 -1px 0 #8a5f1f40, 0 14px 28px -12px #c99540; }
-.se-spin { animation: se-spin 1s linear infinite; }
-
-/* The save bar rests after the last section, and follows the reader only while there is something to save. */
-.se-savebar { position: relative; bottom: 16px; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 12px 12px 20px; border: 1px solid var(--se-line); border-radius: 20px; background: color-mix(in srgb, var(--se-surface) 88%, transparent); backdrop-filter: blur(14px); box-shadow: var(--ev-4); transition: border-color .3s, box-shadow .3s; }
-.se-savebar p { display: flex; align-items: center; gap: 9px; min-width: 0; font-size: 13.5px; color: var(--se-muted); }
-.se-savebar p svg { flex: none; color: var(--se-good); }
-.se-savebar p i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--se-tone); box-shadow: 0 0 0 4px color-mix(in srgb, var(--se-tone) 22%, transparent); animation: se-pulse 1.8s ease-in-out infinite; }
-.se-savebar.is-dirty { position: sticky; border-color: color-mix(in srgb, var(--se-tone) 50%, var(--se-line)); box-shadow: var(--ev-4), 0 0 0 4px color-mix(in srgb, var(--se-tone) 12%, transparent); }
-.se-savebar.is-dirty p { color: var(--se-ink); font-weight: 550; }
+@media (hover: hover) and (pointer: fine) { .se-btn.is-danger:hover { background: color-mix(in srgb, var(--se-bad) 8%, transparent); } }
+/* The one committing action: ink on paper, like every other page's primary (styles/page.css). */
+.se-btn.is-primary { min-height: 46px; padding: 0 20px; background: var(--se-ink); color: var(--se-surface); }
+@media (hover: hover) and (pointer: fine) { .se-btn.is-primary:hover:not(:disabled) { background: color-mix(in srgb, var(--se-ink) 88%, var(--ac)); } }
 
 /* --------------------------------------------------------------------------
  * Motion and layout
  * ------------------------------------------------------------------------ */
 
-@keyframes se-rise { from { opacity: 0; translate: 0 12px; } }
-@keyframes se-grow { from { scale: 1 0; } }
-@keyframes se-plant { from { scale: 0; translate: -50% 10px; } }
-@keyframes se-spin { to { rotate: 360deg; } }
+@keyframes se-more { 0%, 82% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes se-plant { from { opacity: 0; scale: .6; translate: -50% 10px; } }
 @keyframes se-answer { from { opacity: 0; translate: 0 6px; } }
 @keyframes se-flow { to { background-position: 22px 0; } }
-@keyframes se-settle { from { opacity: .35; translate: 0 22px; scale: .985; } }
-@keyframes se-pulse { 50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--se-tone) 8%, transparent); } }
 
 @media (max-width: 1100px) {
-  .se-hero { grid-template-columns: minmax(0, 1fr); }
   .se-body { grid-template-columns: minmax(0, 1fr); }
-  .se-index { position: static; display: flex; gap: 6px; overflow-x: auto; padding: 6px; scrollbar-width: none; }
-  .se-index button { flex: none; min-height: 38px; border-radius: 999px; }
+  /*
+   * Without room for a column, the section list is one row of links that
+   * scrolls sideways: every section stays one tap away and the first setting
+   * stays on the first screen. The padding keeps a focus ring from being cut
+   * off by the scroller.
+   */
+  .se-index { position: static; display: flex; gap: 8px; overflow-x: auto; margin: -6px 0 -6px -6px; padding: 6px 0 6px 6px; border: 0; border-radius: 0; background: none; scrollbar-width: none; }
+  .se-index::-webkit-scrollbar { display: none; }
+  .se-index button { flex: none; min-height: 40px; padding: 0 14px 0 12px; border: 1px solid var(--se-line); border-radius: 999px; background: var(--se-surface); }
+  .se-index button[aria-current='true'] { border-color: color-mix(in srgb, var(--se-tone) 45%, var(--se-line)); background: var(--se-tone-soft); }
   .se-index button[aria-current='true']::before { display: none; }
+  /*
+   * "More this way": a fade and a mark that hold the row's right edge while it
+   * scrolls. Whether a link happens to be cut off at the edge depends on the
+   * screen's width, so the row does not leave it to chance. At the end of the
+   * row the mark sits after the last link, and fades where the browser can
+   * tie that to the scroll position.
+   */
+  .se-index::after { content: '›'; content: '›' / ''; position: sticky; right: 0; flex: none; display: grid; place-items: center end; width: 46px; margin-left: -8px; padding: 0 3px 2px 0; background: linear-gradient(90deg, transparent, var(--sf) 58%); color: var(--se-muted); font: 500 21px/1 var(--se-sans); pointer-events: none; }
+  @supports (animation-timeline: scroll()) {
+    .se-index::after { animation: se-more linear both; animation-timeline: scroll(nearest inline); }
+  }
 }
 
 @media (max-width: 767px) {
-  .se-savebar { bottom: calc(84px + env(safe-area-inset-bottom)); }
+  .settings-page { gap: 20px; }
+  /* Under the sentence, the week is one line: the figure, then what it counts. */
+  .se-week { display: flex; align-items: baseline; gap: 7px; text-align: left; }
+  .se-week strong { font-size: 18px; letter-spacing: -.03em; }
+}
+
+/* A finger needs the full 44: the section links, the reminder times, the buttons, and the two switches. */
+@media (pointer: coarse) {
+  .se-index button { min-height: 44px; }
+  .se-times { gap: 8px; }
+  .se-times button { height: 44px; padding: 0 14px; }
+  .se-btn { min-height: 44px; }
+  /* The switch keeps its size; the area that answers a tap grows around it. */
+  .se-switch::after { content: ''; position: absolute; inset: -6px -4px; }
 }
 
 @media (max-width: 640px) {
-  .se-hero { padding: 26px 18px; border-radius: 24px; }
-  .se-hero h1 { font-size: clamp(36px, 10vw, 46px); }
-  .se-summary { font-size: 15px; }
-  .se-rhythm { padding: 16px 14px 14px; }
-  .se-rhythm-bars { gap: 6px; height: 130px; }
   .se-card { padding: 20px 16px; border-radius: 22px; }
   .se-card-head { flex-wrap: wrap; gap: 12px; }
   .se-card-icon { width: 38px; height: 38px; }
@@ -350,20 +340,28 @@
   .se-step-column { height: calc(22px + var(--h) * 86px); border-radius: 10px 10px 5px 5px; }
   .se-step-label b { font-size: 12.5px; }
   .se-step-label small { display: none; }
-  .se-paces, .se-themes { grid-template-columns: minmax(0, 1fr); }
   .se-themes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .se-theme { padding: 6px 6px 10px; border-radius: 16px; }
   .se-theme-preview { height: 64px; }
   .se-theme-hint, .se-theme-label small { display: none; }
   .se-theme-label { font-size: 13px; }
-  .se-savebar { gap: 10px; padding: 8px 8px 8px 14px; border-radius: 16px; }
-  .se-savebar p { flex: 1; font-size: 12.5px; }
-  .se-wide { display: none; }
-  .se-savebar .se-btn { min-height: 40px; padding: 0 14px; font-size: 13px; }
+}
+
+/*
+ * Three paces side by side need about 200px each for the dial and its text to
+ * share a row, or "30 min a day" breaks in two. In a narrower column the dial
+ * sits above its text; in a phone's column the three stack as rows.
+ */
+@container se (max-width: 690px) {
+  .se-pace { flex-direction: column; align-items: flex-start; gap: 12px; }
+}
+@container se (max-width: 519px) {
+  .se-paces { grid-template-columns: minmax(0, 1fr); }
+  .se-pace { flex-direction: row; align-items: center; gap: 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .se-hero-copy, .se-rhythm, .se-beat-fill, .se-step-flag, .se-savebar p i { animation: none !important; }
+  .se-step-flag { animation: none !important; }
 }
 @media (max-width: 1100px) {
   .se-keys { grid-template-columns: minmax(0, 1fr); }

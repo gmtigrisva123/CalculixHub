@@ -1,10 +1,12 @@
-/* Hallmark · genre: atmospheric sky over the workspace paper · macrostructure: Map / Diagram (an orrery of the whole catalog) → shelves by decade → exam desk
+/* Hallmark · genre: atmospheric sky over the workspace paper · macrostructure: the shared page head → the sky as a compact instrument band (an orrery of the whole catalog) → shelves by decade → exam desk
  * theme: custom "Observatory" · tone: nocturnal, precise, unhurried · anchor hue: starlight gold on night blue
  * headings and body: Geist · problem text: Newsreader (roman) · math: KaTeX via MathText · nav/footer: the workspace shell's own
  * enrichment: WebGL star map drawn from the catalog (each star is a problem; data, not decoration)
  * motion: sky drift + twinkle (pausable, still under reduced motion) · rail glide · a result's constellation drawn in
- * Previous: eight paper cards in a flat grid. Current: the archive as one sky, shelves where each paper is its own
- * constellation, and a desk for choices, three-digit answers and written proofs.
+ * Previous: the sky as a full-height hero that carried the headline. Current: the page opens like every other
+ * workspace page (surface/PageHead), the sky is a band that holds only the map and its read-out, and the shelves
+ * (each paper its own constellation) start on the first screen. The desk for choices, three-digit answers and
+ * written proofs is unchanged.
  * honest: pass (46: every count comes from the catalog; proof marks are labelled as the learner's own) · chrome: pass (47)
  * tokens: pass (48) · contrast: pass (40–41: text 4.5:1+, focus 3:1+) · mobile: pass (34, 49–51 at 320 · 375 · 414 · 768 · 1024 · 1440)
  * Scope: the Exam Archive only. Everything is namespaced `xa-`.
@@ -76,7 +78,8 @@
   --xa-solid: #17233f;
   --xa-solid-hover: #22305a;
   --xa-solid-text: #f3f1ea;
-  --xa-focus: #17233f;
+  /* Focus is the workspace's working blue on paper; on the sky it is the star gold (below). */
+  --xa-focus: var(--ac);
   --xa-bar: #b9c2c4;
   --xa-shadow-sm: 0 1px 2px rgb(23 35 63 / .05), 0 10px 26px -20px rgb(23 35 63 / .3);
   --xa-shadow: 0 1px 2px rgb(23 35 63 / .05), 0 28px 60px -40px rgb(23 35 63 / .35);
@@ -105,7 +108,6 @@
   --xa-solid: #ffe2a0;
   --xa-solid-hover: #fff0cb;
   --xa-solid-text: #101a33;
-  --xa-focus: #ffd98a;
   --xa-bar: #4b646e;
   --xa-shadow-sm: 0 1px 2px rgb(0 0 0 / .2), 0 10px 26px -20px rgb(0 0 0 / .6);
   --xa-shadow: 0 1px 2px rgb(0 0 0 / .2), 0 28px 60px -40px rgb(0 0 0 / .7);
@@ -130,13 +132,13 @@
 }
 .xa *, .xa *::before, .xa *::after { box-sizing: border-box; }
 .xa-home[hidden] { display: none !important; }
-.xa :focus-visible { outline: 3px solid var(--xa-focus); outline-offset: 3px; }
+.xa :focus-visible { outline: 2px solid var(--xa-focus); outline-offset: 3px; }
 .xa [tabindex='-1']:focus { outline: none; }
 .xa button { font-family: var(--xa-body); cursor: pointer; }
 .xa button:disabled { cursor: not-allowed; opacity: .55; }
 /* Pressed: a small give, on `scale` so it composes with any positioning transform. */
 .xa button { transition-property: background-color, border-color, color, transform, scale; transition-duration: .16s; transition-timing-function: var(--xa-ease); }
-.xa :is(.xa-seg, .xa-ruler, .xa-legend, .xa-rail, .xa-marks, .xa-tabs, .xa-result-strip, .xa-proof-modes) button:active:not(:disabled),
+.xa :is(.xa-seg, .xa-ruler, .xa-rail, .xa-marks, .xa-tabs, .xa-result-strip, .xa-proof-modes) button:active:not(:disabled),
 .xa :is(.xa-back, .xa-sort, .xa-plate-save, .xa-icon-btn, .xa-undo button):active:not(:disabled) { scale: .96; }
 .xa .xa-plate-main:active { scale: .985; }
 
@@ -158,13 +160,11 @@
 .xa-btn:active:not(:disabled) { transform: scale(.97); }
 .xa-btn:disabled { opacity: .55; }
 .xa-btn.is-gold { background: var(--xa-star-gold); color: var(--xa-night-ink); }
-.xa-btn.is-gold:hover { background: var(--xa-star-gold-hover); }
-.xa-btn.is-ghost { border-color: var(--xa-sky-rule); color: var(--xa-sky-ink); background: transparent; }
-.xa-btn.is-ghost:hover { background: var(--xa-sky-veil-strong); }
+@media (hover: hover) and (pointer: fine) { .xa-btn.is-gold:hover { background: var(--xa-star-gold-hover); } }
 .xa-btn.is-ink { background: var(--xa-solid); color: var(--xa-solid-text); }
-.xa-btn.is-ink:hover:not(:disabled) { background: var(--xa-solid-hover); }
+@media (hover: hover) and (pointer: fine) { .xa-btn.is-ink:hover:not(:disabled) { background: var(--xa-solid-hover); } }
 .xa-btn.is-quiet { border-color: var(--xa-line-strong); color: var(--xa-ink); background: var(--xa-paper); }
-.xa-btn.is-quiet:hover:not(:disabled) { background: var(--xa-sunken); }
+@media (hover: hover) and (pointer: fine) { .xa-btn.is-quiet:hover:not(:disabled) { background: var(--xa-sunken); } }
 
 .xa-icon-btn {
   display: grid;
@@ -176,7 +176,13 @@
   background: transparent;
   color: var(--xa-sky-ink);
 }
-.xa-icon-btn:hover { background: var(--xa-sky-veil-strong); }
+@media (hover: hover) and (pointer: fine) { .xa-icon-btn:hover { background: var(--xa-sky-veil-strong); } }
+/* Under a finger the round buttons are full targets, and a source's name answers a tap a little above and below its line. */
+@media (pointer: coarse) {
+  .xa-icon-btn { width: 44px; height: 44px; }
+  .xa-sources a { position: relative; }
+  .xa-sources a::after { content: ''; position: absolute; inset: -11px 0; }
+}
 
 .xa-tag {
   display: inline-flex;
@@ -208,43 +214,46 @@
 .xa-save { margin: 0; font-size: 12.5px; color: var(--xa-muted); }
 
 /* --------------------------------------------------------------------------
- * The sky
+ * The head and the sky
  * ------------------------------------------------------------------------ */
 
+/* The head itself is the shared one (surface/PageHead, styles/page.css). These are its actions. */
+.xa-head-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px 12px; min-width: 0; }
+.xa-head-actions .pg-btn { max-width: 100%; }
+/* A long paper title gives way before the button would. */
+.xa-head-actions .pg-btn > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+/*
+ * The sky is the page's instrument, not its title: a band under the head with
+ * the map on one side and, beside it, what the map is pointing at.
+ */
 .xa-sky {
   container: xa-sky / inline-size;
   position: relative;
   isolation: isolate;
   overflow: hidden;
   border: 1px solid var(--xa-sky-edge);
-  border-radius: 30px;
+  border-radius: 24px;
   color: var(--xa-sky-ink);
   background: linear-gradient(180deg, var(--xa-sky-top), var(--xa-sky-bottom));
-  box-shadow: var(--xa-sky-drop);
+  box-shadow: var(--xa-shadow);
 }
-/* The layout answers to the sky's own width (as the map does), not the window's. */
-.xa-sky-frame {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr) auto;
-  min-height: clamp(580px, 76vh, 780px);
-  background: radial-gradient(60% 70% at 70% 46%, var(--xa-sky-bloom), transparent 72%);
-}
+/*
+ * The layout answers to the sky's own width (as the map does), not the window's.
+ * The map's stage stays under 860px wide: from there ArchiveGalaxy frames the
+ * rings off-centre, for words that no longer sit on them.
+ */
+.xa-sky-frame { display: grid; grid-template-columns: minmax(0, min(58%, 820px)) minmax(0, 1fr); height: 278px; }
 .xa-sky :focus-visible { outline-color: var(--xa-star-gold); }
-.xa-sky-stage { position: absolute; inset: 0; z-index: 0; }
-/* Words sit over the left of the map on wide skies; a scrim keeps them legible. */
-.xa-sky-frame::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background: linear-gradient(90deg, var(--xa-sky-scrim) 0%, var(--xa-sky-scrim) 22%, var(--xa-sky-scrim-soft) 44%, transparent 62%);
-}
-.xa-galaxy, .xa-galaxy canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
-.xa-galaxy canvas { touch-action: pan-y; animation: xa-fade 1.1s var(--xa-ease) both; }
-.xa-galaxy-labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.xa-sky-stage { position: relative; min-width: 0; }
+/*
+ * In a stage this wide the map is fitted to the height, and the year nearest the
+ * viewer lands on the bottom edge. The map stops short of it, and its labels may
+ * run into that margin.
+ */
+.xa-galaxy { position: absolute; inset: 0 0 14px; display: block; }
+.xa-galaxy canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: pan-y; animation: xa-fade .3s var(--xa-ease) both; }
+.xa-galaxy-labels { position: absolute; inset: 0; pointer-events: none; }
 .xa-galaxy-labels span {
   position: absolute;
   left: 0;
@@ -257,99 +266,15 @@
   will-change: transform;
 }
 
-.xa-sky-copy {
-  position: relative;
-  z-index: 2;
-  grid-column: 1;
-  grid-row: 1;
-  align-self: center;
-  max-width: 600px;
-  padding: clamp(32px, 5vw, 68px) clamp(24px, 4.5vw, 64px) 24px;
-  pointer-events: none;
-}
-.xa-sky-copy > * { pointer-events: auto; }
-.xa-sky-copy h1 {
-  margin: 0 0 20px;
-  font: 560 clamp(2.3rem, 1.5rem + 2.6vw, 3.9rem)/1.02 var(--xa-head);
-  letter-spacing: -.05em;
-  text-wrap: balance;
-  overflow-wrap: anywhere;
-  min-width: 0;
-  animation: xa-fade .7s var(--xa-ease) both;
-}
-.xa-sky-lead {
-  max-width: 40ch;
-  margin: 0;
-  color: var(--xa-sky-muted);
-  font-size: 16px;
-  line-height: 1.62;
-  animation: xa-fade .7s .08s var(--xa-ease) both;
-}
-.xa-sky-mine { margin: 16px 0 0; color: var(--xa-star-gold); font-size: 14px; font-weight: 550; }
-.xa-sky-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; animation: xa-fade .7s .16s var(--xa-ease) both; }
-
-.xa-legend {
-  position: relative;
-  z-index: 2;
-  grid-column: 1 / -1;
-  grid-row: 2;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
-  margin: 0;
-  padding: 0 clamp(16px, 3vw, 28px) clamp(16px, 3vw, 28px);
-  list-style: none;
-}
-.xa-legend button {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  column-gap: 12px;
-  row-gap: 4px;
-  width: 100%;
-  height: 100%;
-  padding: 16px 16px;
-  border: 1px solid var(--xa-sky-rule);
-  border-radius: 18px;
-  background: var(--xa-sky-glass);
-  color: var(--xa-sky-ink);
-  text-align: left;
-}
-.xa-legend button:hover { border-color: var(--fam-star); }
-.xa-legend button[aria-pressed='true'] { border-color: var(--fam-star); background: var(--xa-sky-veil-strong); }
-.xa-legend-swatch {
-  grid-row: 1 / span 3;
-  width: 10px;
-  height: 10px;
-  margin-top: 4px;
-  border-radius: 50%;
-  background: var(--fam-star);
-  box-shadow: 0 0 0 4px var(--fam-veil), 0 0 14px var(--fam-star);
-}
-.xa-legend-name { font: 650 15px/1.25 var(--xa-body); }
-.xa-legend-count { font-size: 12.5px; color: var(--xa-sky-muted); font-variant-numeric: tabular-nums; }
-.xa-legend-format { font-size: 12px; color: var(--xa-sky-faint); }
-
-.xa-sky-pause { position: absolute; z-index: 3; top: clamp(12px, 2vw, 20px); right: clamp(12px, 2vw, 20px); background: var(--xa-sky-glass); }
+.xa-sky-pause { position: absolute; z-index: 3; top: 12px; right: 12px; background: var(--xa-sky-glass); }
 .xa-sky-pause[aria-pressed='true'] { border-color: var(--xa-star-gold-glow); color: var(--xa-star-gold); }
-.xa-sky-hint {
-  position: absolute;
-  z-index: 2;
-  top: clamp(20px, 2.6vw, 30px);
-  right: clamp(64px, 6vw, 76px);
-  margin: 0;
-  font-size: 12.5px;
-  color: var(--xa-sky-faint);
-  pointer-events: none;
-  animation: xa-fade .7s .6s var(--xa-ease) both;
-}
-.xa-sky-hint-inline { display: none; margin: 12px 0 0; font-size: 13px; color: var(--xa-sky-faint); }
-@media (hover: none) { .xa-sky-hint-hover { display: none; } }
-@media (hover: hover) { .xa-sky-hint-touch { display: none; } }
 
+/* The star under the pointer, named beside it. It is held inside the stage near either edge. */
 .xa-sky-tip {
+  --xa-tip-edge: 150px;
   position: absolute;
-  left: 0;
-  top: 0;
+  left: clamp(var(--xa-tip-edge), var(--xa-tip-x), calc(100% - var(--xa-tip-edge)));
+  top: var(--xa-tip-y);
   z-index: 3;
   margin: 0;
   padding: 8px 12px;
@@ -360,45 +285,45 @@
   font-size: 13px;
   white-space: nowrap;
   pointer-events: none;
+  transform: translate(-50%, calc(-100% - 14px));
 }
+.xa-sky-tip[data-below] { transform: translate(-50%, 16px); }
 .xa-sky-tip strong { font-weight: 650; }
 
-.xa-focus {
-  position: absolute;
-  z-index: 3;
-  top: clamp(64px, 6vw, 72px);
-  right: clamp(12px, 2vw, 20px);
-  width: min(330px, calc(100% - 32px));
-  padding: 16px 16px 16px;
-  border: 1px solid var(--xa-sky-rule);
-  border-radius: 20px;
-  background: var(--xa-sky-card);
-  color: var(--xa-sky-ink);
-  box-shadow: var(--xa-sky-card-drop);
-  animation: xa-rise .28s var(--xa-ease) both;
+/* The read-out: how to choose a star, then the star that was chosen. */
+.xa-sky-readout {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 24px clamp(20px, 3.4cqw, 40px) 24px 4px;
 }
+.xa-sky-hint { margin: 0; color: var(--xa-sky-muted); font-size: 14px; line-height: 1.55; text-wrap: pretty; }
+@media (hover: none) { .xa-sky-hint-hover { display: none; } }
+@media (hover: hover) { .xa-sky-hint-touch { display: none; } }
+.xa-sky-mine { margin: 0; color: var(--xa-star-gold); font-size: 13.5px; font-weight: 550; line-height: 1.5; }
+.xa-sky-hint + .xa-sky-mine { margin-top: 10px; }
+
+.xa-focus { min-width: 0; animation: xa-rise .28s var(--xa-ease) both; }
 .xa-focus-title { display: flex; align-items: center; gap: 8px; margin: 0; font: 600 19px/1.2 var(--xa-head); letter-spacing: -.028em; }
 .xa-focus-title::before { content: ''; flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--fam-star); box-shadow: 0 0 12px var(--fam-star); }
-.xa-focus-meta { margin: 8px 0 16px; font-size: 13px; color: var(--xa-sky-muted); }
-.xa-focus-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.xa-focus-meta { margin: 8px 0 16px; font-size: 13px; line-height: 1.45; color: var(--xa-sky-muted); }
+.xa-focus-actions { display: flex; align-items: center; gap: 8px; }
 
 /* --------------------------------------------------------------------------
  * The shelves
  * ------------------------------------------------------------------------ */
 
-.xa-library { margin-top: clamp(44px, 6vw, 76px); }
-.xa-library-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; }
-.xa-library-head h2 {
-  min-width: 0;
-  overflow-wrap: anywhere;
-  margin: 0 0 8px;
-  font: 560 clamp(1.9rem, 1.45rem + 1.5vw, 2.75rem)/1.05 var(--xa-head);
-  letter-spacing: -.045em;
-  color: var(--xa-ink);
-}
-.xa-library-count { margin: 0; color: var(--xa-muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.xa-library { margin-top: 28px; }
+/* A section head like any other page's (.pg-section-head), with the count beside the title. */
+.xa-library-head { flex-wrap: wrap; gap: 2px 20px; margin-bottom: 14px; }
+.xa-library-head > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; min-width: 0; }
+.xa-library-head h2 { min-width: 0; color: var(--xa-ink); }
+.xa-library-head p { margin: 0; }
+.xa-library-count { color: var(--xa-muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.xa-library-head .xa-save { font-size: 12.5px; }
 
-.xa-resume { margin-top: 28px; }
+.xa-resume { margin-top: 32px; }
 .xa-resume h3, .xa-sources h3 { margin: 0 0 16px; font: 600 19px/1.25 var(--xa-head); letter-spacing: -.028em; color: var(--xa-ink); }
 
 .xa-toolbar {
@@ -407,7 +332,6 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px 16px;
-  margin-top: 28px;
   padding: 8px;
   border: 1px solid var(--xa-line);
   border-radius: 20px;
@@ -430,7 +354,7 @@
 }
 .xa-seg button[data-family]::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--fam-ink); }
 .xa-seg button span { font-size: 11.5px; font-variant-numeric: tabular-nums; }
-.xa-seg button:hover { color: var(--xa-ink); }
+@media (hover: hover) and (pointer: fine) { .xa-seg button:hover { color: var(--xa-ink); } }
 .xa-seg button[aria-pressed='true'] { background: var(--xa-solid); color: var(--xa-solid-text); }
 .xa-seg button[aria-pressed='true'][data-family]::before { background: var(--fam-star); }
 
@@ -448,7 +372,8 @@
   background: var(--xa-sunken);
   color: var(--xa-muted);
 }
-.xa-search:focus-within { outline: 3px solid var(--xa-focus); outline-offset: 2px; }
+/* A field shows focus on its own edge. */
+.xa-search:focus-within { box-shadow: inset 0 0 0 1px var(--xa-focus), 0 0 0 3px color-mix(in srgb, var(--xa-focus) 18%, transparent); }
 .xa-search input {
   width: 100%;
   min-width: 0;
@@ -459,6 +384,7 @@
   font: 500 15px var(--xa-body);
 }
 .xa-search input::placeholder { color: var(--xa-muted); opacity: 1; }
+.xa-search input:focus-visible { outline: none; }
 .xa-select { position: relative; display: inline-flex; }
 .xa-select select {
   appearance: none;
@@ -496,7 +422,7 @@
   font: 600 13.5px var(--xa-body);
   white-space: nowrap;
 }
-.xa-sort:hover, .xa-select select:hover { background: var(--xa-line); }
+@media (hover: hover) and (pointer: fine) { .xa-sort:hover, .xa-select select:hover { background: var(--xa-line); } }
 
 .xa-ruler { margin-top: 24px; overflow-x: auto; scrollbar-width: none; }
 .xa-ruler::-webkit-scrollbar { display: none; }
@@ -512,7 +438,7 @@
   background: none;
   color: var(--xa-muted);
 }
-.xa-ruler button:hover { background: var(--xa-sunken); }
+@media (hover: hover) and (pointer: fine) { .xa-ruler button:hover { background: var(--xa-sunken); } }
 .xa-ruler-bar { display: flex; align-items: flex-end; width: 20px; height: 34px; }
 .xa-ruler-bar span { display: block; width: 100%; height: 100%; border-radius: 5px 5px 2px 2px; background: var(--xa-bar); transform-origin: bottom; transition: transform .45s var(--xa-ease); }
 .xa-ruler-label { font: 600 12px/1 var(--xa-body); font-variant-numeric: tabular-nums; }
@@ -529,8 +455,9 @@
   border-bottom: 1px solid var(--xa-line);
 }
 .xa-decade-head h3 { min-width: 0; overflow-wrap: anywhere; margin: 0; font: 600 clamp(1.5rem, 1.25rem + .8vw, 1.95rem)/1 var(--xa-head); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
-.xa-more { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; margin-top: 14px; padding: 0 14px 0 11px; border: 1px solid var(--xa-line-strong); border-radius: 10px; background: none; color: var(--xa-ink); font: 600 13.5px/1 var(--xa-body); cursor: pointer; transition: background-color .16s, border-color .16s; }
-.xa-more:hover { background: color-mix(in srgb, var(--xa-ink) 5%, transparent); }
+.xa-more { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; margin-top: 14px; padding: 0 16px 0 12px; border: 1px solid var(--xa-line-strong); border-radius: 12px; background: none; color: var(--xa-ink); font: 600 13.5px/1 var(--xa-body); white-space: nowrap; cursor: pointer; }
+.xa-more:active { scale: .97; }
+@media (hover: hover) and (pointer: fine) { .xa-more:hover { background: color-mix(in srgb, var(--xa-ink) 5%, transparent); } }
 .xa-more svg { transition: rotate .2s; }
 .xa-more[aria-expanded='true'] svg { rotate: 180deg; }
 .xa-decade-head p { margin: 0; color: var(--xa-muted); font-size: 13px; font-variant-numeric: tabular-nums; }
@@ -605,9 +532,12 @@
   background: var(--xa-sky-glass);
   color: var(--xa-sky-ink);
 }
-.xa-plate-save::after { content: ''; position: absolute; inset: -4px; }
-.xa-plate-save:hover { background: var(--xa-sky-scrim); }
+/* The bookmark keeps its drawn size; the area that answers a tap is a full 44px (the inset is measured inside its 1px border). */
+.xa-plate-save::after { content: ''; position: absolute; inset: -5px; }
+@media (hover: hover) and (pointer: fine) { .xa-plate-save:hover { background: var(--xa-sky-scrim); } }
 .xa-plate-save[aria-pressed='true'] { color: var(--xa-star-gold); border-color: var(--xa-star-gold-glow); }
+/* The bookmark sits on the cover's night sky, so its ring is the star gold, as on the sky above. */
+.xa-plate-save:focus-visible { outline-color: var(--xa-star-gold); }
 
 .xa-plate.is-wide .xa-plate-main { flex-direction: row; align-items: stretch; gap: 16px; padding: 8px; }
 .xa-plate.is-wide .xa-plate-cover { width: 42%; aspect-ratio: auto; min-height: 128px; }
@@ -626,7 +556,7 @@
 .xa-cover-star.is-2 .xa-cover-core { fill: var(--xa-star-gold); opacity: 1; }
 .xa-cover-star.is-2 .xa-cover-glow { fill: var(--xa-star-gold); opacity: .42; }
 .xa-cover-star.is-2 .xa-cover-halo { fill: var(--xa-star-gold); opacity: .16; }
-.xa-plate-main:hover .xa-cover-line { stroke-opacity: .62; }
+@media (hover: hover) and (pointer: fine) { .xa-plate-main:hover .xa-cover-line { stroke-opacity: .62; } }
 
 .xa-empty { display: grid; justify-items: start; gap: 16px; margin-top: 36px; padding: 28px; border: 1px dashed var(--xa-line-strong); border-radius: 22px; color: var(--xa-muted); }
 .xa-empty p { margin: 0; font-size: 15px; }
@@ -676,7 +606,7 @@
   font: 600 13.5px/1 var(--xa-body);
   white-space: nowrap;
 }
-.xa-back:hover { background: var(--xa-sunken); }
+@media (hover: hover) and (pointer: fine) { .xa-back:hover { background: var(--xa-sunken); } }
 .xa-bar-title {
   display: flex;
   align-items: center;
@@ -706,7 +636,7 @@
   font: 650 12.5px/1 var(--xa-body);
   font-variant-numeric: tabular-nums;
 }
-.xa-rail-node:hover { border-color: var(--xa-line-strong); }
+@media (hover: hover) and (pointer: fine) { .xa-rail-node:hover { border-color: var(--xa-line-strong); } }
 .xa-rail-node.is-answered { border-color: transparent; background: var(--fam-wash); color: var(--fam-ink); }
 .xa-rail-node.is-solved { border-color: transparent; background: var(--xa-wash-gold); color: var(--xa-gold); }
 .xa-rail-node.is-partial { border-color: transparent; background: linear-gradient(135deg, var(--xa-wash-gold) 50%, var(--xa-sunken) 50%); color: var(--xa-gold); }
@@ -763,9 +693,9 @@
   cursor: pointer;
   transition: border-color .16s var(--xa-ease), background-color .16s var(--xa-ease);
 }
-.xa-choice:hover { border-color: var(--xa-line-strong); }
+@media (hover: hover) and (pointer: fine) { .xa-choice:hover { border-color: var(--xa-line-strong); } }
 .xa-choice input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
-.xa-choice:has(input:focus-visible) { outline: 3px solid var(--xa-focus); outline-offset: 2px; }
+.xa-choice:has(input:focus-visible) { outline: 2px solid var(--xa-focus); outline-offset: 2px; }
 .xa-choice-letter {
   display: grid;
   flex: none;
@@ -787,7 +717,7 @@
 .xa-digits { display: grid; justify-items: start; }
 .xa-digits .xa-hint { margin-top: 12px; }
 .xa-digits-box { position: relative; display: inline-flex; margin-top: 12px; border-radius: 18px; }
-.xa-digits-box:focus-within { outline: 3px solid var(--xa-focus); outline-offset: 4px; }
+.xa-digits-box:focus-within { outline: 2px solid var(--xa-focus); outline-offset: 4px; }
 .xa-digits-input {
   position: absolute;
   inset: 0;
@@ -918,7 +848,7 @@
   font: 600 13.5px/1 var(--xa-body);
   white-space: nowrap;
 }
-.xa-marks button:hover { background: var(--xa-sunken); }
+@media (hover: hover) and (pointer: fine) { .xa-marks button:hover { background: var(--xa-sunken); } }
 .xa-marks button[aria-pressed='true'] { border-color: var(--xa-gold); background: var(--xa-wash-gold); color: var(--xa-gold); }
 .xa-marks button[aria-pressed='true'][data-mark='stuck'] { border-color: var(--xa-line-strong); background: var(--xa-sunken); color: var(--xa-ink); }
 
@@ -967,7 +897,7 @@
   font: 650 12.5px/1 var(--xa-body);
   font-variant-numeric: tabular-nums;
 }
-.xa-outcome:hover { border-color: var(--xa-line-strong); }
+@media (hover: hover) and (pointer: fine) { .xa-outcome:hover { border-color: var(--xa-line-strong); } }
 .xa-outcome.is-right, .xa-outcome.is-solved { border-color: transparent; background: var(--xa-wash-gold); color: var(--xa-gold); }
 .xa-outcome.is-wrong { border-color: transparent; background: var(--xa-wash-wrong); color: var(--xa-wrong); }
 .xa-outcome.is-partial { border-color: transparent; background: linear-gradient(135deg, var(--xa-wash-gold) 50%, var(--xa-sunken) 50%); color: var(--xa-gold); }
@@ -1029,6 +959,8 @@
   color: inherit;
   font: 650 13px/1 var(--xa-body);
 }
+/* The bar is filled, so the ring takes the bar's own ink and shows in either theme. */
+.xa-undo button:focus-visible { outline-color: var(--xa-solid-text); }
 .xa-loading {
   display: grid;
   place-content: center;
@@ -1097,26 +1029,16 @@
   .xa-rail ol { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
-/* Below this the sky stacks: words, then the map, then the legend. */
-@container xa-sky (max-width: 859px) {
-  .xa-sky-frame { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; min-height: 0; background: none; }
-  .xa-sky-frame::before { display: none; }
-  /* The map leads on small screens, so the sky is the first thing seen. */
-  .xa-sky-stage { position: relative; inset: auto; grid-row: 1; height: clamp(280px, 72cqw, 520px); }
-  .xa-sky-copy { grid-row: 2; padding: 4px 24px 8px; max-width: none; }
-  .xa-legend { grid-row: 3; grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: 16px; }
-  .xa-sky-hint { display: none; }
-  .xa-sky-hint-inline { display: block; }
-  .xa-focus { top: auto; right: 12px; bottom: 12px; left: 12px; width: auto; }
-}
-
-@container xa-sky (max-width: 560px) {
-  .xa-sky-copy { padding: 0 20px 4px; }
-  .xa-sky-lead { font-size: 15px; }
-  .xa-sky-actions .xa-btn { flex: 1 1 auto; }
-  .xa-legend { gap: 8px; padding: 4px 12px 12px; }
-  .xa-legend button { padding: 12px; column-gap: 8px; border-radius: 15px; }
-  .xa-legend-format { display: none; }
+/* A narrow sky stacks: the map, then what it is pointing at. */
+@container xa-sky (max-width: 639px) {
+  .xa-sky-frame { grid-template-columns: minmax(0, 1fr); height: auto; }
+  .xa-sky-stage { height: 166px; }
+  .xa-galaxy { inset: 0; }
+  .xa-sky-readout { padding: 8px 14px; }
+  .xa-sky-hint { font-size: 13px; }
+  .xa-focus { padding-top: 2px; }
+  .xa-focus-meta { margin: 6px 0 12px; }
+  .xa-focus-actions .xa-btn { flex: 1 1 auto; }
 }
 
 @media (max-width: 859px) {
@@ -1132,10 +1054,14 @@
 }
 
 @media (max-width: 599px) {
-  .xa-sky { border-radius: 24px; }
+  .xa-sky { border-radius: 20px; }
 
   .xa-toolbar { padding: 8px; border-radius: 18px; }
-  .xa-seg { width: 100%; }
+  /* The exams fit one row: the per-exam counts step aside (the line above the toolbar counts what is shown). */
+  .xa-seg { width: 100%; flex-wrap: nowrap; gap: 2px; }
+  .xa-seg button { flex: 1 1 auto; justify-content: center; gap: 6px; min-width: 44px; padding: 0 6px; }
+  .xa-seg button span { display: none; }
+  .xa-more { width: 100%; min-height: 48px; }
   .xa-ruler { mask-image: linear-gradient(90deg, black 82%, transparent); }
   .xa-tools { flex: 1 1 100%; flex-wrap: wrap; justify-content: stretch; }
   .xa-search { max-width: none; flex-basis: 100%; }
@@ -1151,7 +1077,7 @@
   .xa-plate-title { font-size: 15px; }
   .xa-plate-foot { padding-top: 8px; }
   .xa-plate-save { top: 50%; right: 8px; width: 36px; height: 36px; transform: translateY(-50%); border-color: var(--xa-line); background: var(--xa-paper); color: var(--xa-muted); }
-  .xa-plate-save:hover { background: var(--xa-sunken); }
+  @media (hover: hover) and (pointer: fine) { .xa-plate-save:hover { background: var(--xa-sunken); } }
   .xa-plate-save[aria-pressed='true'] { border-color: var(--xa-gold); color: var(--xa-gold); }
   .xa-plate.is-wide .xa-plate-cover { width: 118px; min-height: 92px; }
   .xa-plate.is-wide .xa-plate-body { padding: 8px 44px 4px 0; }
@@ -1166,4 +1092,9 @@
   .xa-steps .xa-btn { flex: 1 1 auto; padding: 0 16px; }
   .xa-marks button { flex: 1 1 auto; }
   .xa-result-sky { border-radius: 22px; }
+}
+
+@media (max-width: 359px) {
+  /* Five exams still fit one row once their colour dots step aside. */
+  .xa-seg button[data-family]::before { display: none; }
 }

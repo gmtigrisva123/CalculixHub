@@ -33,10 +33,42 @@ export const THEME_STORAGE_KEY = 'calculix_theme';
 const DARK_QUERY = '(prefers-color-scheme: dark)';
 
 /** Browser chrome colour per theme, mirroring the workspace desk in styles/shell.css and the boot cover in index.html. */
-const THEME_COLOR: Record<ResolvedTheme, string> = {
+const DESK_CHROME: Record<ResolvedTheme, string> = {
   light: '#efece4',
   dark: '#141d22',
 };
+
+/** The same for a screen laid straight on paper, as the landing page is: --sf in styles/refresh.css. */
+export const PAPER_CHROME: Record<ResolvedTheme, string> = {
+  light: '#f7f5ef',
+  dark: '#1b272d',
+};
+
+/**
+ * Whose colours the chrome is wearing. A visit the boot script in index.html
+ * sent to the landing page starts on paper, as that script painted it, so the
+ * tint is not repainted as the desk's while the page is still on its way.
+ */
+let chrome = typeof document !== 'undefined' && document.documentElement.dataset.boot === 'landing' ? PAPER_CHROME : DESK_CHROME;
+
+const paintChrome = (theme: ResolvedTheme): void => {
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', chrome[theme]);
+};
+
+/**
+ * Lets a screen whose ground is not the workspace desk tint the browser's
+ * chrome its own colour, in both themes, for as long as it is on screen.
+ * Returns a function that hands the chrome back to the desk.
+ */
+export function setChromeColors(colors: Record<ResolvedTheme, string>): () => void {
+  chrome = colors;
+  paintChrome(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+  return () => {
+    if (chrome !== colors) return;
+    chrome = DESK_CHROME;
+    paintChrome(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+  };
+}
 
 const isPreference = (value: unknown): value is ThemePreference =>
   value === 'light' || value === 'dark' || value === 'system';
@@ -83,7 +115,7 @@ export function resolve(preference: ThemePreference): ResolvedTheme {
  */
 export function applyTheme(theme: ResolvedTheme): void {
   document.documentElement.dataset.theme = theme;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLOR[theme]);
+  paintChrome(theme);
 }
 
 /**

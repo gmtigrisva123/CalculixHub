@@ -8,7 +8,7 @@
 .pr .pg-head { margin-bottom: 8px; }
 
 .pr-print { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 16px; border: 1px solid var(--ln-strong); border-radius: 12px; background: var(--sf-raised); color: var(--ct); font-size: 14px; font-weight: 580; transition: border-color .16s, transform .2s cubic-bezier(.22, 1, .36, 1); }
-.pr-print:hover { border-color: var(--ct-subtle); }
+@media (hover: hover) and (pointer: fine) { .pr-print:hover { border-color: var(--ct-subtle); } }
 .pr-print:active { transform: scale(.97); }
 .pr-print small { padding: 2px 7px; border-radius: 999px; background: color-mix(in srgb, #c8973a 18%, transparent); color: #8a6417; font: 600 10px/1.4 'Geist Mono', ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; }
 [data-theme='dark'] .pr-print small { color: #e6bd73; }

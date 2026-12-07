@@ -3,12 +3,12 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { Suspense, startTransition, useEffect, useState } from 'react';
+import { Suspense, startTransition, useEffect, useLayoutEffect, useRef, useState, type MutableRefObject } from 'react';
 import type { Level } from '../../shared/types';
 import { useAuth } from '../context/AuthContext';
 import { lazyWithPreload, whenIdle } from '../lib/lazy';
+import { pressPoint, revealFrom } from '../lib/reveal';
 import { bootVariant } from '../boot/boot';
-import { preloadOpening } from './landing/desk/poster';
 import BootLift, { BootHold } from '../boot/BootLift';
 import { initialConfirmationElsewhere, initialEmailConfirmation, initialPasswordRecovery } from '../services/socialAuth';
 
@@ -25,14 +25,9 @@ import { initialConfirmationElsewhere, initialEmailConfirmation, initialPassword
 export const LandingPage = lazyWithPreload(() => import('./landing/LandingPage'));
 export const AuthFlow = lazyWithPreload(() => import('./WelcomeScreen'));
 
-if (bootVariant === 'landing') {
-  void LandingPage.preload();
-  // The page's first picture and its headline's face, asked for now so they arrive with its code.
-  preloadOpening();
-}
+// The landing page is drawn in code, so its script is the only thing a first visit waits for.
+if (bootVariant === 'landing') void LandingPage.preload();
 if (bootVariant === 'paper') void AuthFlow.preload();
-
-const NO_STATS = { registeredUsers: 0, testsCompleted: 0, problemsSolved: 0 };
 
 /** True when this page load opens on the landing page rather than on a form. */
 const opensOnLanding = (): boolean =>
@@ -61,11 +56,24 @@ export default function Welcome({ onLoginSuccess }: WelcomeProps) {
     return () => { window.clearTimeout(timer); cancelIdle(); };
   }, [inFlow]);
 
+  // Called once the form asked for is in the document, so the reveal knows when to start.
+  const arrived = useRef<(() => void) | null>(null);
+
   const open = (mode: 'login' | 'register') => {
-    void AuthFlow.preload();
-    // A transition keeps the landing page on screen until the form is ready
-    // to draw, instead of blanking the page while its code arrives.
-    startTransition(() => setRequested(mode));
+    const origin = pressPoint();
+    // The control that was pressed says so at once, in case the form's code is still on its way.
+    const control = document.activeElement?.closest?.('.lx-btn');
+    control?.setAttribute('aria-busy', 'true');
+    void AuthFlow.preload().then(() => {
+      // The form opens out of the control that asked for it. A transition keeps
+      // the landing page on screen until the form is ready to draw, instead of
+      // blanking the page; the reveal waits for that moment, and not for ever.
+      revealFrom(origin, () => new Promise<void>((done) => {
+        arrived.current = done;
+        window.setTimeout(done, 1500);
+        startTransition(() => setRequested(mode));
+      }));
+    });
   };
 
   if (inFlow) {
@@ -73,14 +81,24 @@ export default function Welcome({ onLoginSuccess }: WelcomeProps) {
       <Suspense fallback={<BootHold label="Opening sign-in…" />}>
         <AuthFlow onLoginSuccess={onLoginSuccess} initialMode={requested ?? undefined} />
         <BootLift />
+        <Arrive signal={arrived} />
       </Suspense>
     );
   }
 
   return (
     <Suspense fallback={null}>
-      <LandingPage liveStats={NO_STATS} onSignIn={() => open('login')} onRegister={() => open('register')} />
+      <LandingPage onSignIn={() => open('login')} onRegister={() => open('register')} />
       <BootLift />
     </Suspense>
   );
+}
+
+/** Mounted beside the forms: tells whoever is waiting that they are in the document. */
+function Arrive({ signal }: { signal: MutableRefObject<(() => void) | null> }) {
+  useLayoutEffect(() => {
+    signal.current?.();
+    signal.current = null;
+  }, [signal]);
+  return null;
 }

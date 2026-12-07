@@ -4,7 +4,8 @@
  * the list of questions.
  */
 
-.lr { display: grid; gap: 0; }
+.lr { --lr-card-lift: 0 14px 28px -22px #293d4659, 0 2px 6px -3px #293d461a; display: grid; gap: 0; }
+[data-theme='dark'] .lr { --lr-card-lift: 0 14px 28px -20px #000a; }
 .lr-toolbar { margin-bottom: 4px; }
 /* The field has its own clear button, so the browser's is not drawn beside it. */
 .lr-toolbar .pg-search input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
@@ -17,21 +18,21 @@
 .lr-card { position: relative; display: grid; grid-template-rows: auto auto 1fr auto; gap: 0; min-width: 0; padding: 18px 20px 14px; overflow: hidden; border: 1px solid var(--ln); border-radius: 18px; background: var(--sf-raised); color: var(--ct); transition: transform .35s cubic-bezier(.22, 1, .36, 1), border-color .2s, box-shadow .3s; }
 .lr-card:active { transform: scale(.99); }
 @media (hover: hover) and (pointer: fine) {
-  .lr-card:hover { transform: translateY(-2px); border-color: var(--ln-strong); box-shadow: 0 14px 28px -22px #293d4659, 0 2px 6px -3px #293d461a; }
+  .lr-card:hover { transform: translateY(-2px); border-color: var(--ln-strong); box-shadow: var(--lr-card-lift); }
   .lr-card:hover .lr-go { color: var(--ct); }
   .lr-card:hover .lr-go svg { transform: translateX(3px); }
 }
 .lr-card.is-ghost { height: 164px; border-style: dashed; background: color-mix(in srgb, var(--sf-raised) 50%, transparent); }
 
 .lr-card-top { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.lr-topic { display: inline-flex; align-items: center; gap: 7px; color: var(--cx-hue-text); font-size: 12.5px; font-weight: 600; }
-[data-theme='dark'] .lr-topic { color: color-mix(in srgb, var(--cx-hue) 70%, #fff); }
+/* A topic's word is its hue set a step toward ink, so that all four read at this size on paper. */
+.lr-topic { display: inline-flex; align-items: center; gap: 7px; color: color-mix(in srgb, var(--cx-hue-text) 80%, var(--ct)); font-size: 12.5px; font-weight: 600; }
+[data-theme='dark'] .lr-topic { color: color-mix(in srgb, var(--cx-hue) 70%, var(--ct)); }
 .lr-topic i { width: 7px; height: 7px; border-radius: 50%; background: var(--cx-hue); }
 .lr-meta { padding: 3px 7px; border-radius: 6px; background: var(--sf-sunken); color: var(--ct-muted); font: 500 10.5px/1.2 var(--ws-mono, ui-monospace, monospace); letter-spacing: .04em; text-transform: uppercase; }
 .lr-state { display: inline-flex; align-items: center; gap: 5px; margin-left: auto; color: var(--ct-subtle); font-size: 12px; font-weight: 500; white-space: nowrap; }
 .lr-state.is-solved { color: var(--st-positive, #276f48); font-weight: 600; }
-.lr-state.is-trying { color: #a8742a; }
-[data-theme='dark'] .lr-state.is-trying { color: #e6bd73; }
+.lr-state.is-trying { color: var(--ws-brass-ink); }
 
 .lr-title { display: block; overflow: hidden; margin-top: 12px; font-size: 17px; font-weight: 580; line-height: 1.3; letter-spacing: -.02em; text-overflow: ellipsis; white-space: nowrap; }
 .lr-excerpt { display: -webkit-box; overflow: hidden; margin-top: 5px; color: var(--ct-muted); font-size: 14px; line-height: 1.55; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
@@ -69,24 +70,44 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .lr-card, .lr-go svg { transition: none; }
-  .lr-card:hover { transform: none; }
+  @media (hover: hover) and (pointer: fine) { .lr-card:hover { transform: none; } }
 }
 
 /* --------------------------------------------------------------------------
  * One question, open (components/Learn.tsx): the statement on a sheet at
  * reading size, and the answer panel beside it.
+ *
+ * Answering here is the same act as answering in the placement test, so it is
+ * drawn the same way: a row for each choice with its letter cut like a key, ink
+ * for the one that is picked, and the verdict where the eye already is, between
+ * the choices and the button that asked for it.
  * ------------------------------------------------------------------------ */
 
-.ls { display: grid; gap: 18px; }
+.ls {
+  /* What each colour says on this screen. Amber is a warning here and nothing else; a hint is help, and help is the accent ink. */
+  --ls-right: var(--st-positive);
+  --ls-wrong: var(--st-critical);
+  --ls-warn: var(--ws-brass);
+  --ls-right-wash: color-mix(in srgb, var(--ls-right) 9%, var(--sf-raised));
+  --ls-wrong-wash: color-mix(in srgb, var(--ls-wrong) 7%, var(--sf-raised));
+  --ls-warn-wash: color-mix(in srgb, var(--ls-warn) 11%, var(--sf-raised));
+  --ls-picked-wash: color-mix(in srgb, var(--ct) 6%, var(--sf-raised));
+  --ls-edge: #fff9;
+  --ls-cast: #293d4640;
+  --ls-ease: var(--ws-ease, cubic-bezier(.22, 1, .36, 1));
+  --ls-figure: var(--ws-mono, ui-monospace, monospace);
+  display: grid;
+  gap: 18px;
+}
+[data-theme='dark'] .ls { --ls-edge: transparent; --ls-cast: transparent; }
+
 .ls-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; }
-.ls-back { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px 0 11px; border: 1px solid var(--ln); border-radius: 11px; background: var(--sf-raised); color: var(--ct-muted); font-size: 13.5px; font-weight: 550; transition: border-color .16s, color .16s; }
-.ls-back:hover { border-color: var(--ln-strong); color: var(--ct); }
-.ls-back svg { transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
-.ls-back:hover svg { transform: translateX(-3px); }
+.ls-back { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px 0 11px; border: 1px solid var(--ln); border-radius: 11px; background: var(--sf-raised); color: var(--ct-muted); font-size: 13.5px; font-weight: 550; white-space: nowrap; transition: border-color .16s, color .16s; }
+.ls-back svg { transition: transform .22s var(--ls-ease); }
 .ls-facts { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 0; margin: 0; color: var(--ct-muted); font-size: 13.5px; }
 .ls-facts > * + *::before { content: '·'; margin: 0 10px; color: var(--ln-strong); font-weight: 400; }
-.ls-topic { display: inline-flex; align-items: center; color: var(--cx-hue-text); font-weight: 600; }
-[data-theme='dark'] .ls-topic { color: color-mix(in srgb, var(--cx-hue) 70%, #fff); }
+.ls-topic { display: inline-flex; align-items: center; color: color-mix(in srgb, var(--cx-hue-text) 80%, var(--ct)); font-weight: 600; }
+[data-theme='dark'] .ls-topic { color: color-mix(in srgb, var(--cx-hue) 70%, var(--ct)); }
 .ls-topic i { width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--cx-hue); }
 .ls-facts strong { color: var(--ct); font-weight: 600; font-variant-numeric: tabular-nums; }
 
@@ -94,71 +115,97 @@
 .ls-main { display: grid; gap: 18px; min-width: 0; }
 .ls-side { position: sticky; top: var(--ws-sticky, 16px); display: grid; gap: 12px; min-width: 0; }
 
-.ls-sheet { min-width: 0; padding: clamp(22px, 3vw, 40px); border: 1px solid var(--ln); border-radius: 22px; background: var(--sf-raised); box-shadow: 0 1px 0 #fff9 inset, 0 24px 48px -40px #293d4640; }
-[data-theme='dark'] .ls-sheet { box-shadow: none; }
-.ls-title { margin: 0; font: 560 clamp(22px, 2.2vw, 28px)/1.2 'Geist', system-ui, sans-serif; letter-spacing: -.03em; text-wrap: balance; }
+.ls-sheet { min-width: 0; padding: clamp(22px, 3vw, 40px); border: 1px solid var(--ln); border-radius: 22px; background: var(--sf-raised); box-shadow: 0 1px 0 var(--ls-edge) inset, 0 24px 48px -40px var(--ls-cast); }
+.ls-title { margin: 0; font-size: clamp(22px, 2.2vw, 28px); font-weight: 560; line-height: 1.2; letter-spacing: -.03em; text-wrap: balance; overflow-wrap: anywhere; }
 .ls-statement { margin-top: 16px; color: var(--ct); font-size: 17px; line-height: 1.7; overflow-wrap: anywhere; }
 .ls-statement > * + * { margin-top: .9em; }
 .ls-statement .katex-display { margin: 1em 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
 
 .ls-hint { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--ln-faint); }
-.ls-hint > button { display: inline-flex; align-items: center; gap: 8px; color: #a8742a; font-size: 14px; font-weight: 600; }
-[data-theme='dark'] .ls-hint > button { color: #e6bd73; }
-.ls-hint > button:hover { text-decoration: underline; text-underline-offset: 4px; }
-.ls-hint-body { margin-top: 12px; padding: 14px 16px; border: 1px solid color-mix(in srgb, #c8973a 34%, var(--ln)); border-radius: 14px; background: color-mix(in srgb, #e6bd73 12%, var(--sf-raised)); font-size: 15px; line-height: 1.65; }
+.ls-hint > button { display: inline-flex; align-items: center; gap: 8px; color: var(--ac-text); font-size: 14px; font-weight: 600; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: text-decoration-color .16s; }
+.ls-hint-body { margin-top: 12px; padding: 14px 16px; border: 1px solid var(--ln); border-radius: 14px; background: var(--sf-sunken); font-size: 15px; line-height: 1.65; }
 
-.ls-solution h3 { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--ct); font: 600 16px/1.3 'Geist', system-ui, sans-serif; letter-spacing: -.018em; text-transform: none; }
-.ls-solution h3 svg { flex: none; color: var(--st-positive, #276f48); }
+.ls-solution h2 { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--ct); font-size: 16px; font-weight: 600; line-height: 1.3; letter-spacing: -.018em; text-transform: none; }
+.ls-solution h2 svg { flex: none; color: var(--ls-right); }
 .ls-solution .ls-statement { font-size: 16px; }
 
 .ls-panel { display: grid; gap: 16px; padding: 20px; border: 1px solid var(--ln); border-radius: 20px; background: var(--sf-raised); }
-.ls-panel h3 { margin: 0; font-size: 16px; font-weight: 600; letter-spacing: -.018em; }
+.ls-panel h2 { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.3; letter-spacing: -.018em; }
 .ls-panel-head { display: grid; gap: 6px; }
 .ls-count { display: flex; align-items: center; gap: 9px; margin: 0; color: var(--ct-subtle); font-size: 13.5px; }
 .ls-tries { display: inline-flex; gap: 3px; }
 .ls-tries i { width: 14px; height: 4px; border-radius: 2px; background: var(--sf-sunken); box-shadow: inset 0 0 0 1px var(--ln); }
-.ls-tries i[data-used='true'] { background: #c8973a; box-shadow: none; }
+.ls-tries i[data-used='true'] { background: var(--ct-muted); box-shadow: none; }
 
+/* A choice: its letter, then what it says. The letter is cut like the key of the placement test. */
 .ls-options { display: grid; }
-.ls-options button { display: flex; align-items: baseline; gap: 12px; width: 100%; padding: 12px 14px; border: 1px solid var(--ln); border-radius: 13px; background: var(--sf); color: var(--ct); font-size: 15px; line-height: 1.5; text-align: left; transition: border-color .16s, background-color .16s, transform .2s cubic-bezier(.22, 1, .36, 1); }
-.ls-options button:hover:not(:disabled) { border-color: var(--ln-strong); }
+.ls-options button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 9px 14px 9px 11px; border: 1px solid var(--ln-strong); border-radius: 13px; background: var(--sf-raised); color: var(--ct); font-size: 15.5px; line-height: 1.45; text-align: left; overflow-wrap: anywhere; transition: border-color .16s, background-color .16s, transform .16s var(--ls-ease); }
+.ls-options button > :not(.ls-letter, .ls-mark) { flex: 1; min-width: 0; }
 .ls-options button:active:not(:disabled) { transform: scale(.985); }
-.ls-options button[aria-pressed='true'] { border-color: var(--ac); background: var(--ac-muted); box-shadow: inset 0 0 0 1px var(--ac); }
+.ls-options button[aria-pressed='true'] { border-color: var(--ct); background: var(--ls-picked-wash); }
 .ls-options button:disabled { opacity: .6; cursor: not-allowed; }
-.ls-letter { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 7px; background: var(--sf-sunken); color: var(--ct-muted); font: 600 12px/1 var(--ws-mono, ui-monospace, monospace); transform: translateY(2px); }
-.ls-options button[aria-pressed='true'] .ls-letter { background: var(--ac); color: var(--ac-contrast); }
-.workspace-content .ls-input, .ls-input { width: 100%; height: 48px; padding: 0 14px; border: 1px solid var(--ln); border-radius: 13px; background: var(--sf); color: var(--ct); font: 500 16px/1 var(--ws-mono, ui-monospace, monospace); transition: border-color .16s, box-shadow .16s; }
+.ls-letter { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border: 1px solid var(--ln-strong); border-radius: 9px; color: var(--ct-muted); font: 500 12.5px/1 var(--ls-figure); transition: border-color .16s, background-color .16s, color .16s; }
+.ls-options button[aria-pressed='true'] .ls-letter { border-color: var(--ct); background: var(--ct); color: var(--sf); }
+/* An answer that has been judged keeps its verdict on its own row, so a spent choice is not picked twice by accident. */
+.ls-mark { flex: none; padding-left: 8px; font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+.ls-options button[data-judged='wrong'] { border-color: color-mix(in srgb, var(--ls-wrong) 42%, var(--ln-strong)); }
+.ls-options button[data-judged='wrong'] .ls-letter { border-color: transparent; background: color-mix(in srgb, var(--ls-wrong) 14%, var(--sf-raised)); color: var(--ls-wrong); }
+.ls-options button[data-judged='wrong'] .ls-mark { color: var(--ls-wrong); }
+.ls-options button[data-judged='right'] { border-color: var(--ls-right); background: var(--ls-right-wash); opacity: 1; }
+.ls-options button[data-judged='right'] .ls-letter { border-color: var(--ls-right); background: var(--ls-right); color: var(--sf-raised); }
+.ls-options button[data-judged='right'] .ls-mark { color: var(--ls-right); }
+/* While an answer is being checked the rows hold still instead of dimming and coming back. */
+.ls-panel[aria-busy='true'] .ls-options button:disabled { opacity: 1; cursor: progress; }
+
+/* The digit grid of a short-answer question (components/NumericAnswerGrid.tsx), drawn like the choices: ink for the digit that is picked. */
+.ls-panel .nag-key { border-color: var(--ln-strong); background: var(--sf-raised); color: var(--ct); }
+.ls-panel .nag-key[aria-pressed='true'] { border-color: var(--ct); background: var(--ct); color: var(--sf); }
+.ls-panel .nag-read { color: var(--ct); font-family: var(--ls-figure); }
+.ls-panel .nag:disabled .nag-key { opacity: .6; cursor: not-allowed; }
+.ls-panel[aria-busy='true'] .nag:disabled .nag-key { opacity: 1; cursor: progress; }
+
+.workspace-content .ls-input, .ls-input { width: 100%; height: 48px; padding: 0 14px; border: 1px solid var(--ln-strong); border-radius: 13px; background: var(--sf-raised); color: var(--ct); font: 500 16px/1 var(--ls-figure); transition: border-color .16s, box-shadow .16s; }
 .ls-input:focus { border-color: var(--ac); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--ac) 18%, transparent); }
 
-.ls-submit { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 48px; border-radius: 13px; background: var(--ct); color: var(--sf); font-size: 15px; font-weight: 600; letter-spacing: -.01em; transition: background-color .16s, opacity .16s; }
-.ls-submit:hover:not(:disabled) { background: color-mix(in srgb, var(--ct) 86%, var(--ac)); }
+.ls-submit { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 48px; border-radius: 13px; background: var(--ct); color: var(--sf); font-size: 15px; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; transition: background-color .16s, opacity .16s; }
 .ls-submit:disabled { opacity: .38; cursor: not-allowed; }
+.ls-panel[aria-busy='true'] .ls-submit:disabled { opacity: .82; cursor: progress; }
 
-.ls-verdict { display: grid; gap: 6px; padding: 16px 18px; border: 1px solid var(--ln); border-radius: 16px; font-size: 14.5px; line-height: 1.6; }
+/* The verdict. It arrives between the choices and the button, and the page makes room for it under the top bar and above the phone's tabs. */
+.ls-verdicts { display: grid; gap: 10px; scroll-margin: calc(var(--ws-top-h, 56px) + 16px) 0 24px; }
+.ls-verdict { display: grid; gap: 6px; padding: 14px 16px; border: 1px solid var(--ln); border-radius: 14px; font-size: 14.5px; line-height: 1.6; animation: ls-verdict-in .24s var(--ls-ease) both; }
 .ls-verdict strong { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; }
 .ls-verdict p { margin: 0; }
 .ls-verdict-note { color: var(--ct-muted); font-size: 13px; }
-.ls-verdict.is-right { border-color: color-mix(in srgb, #2f9c8c 45%, var(--ln)); background: color-mix(in srgb, #2f9c8c 11%, var(--sf-raised)); }
-.ls-verdict.is-right strong { color: var(--st-positive, #1e6d61); }
-.ls-verdict.is-wrong { border-color: color-mix(in srgb, #c2552d 40%, var(--ln)); background: color-mix(in srgb, #c2552d 8%, var(--sf-raised)); }
-.ls-verdict.is-wrong strong { color: #a84322; }
-[data-theme='dark'] .ls-verdict.is-wrong strong { color: #f0a184; }
-.ls-verdict.is-unsaved { border-color: color-mix(in srgb, #c8973a 42%, var(--ln)); background: color-mix(in srgb, #e6bd73 12%, var(--sf-raised)); }
-.ls-verdict.is-unsaved strong { color: #a8742a; }
-[data-theme='dark'] .ls-verdict.is-unsaved strong { color: #e6bd73; }
+.ls-verdict.is-right { border-color: color-mix(in srgb, var(--ls-right) 45%, var(--ln)); background: var(--ls-right-wash); }
+.ls-verdict.is-right strong { color: var(--ls-right); }
+.ls-verdict.is-wrong { border-color: color-mix(in srgb, var(--ls-wrong) 40%, var(--ln)); background: var(--ls-wrong-wash); }
+.ls-verdict.is-wrong strong { color: var(--ls-wrong); }
+.ls-verdict.is-unsaved { border-color: color-mix(in srgb, var(--ls-warn) 42%, var(--ln)); background: var(--ls-warn-wash); }
+.ls-verdict.is-unsaved strong { color: var(--ls-warn); }
+@keyframes ls-verdict-in { from { opacity: 0; transform: translateY(6px); } }
 
 .ls-help { display: grid; border: 1px solid var(--ln); border-radius: 18px; background: var(--sf-raised); overflow: hidden; }
 .ls-help-item { display: flex; align-items: center; gap: 12px; width: 100%; padding: 13px 16px; color: var(--ct); font-size: 14px; font-weight: 580; text-align: left; transition: background-color .16s; }
 .ls-help-item + .ls-help-item { border-top: 1px solid var(--ln-faint); }
-.ls-help-item:hover:not(:disabled) { background: var(--sf-sunken); }
 .ls-help-item:disabled { opacity: .5; cursor: not-allowed; }
 .ls-help-item > svg:first-child { flex: none; color: var(--ac-text); }
 .ls-help-item > svg:last-child { flex: none; color: var(--ct-subtle); }
-.ls-help-item.is-reveal > svg:first-child { color: #a8742a; }
-[data-theme='dark'] .ls-help-item.is-reveal > svg:first-child { color: #e6bd73; }
+.ls-help-item.is-reveal > svg:first-child { color: var(--ct-muted); }
 .ls-help-item > span { display: grid; flex: 1; min-width: 0; }
 .ls-help-item small { color: var(--ct-subtle); font-size: 12.5px; font-weight: 400; line-height: 1.4; }
 .ls-fineprint { margin: 0; padding: 0 4px; color: var(--ct-subtle); font-size: 12.5px; line-height: 1.5; }
+
+@media (hover: hover) and (pointer: fine) {
+  .ls-back:hover { border-color: var(--ln-strong); color: var(--ct); }
+  .ls-back:hover svg { transform: translateX(-3px); }
+  .ls-hint > button:hover { text-decoration-color: currentColor; }
+  .ls-options button:hover:not(:disabled, [aria-pressed='true']) { border-color: var(--ct-subtle); }
+  .ls-options button:hover:not(:disabled, [aria-pressed='true']) .ls-letter { border-color: var(--ct-subtle); color: var(--ct); }
+  .ls-panel .nag-key:hover:not(:disabled, [aria-pressed='true']) { border-color: var(--ct-subtle); background: var(--sf-raised); }
+  .ls-submit:hover:not(:disabled) { background: color-mix(in srgb, var(--ct) 86%, var(--ac)); }
+  .ls-help-item:hover:not(:disabled) { background: var(--sf-sunken); }
+}
 
 @media (max-width: 1099px) {
   .ls-grid { grid-template-columns: minmax(0, 1fr); }
@@ -167,5 +214,23 @@
 @media (max-width: 767px) {
   .ls-sheet { border-radius: 18px; }
   .ls-statement { font-size: 16.5px; }
-  .ls-back { height: 42px; }
+  .ls-panel { padding: 16px; border-radius: 18px; }
+  /* Room for the phone's tab bar under a verdict the page scrolls to. */
+  .ls-verdicts { scroll-margin-bottom: 104px; }
+}
+/* Under a finger the way back, the hint and every digit are full targets; the digit read beside a row gives up its width first. */
+@media (pointer: coarse) {
+  .ls-back { height: 44px; }
+  .ls-hint > button { min-height: 44px; }
+  .ls-panel .nag-row { grid-template-columns: minmax(.875rem, 2.25rem) minmax(min-content, 1fr); }
+  .ls-panel .nag-keys { grid-template-columns: repeat(5, minmax(44px, 1fr)); }
+  .ls-panel .nag-key { min-height: 44px; }
+}
+/* The narrowest phones: the panel gives the digit grid the last few pixels it needs. */
+@media (max-width: 359px) {
+  .ls-panel { padding-inline: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ls-verdict { animation: none; }
+  .ls-back svg, .ls-options button, .ls-letter { transition: none; }
 }

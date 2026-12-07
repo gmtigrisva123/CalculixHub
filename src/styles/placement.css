@@ -1,125 +1,1160 @@
+/* Hallmark · app page: the placement test · system: design.md (paper, ink, slate, one amber marker)
+ * theme: the landing page's tokens (.lv shares the .lx block in tokens.css) · display: Geist · body: Geist
+ * genre: modern-minimal · tone: plain, candid, written for a student · enrichment: none (the ladder is the instrument, not decoration)
+ * states: default · hover · focus · active · disabled · busy · error · done
+ * pre-emit critique: P5 H5 E4 S5 R5 V4
+ * contrast: pass (40–41) · honest: pass (46) · chrome: pass (47) · tokens: pass (48) · mobile: pass (34, 49–53)
+ */
 @import '../../tokens.css';
-.placement-study{min-height:100dvh;background:var(--color-paper);color:var(--color-ink);font-family:var(--font-body);padding:0 clamp(24px,5vw,88px);display:flex;flex-direction:column}
-.placement-header{display:flex;align-items:center;justify-content:space-between;padding:32px 0;border-bottom:1px solid var(--color-rule-faint)}
-.placement-study button{cursor:pointer}.placement-brand{display:flex;align-items:center;gap:9px;font-family:var(--font-display);font-weight:750;font-size:23px;letter-spacing:-1px}.placement-brand-mark{width:1.3em;height:1.3em;flex:none;color:var(--color-accent)}.placement-brand-word span{font-weight:450}
-.placement-back{display:flex;gap:9px;align-items:center;font-size:14px;color:var(--color-body)}
-.placement-layout{width:100%;max-width:1280px;margin:auto;display:grid;grid-template-columns: .85fr 1.15fr;gap:clamp(40px,8vw,140px);padding:70px 0 85px;align-items:start}
-.placement-eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.16em;color:var(--color-accent);font-weight:650}
-.placement-intro h1{font-family:var(--font-display);font-size:clamp(44px,4.8vw,68px);line-height:1.1;letter-spacing:-.055em;margin:25px 0}.placement-intro h1 em{font-family:var(--font-notation);font-weight:450;letter-spacing:-.035em;color:var(--color-accent)}
-.placement-intro>p{font-size:17px;line-height:1.8;max-width:340px;color:var(--color-body)}.placement-drawing{width:230px;height:110px;color:var(--color-accent);margin:28px 0}.placement-note{display:flex;gap:13px;align-items:flex-start;color:var(--color-muted);max-width:330px}.placement-note svg{flex-shrink:0;margin-top:4px}.placement-note p{font-size:14px;line-height:1.7}
-.placement-work{background:var(--color-paper-raised);border:1px solid var(--color-rule-faint);padding:clamp(24px,3.5vw,52px);box-shadow:0 16px 50px #223c4610;border-radius:8px;min-width:0}.placement-question-meta{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;letter-spacing:.035em;color:var(--color-muted)}.placement-question-meta span+span{border-left:1px solid var(--color-rule);padding-left:12px}
-.placement-work h2{font-family:var(--font-display);font-size:clamp(21px,2vw,28px);line-height:1.6;letter-spacing:-.025em;margin:27px 0 30px;outline:none}.placement-work .katex{font-size:1.1em}.placement-choices{border:0;padding:0;display:grid;gap:12px;min-width:0}.placement-choice{position:relative;display:flex;align-items:center;gap:16px;min-height:62px;border:1px solid var(--color-rule-faint);border-radius:5px;padding:16px 20px;font-size:19px;cursor:pointer;transition:background 160ms,border-color 160ms;overflow-wrap:anywhere}.placement-choice:hover{border-color:var(--color-accent);background:var(--color-paper)}.placement-choice.is-selected{background:var(--color-accent-soft);border-color:var(--color-accent)}.placement-choice input{position:absolute;opacity:0;width:1px;height:1px}.placement-choice:has(input:focus-visible){outline:2px solid var(--color-accent);outline-offset:3px}.placement-radio{height:21px;width:21px;border:1px solid var(--color-rule);border-radius:50%;flex-shrink:0;display:grid;place-items:center}.is-selected .placement-radio{background:var(--color-accent);border-color:var(--color-accent);color:white}
-.placement-actions{display:flex;flex-direction:column;gap:16px;margin-top:30px}.placement-primary{display:flex;justify-content:center;align-items:center;gap:14px;background:var(--color-accent);color:white;border-radius:5px;padding:17px 24px;font-size:16px;font-weight:600;transition:background 160ms,transform 160ms}.placement-primary:hover:not(:disabled){background:var(--color-ink)}.placement-primary:active:not(:disabled){transform:translateY(1px)}.placement-primary:disabled{opacity:.45;cursor:default}.placement-unsure{font-size:14px;color:var(--color-body);padding:5px}.placement-unsure:hover{text-decoration:underline}.placement-study button:focus-visible{outline:2px solid var(--color-accent);outline-offset:4px}.placement-reassurance{font-size:12px;line-height:1.7;text-align:center;color:var(--color-muted);margin-top:23px}.placement-error{color:#94422d;font-size:14px;margin-top:16px}.placement-footer{display:flex;justify-content:space-between;padding:23px 0;border-top:1px solid var(--color-rule-faint);color:var(--color-muted);font-size:12px;gap:20px}.placement-result>p{font-size:17px;line-height:1.8;color:var(--color-body)}.placement-result-copy{margin-bottom:20px}.placement-result-note{font-family:var(--font-notation);font-size:25px;font-style:italic;color:var(--color-accent);padding:30px 0}.placement-question{animation:placement-arrive 240ms ease-out}@keyframes placement-arrive{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@media(max-width:800px){.placement-layout{grid-template-columns:1fr;gap:30px;padding:35px 0}.placement-intro h1{font-size:42px;margin:17px 0}.placement-intro h1 br{display:none}.placement-intro>p{max-width:100%;font-size:15px}.placement-drawing,.placement-note{display:none}.placement-header{padding:23px 0}.placement-footer{flex-wrap:wrap}.placement-work h2{font-size:22px}.placement-choice{font-size:18px}}@media(prefers-reduced-motion:reduce){.placement-question{animation:none}.placement-study *{transition:none!important}}
 
-.placement-work h2:focus-visible{outline:none!important;box-shadow:none!important}
+/*
+ * The placement test.
+ *
+ * One question at a time on paper, and the ladder of four levels on slate: the
+ * same instrument the landing page demonstrates, now carrying the learner's own
+ * marker. Everything is scoped to .lv and reads its colours, type, space and
+ * motion from the token block .lv shares with the landing page; no raw colour
+ * or font name appears below.
+ *
+ * Laid out for the narrowest window first. Up to 40rem the two buttons ride at
+ * the foot of the window, so the next step is always under the thumb; from
+ * 60rem the ladder stands upright beside the question.
+ */
 
-.placement-irt{margin-top:34px;padding-top:27px;border-top:1px solid var(--color-rule);max-width:390px}.placement-irt-title{display:flex;gap:9px;align-items:center}.placement-irt-title h2{font-family:var(--font-display);font-size:17px;letter-spacing:-.025em;font-weight:650}.placement-irt-title>span:last-child{margin-left:auto;font-size:10px;letter-spacing:.06em;color:var(--color-muted)}.placement-live-dot{width:6px;height:6px;border-radius:50%;background:var(--color-accent)}.placement-irt-description{font-size:13px;color:var(--color-muted);margin:9px 0 23px;line-height:1.7}.placement-ability-label{display:flex;justify-content:space-between;align-items:center;font-size:13px}.placement-ability-label strong{font-size:20px;font-weight:550;font-variant-numeric:tabular-nums;color:var(--color-accent)}.placement-ability-scale{position:relative;margin-top:15px;height:6px;border-radius:3px;background:var(--color-rule-faint)}.placement-ability-interval{position:absolute;height:6px;background:var(--color-accent-soft);border:1px solid var(--color-accent);border-radius:3px;transition:left 300ms,width 300ms}.placement-ability-marker{position:absolute;top:-4px;height:14px;width:3px;border-radius:2px;background:var(--color-accent);transform:translateX(-50%);transition:left 300ms}.placement-scale-labels{display:flex;justify-content:space-between;color:var(--color-muted);font-size:10px;margin-top:8px}.placement-irt-metrics{display:grid;grid-template-columns:1fr 1fr;gap:20px 15px;margin:25px 0}.placement-irt-metrics dt{font-size:11px;color:var(--color-muted);margin-bottom:6px}.placement-irt-metrics dd{font-size:18px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.placement-coverage{border-top:1px solid var(--color-rule-faint);padding-top:17px}.placement-coverage h3{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-muted);margin-bottom:10px}.placement-coverage>div{display:flex;justify-content:space-between;gap:14px;font-size:12px;padding:6px 0}.placement-coverage>div span:last-child{color:var(--color-accent);font-size:11px}.placement-irt-status{font-size:12px;line-height:1.7;color:var(--color-accent);margin:19px 0 13px}.placement-irt-log{border-top:1px solid var(--color-rule-faint);padding-top:13px}.placement-irt-log summary{font-size:12px;color:var(--color-body);cursor:pointer;padding:3px 0}.placement-irt-log summary:focus-visible{outline:2px solid var(--color-accent);outline-offset:4px}.placement-irt-log>div{margin-top:10px;padding:12px;background:var(--color-paper-shade);border-radius:4px}.placement-irt-log p{font-family:monospace;font-size:10px;line-height:1.8;overflow-wrap:anywhere;margin-bottom:9px;color:var(--color-body)}.placement-irt-caveat{font-size:10px;line-height:1.7;color:var(--color-muted);margin-top:16px}
-@media(min-width:801px){.placement-intro h1{font-size:clamp(40px,4vw,58px);margin:18px 0}.placement-drawing{display:none}.placement-layout{padding-top:48px}}
-@media(max-width:800px){.placement-intro{display:contents}.placement-intro>.placement-eyebrow,.placement-intro>h1,.placement-intro>p{display:none}.placement-work{order:1}.placement-irt{order:2;max-width:none;margin-top:0}.placement-layout{gap:30px}}
+/* ------------------------------------------------------------------ ground */
 
-/* Refined assessment surface, with a visible live model beside the working page. */
-.placement-study{background-image:radial-gradient(var(--color-rule-faint) .65px,transparent .65px);background-size:24px 24px}.placement-header{background:var(--color-paper)}.placement-work{position:relative;border:0;border-top:3px solid var(--color-accent);border-radius:3px 3px 12px 12px;box-shadow:0 20px 60px #223c4610,0 2px 8px #223c4608;padding-top:36px}.placement-work:before{content:'';position:absolute;top:0;bottom:0;left:24px;width:1px;background:var(--color-rule-faint);pointer-events:none}.placement-question-meta{padding-bottom:18px;border-bottom:1px solid var(--color-rule-faint)}.placement-choice{background:var(--color-paper);border:1px solid transparent;border-bottom-color:var(--color-rule);border-radius:5px;transition:background 180ms,border-color 180ms,transform 180ms}.placement-choice:hover{transform:translateX(3px)}.placement-choice.is-selected{border-color:var(--color-accent);box-shadow:inset 3px 0 var(--color-accent)}.placement-primary{box-shadow:0 3px 8px #223c4615}.placement-irt{background:var(--color-paper);padding:25px 24px;border:1px solid var(--color-rule-faint);border-radius:8px;box-shadow:0 3px 20px #223c4606}.placement-irt-title h2{font-size:18px}.placement-irt-metrics dd{font-size:21px}.placement-irt-metrics>div{border-bottom:1px solid var(--color-rule-faint);padding-bottom:15px}.placement-irt-status{padding-left:11px;border-left:2px solid var(--color-accent)}.placement-irt-title{margin-bottom:4px}.placement-ability-scale{height:8px}.placement-ability-interval{height:8px}.placement-ability-marker{height:16px}.placement-intro>p{font-size:16px}.placement-question h2{text-wrap:pretty}.placement-footer{background:var(--color-paper)}
-@media(max-width:800px){.placement-work:before{left:12px}.placement-irt{width:100%;padding:23px}.placement-choice:hover{transform:none}}
+.lv {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100dvh;
+  overflow-x: clip;
+  background: var(--color-paper);
+  color: var(--color-body);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.55;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
 
-/* A desktop-window canvas keeps the assessment and its live analysis together. */
-.placement-study{
-  min-height:100dvh;
-  padding:clamp(16px,3.4vw,52px);
-  display:block;
-  background-color:#e9e8e3;
-  background-image:radial-gradient(#d3d5cd 0.7px,transparent 0.7px);
-  background-size:25px 25px;
+.lv ::selection {
+  background: var(--color-accent-soft);
+  color: var(--color-ink);
 }
-.placement-window{
-  width:min(100%,1480px);
-  min-height:calc(100dvh - 2 * clamp(16px,3.4vw,52px));
-  margin:0 auto;
-  display:flex;
-  flex-direction:column;
-  overflow:hidden;
-  background:var(--color-paper);
-  border:1px solid #c9cbc5;
-  border-radius:15px;
-  box-shadow:0 3px 8px #24342c0d,0 18px 44px #24342c1c,0 40px 90px #24342c18;
+
+/* The ring appears at once and is never animated. */
+.lv :focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
 }
-.placement-window-bar{
-  min-height:47px;
-  padding:0 20px;
-  display:grid;
-  grid-template-columns:1fr auto 1fr;
-  align-items:center;
-  gap:15px;
-  background:linear-gradient(180deg,#f8f8f5,#f0f0ec);
-  border-bottom:1px solid #d9dad4;
-  color:#606762;
-  font:500 12px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  letter-spacing:.012em;
+
+.lv-sr {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
-.placement-window-controls{display:flex;align-items:center;gap:8px;width:max-content}
-.placement-window-controls span{width:12px;height:12px;border-radius:50%;border:1px solid #00000018;box-shadow:inset 0 1px 1px #ffffff55}
-.placement-window-controls span:nth-child(1){background:#ff5f57;border-color:#e0473e}
-.placement-window-controls span:nth-child(2){background:#febc2e;border-color:#d99b1b}
-.placement-window-controls span:nth-child(3){background:#28c840;border-color:#1eaa32}
-.placement-window-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
-.placement-header{
-  width:100%;
-  padding:24px clamp(28px,4vw,64px);
-  background:var(--color-paper);
+
+.lv-num {
+  font-variant-numeric: tabular-nums;
 }
-.placement-layout{
-  width:100%;
-  max-width:none;
-  margin:0;
-  padding:clamp(34px,4vw,66px) clamp(28px,5vw,78px) clamp(46px,5vw,80px);
-  grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
-  gap:clamp(38px,5vw,84px);
-  flex:1;
+
+.lv .lx-icon {
+  flex: none;
 }
-.placement-work{
-  border:1px solid var(--color-rule-faint);
-  border-radius:12px;
-  box-shadow:0 12px 34px #223c460e,0 2px 5px #223c4608;
+
+/* ---------------------------------------------------------------- controls */
+
+.lv-btn {
+  --btn-ground: transparent;
+  --btn-ink: var(--color-ink);
+  --btn-rule: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  min-block-size: 3rem;
+  padding-inline: var(--space-5);
+  border: var(--rule-hair) solid var(--btn-rule);
+  border-radius: var(--radius-pill);
+  background: var(--btn-ground);
+  color: var(--btn-ink);
+  font-size: 0.9375rem;
+  font-weight: 550;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-short) var(--ease-out),
+    border-color var(--dur-short) var(--ease-out),
+    color var(--dur-short) var(--ease-out),
+    transform var(--dur-quick) var(--ease-out);
 }
-.placement-work:before{display:none}
-.placement-irt{max-width:none}
-.placement-intro-copy>p{font-size:16px;line-height:1.8;max-width:340px;color:var(--color-body)}
-.placement-footer{
-  margin-top:auto;
-  padding:18px clamp(28px,4vw,64px);
-  background:var(--color-paper);
+
+.lv-btn:has(.lv-btn-tip) {
+  padding-inline-end: var(--space-2);
 }
-@media(max-width:800px){
-  .placement-study{padding:12px}
-  .placement-window{min-height:calc(100dvh - 24px);border-radius:13px}
-  .placement-window-bar{padding:0 15px;grid-template-columns:auto minmax(0,1fr) auto}
-  .placement-window-spacer{width:52px}
-  .placement-header{padding:19px 22px}
-  .placement-layout{grid-template-columns:1fr;gap:24px;padding:25px 22px 37px}
-  .placement-intro{display:contents}
-  .placement-intro-copy{order:0}
-  .placement-intro-copy h1{font-size:clamp(34px,7vw,42px);line-height:1.08;margin:12px 0}
-  .placement-intro-copy h1 br{display:none}
-  .placement-intro-copy>p{max-width:560px;font-size:15px;line-height:1.6}
-  .placement-intro-copy .placement-note{display:flex;max-width:560px;margin-top:12px}
-  .placement-intro-copy .placement-note p{font-size:13px;line-height:1.5}
-  .placement-work{order:1}
-  .placement-irt{order:2;width:100%;margin-top:0}
-  .placement-footer{padding:18px 22px}
+
+.lv-btn:active {
+  transform: scale(0.98);
 }
-@media(max-width:480px){
-  .placement-study{padding:8px}
-  .placement-window{min-height:calc(100dvh - 16px)}
-  .placement-window-bar{font-size:10px;gap:6px}
-  .placement-window-controls{gap:6px}
-  .placement-window-controls span{width:11px;height:11px}
-  .placement-window-spacer{width:45px}
-  .placement-header{padding:17px 18px}
-  .placement-brand{font-size:21px}
-  .placement-back{font-size:13px}
-  .placement-layout{padding:21px 15px 32px;gap:19px}
-  .placement-work{padding:25px 20px}
-  .placement-choice{padding:14px 15px}
-  .placement-irt{padding:21px 19px}
-  .placement-footer{padding:17px 18px}
+
+.lv-btn-ink {
+  --btn-ground: var(--color-ink);
+  --btn-ink: var(--color-paper);
+}
+
+.lv-btn-line {
+  --btn-rule: var(--color-rule-strong);
+}
+
+.lv-btn-small {
+  min-block-size: 2.75rem;
+  gap: var(--space-2);
+  padding-inline: var(--space-4);
+  font-size: var(--text-small);
+}
+
+/* Not ready yet: the button is still there, in pencil rather than ink. */
+.lv-btn:disabled {
+  --btn-ground: color-mix(in oklch, var(--color-ink) 9%, transparent);
+  --btn-ink: var(--color-muted);
+  cursor: not-allowed;
+}
+
+.lv-btn:disabled:active {
+  transform: none;
+}
+
+/* The arrow at the end of a button, in a disc of its own. */
+.lv-btn-tip {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: var(--radius-round);
+  background: color-mix(in oklch, currentColor 15%, transparent);
+}
+
+.lv-btn-tip .lx-icon {
+  transition: transform var(--dur-short) var(--ease-out);
+}
+
+.lv-btn[aria-busy='true'] .lv-btn-tip .lx-icon {
+  animation: lv-beat var(--dur-beat) var(--ease-in-out) infinite alternate;
+}
+
+.lv-back {
+  display: grid;
+  transform: scaleX(-1);
+}
+
+/* --------------------------------------------------------------------- top */
+
+.lv-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  inline-size: min(100% - 2 * var(--space-gutter), 75rem);
+  margin-inline: auto;
+  padding-block: var(--space-3);
+  animation: lv-drop var(--dur-reveal) var(--ease-out) both;
+}
+
+.lv-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: 2.75rem;
+  color: var(--color-ink);
+  font-size: 1rem;
+  font-weight: 620;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: opacity var(--dur-short) var(--ease-out);
+}
+
+.lv-brand:active {
+  opacity: 0.6;
+}
+
+.lv-brand-mark {
+  flex: none;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  color: var(--color-accent);
+}
+
+.lv-brand-word span {
+  color: var(--color-muted);
+}
+
+/* -------------------------------------------------------------------- main */
+
+.lv-main {
+  display: grid;
+  align-content: start;
+  gap: var(--space-5);
+  inline-size: min(100% - 2 * var(--space-gutter), 75rem);
+  margin-inline: auto;
+  padding-block: var(--space-1) var(--space-10);
+}
+
+/* ------------------------------------------------------------------- level */
+
+/* The instrument sits on slate, dark in both themes, as it does on the landing page. */
+.lv-level {
+  --color-paper: var(--color-slate);
+  --color-paper-raised: var(--color-slate-raised);
+  --color-paper-shade: var(--color-slate-shade);
+  --color-ink: var(--color-slate-ink);
+  --color-body: var(--color-slate-body);
+  --color-muted: var(--color-slate-muted);
+  --color-rule: var(--color-slate-rule);
+  --color-rule-strong: var(--color-slate-rule-strong);
+  --color-accent: var(--color-slate-accent);
+  --color-accent-soft: var(--color-slate-accent-soft);
+  --color-signal: var(--color-slate-signal);
+  --color-focus: var(--color-slate-focus);
+  display: grid;
+  gap: var(--space-3);
+  min-inline-size: 0;
+  padding: var(--space-4);
+  border-radius: var(--radius-card);
+  background: var(--color-paper);
+  color: var(--color-body);
+  box-shadow: inset 0 0 0 var(--rule-hair) var(--color-rule);
+  animation: lv-rise var(--dur-reveal) var(--ease-out) 80ms both;
+}
+
+/* On a narrow window the strip speaks for itself; the title is still there for a screen reader. */
+.lv-title {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.lv-read {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 var(--space-4);
+  font-size: var(--text-small);
+  line-height: 1.35;
+}
+
+.lv-read-level {
+  color: var(--color-ink);
+  font-weight: 520;
+}
+
+.lv-read-level b {
+  font-weight: 620;
+}
+
+.lv-read-sure {
+  color: var(--color-muted);
+}
+
+.lv-read-sure b {
+  color: var(--color-ink);
+  font-weight: 620;
+}
+
+/*
+ * The ladder: four levels of one size, a rail along them, and on the rail the
+ * marker (where the answers put the learner so far), a glow as long as the
+ * doubt, and a lit block on the level named. The three are single elements
+ * moved by transforms; where each stands arrives as a number from 0 to 1.
+ * Lying down here, with Foundation at the start; upright from 60rem.
+ */
+.lv-ladder {
+  position: relative;
+  display: grid;
+  min-inline-size: 0;
+}
+
+.lv-rungs {
+  display: flex;
+  flex-direction: row-reverse;
+}
+
+.lv-rung {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  padding-block: 2rem var(--space-2);
+  text-align: center;
+}
+
+.lv-rung-name {
+  overflow: hidden;
+  color: var(--color-muted);
+  font-size: var(--text-micro);
+  font-weight: 520;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color var(--dur-short) var(--ease-out);
+}
+
+.lv-rung[data-on] .lv-rung-name {
+  color: var(--color-ink);
+}
+
+.lv-rung-what {
+  display: none;
+}
+
+/* In the narrowest windows only the two ends are named on the strip; the line above it names the level the marker is on. */
+@media (max-width: 22.9375rem) {
+  .lv-rung:nth-child(2) .lv-rung-name,
+  .lv-rung:nth-child(3) .lv-rung-name {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    clip-path: inset(50%);
+  }
+
+}
+
+.lv-lit {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 25%;
+  block-size: 2rem;
+  border-radius: var(--radius-control);
+  background: color-mix(in oklch, var(--color-ink) 9%, transparent);
+  opacity: 0;
+  transform: translateX(calc((3 - var(--rung)) * 100%));
+  transition:
+    transform var(--dur-glide) var(--ease-in-out),
+    opacity var(--dur-short) var(--ease-out);
+}
+
+.lv-ladder[data-known] .lv-lit {
+  opacity: 1;
+}
+
+.lv-rail {
+  position: absolute;
+  inset-block-start: var(--space-1);
+  inset-inline: 0;
+  block-size: 1.5rem;
+  pointer-events: none;
+}
+
+.lv-rail::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: calc(50% - 1px);
+  block-size: 2px;
+  border-radius: 1px;
+  background: var(--color-rule-strong);
+}
+
+/* A tick where one level ends and the next begins. */
+.lv-rail::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: calc(50% - 0.25rem);
+  block-size: 0.5rem;
+  border-inline-end: var(--rule-hair) solid var(--color-rule-strong);
+  background: linear-gradient(to right, var(--color-rule-strong) var(--rule-hair), transparent var(--rule-hair)) 0 0 / 25% 100%;
+}
+
+.lv-doubt {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: calc(50% - 0.3125rem);
+  block-size: 0.625rem;
+  background: linear-gradient(to right, transparent, var(--color-accent) 28%, var(--color-accent) 72%, transparent);
+  opacity: 0.6;
+  transform-origin: 0 50%;
+  transform: translateX(calc(var(--low) * 100%)) scaleX(max(0.02, calc(var(--high) - var(--low))));
+  transition: transform var(--dur-glide) var(--ease-in-out);
+}
+
+.lv-carrier {
+  position: absolute;
+  inset: 0;
+  transform: translateX(calc(var(--at) * 100%));
+  transition: transform var(--dur-glide) var(--ease-in-out);
+}
+
+.lv-dot {
+  position: absolute;
+  inset-block-start: calc(50% - 0.4375rem);
+  inset-inline-start: -0.4375rem;
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+  border-radius: var(--radius-round);
+  background: var(--color-signal);
+  box-shadow:
+    0 0 0 3px var(--color-paper),
+    0 0 0 0.5rem color-mix(in oklch, var(--color-signal) 26%, transparent);
+}
+
+/* One ring leaves the marker each time it is moved, and is gone. */
+.lv-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 1.5px var(--color-signal);
+  opacity: 0;
+  animation: lv-ping 900ms var(--ease-out) calc(var(--dur-glide) - 120ms) forwards;
+}
+
+/* ------------------------------------------------------------------- sheet */
+
+.lv-sheet {
+  display: grid;
+  gap: var(--space-5);
+  min-inline-size: 0;
+  padding-block-start: var(--space-2);
+}
+
+/* One question's worth of the sheet: laid out as if its parts were the sheet's own. */
+.lv-turn {
+  display: contents;
+}
+
+.lv-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-4);
+  font-size: var(--text-small);
+  line-height: 1.35;
+  animation: lv-fade var(--dur-short) var(--ease-out) both;
+}
+
+.lv-count {
+  color: var(--color-ink);
+  font-weight: 560;
+}
+
+.lv-from {
+  color: var(--color-muted);
+}
+
+.lv-question {
+  min-inline-size: 0;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-question);
+  font-weight: 520;
+  line-height: 1.42;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+  animation: lv-step var(--dur-open) var(--ease-out) both;
+}
+
+/* The question takes the focus so it is read out; it is not a control, so it shows no ring. */
+.lv-question:focus,
+.lv-result-title:focus {
+  outline: none;
+}
+
+.lv .katex {
+  font-size: 1.08em;
+}
+
+/* A formula too wide for the window scrolls on its own (typography.css); here it needs no fading edge painted for another surface. */
+.lv .katex-display {
+  margin-block: var(--space-3);
+  background-image: none;
+}
+
+.lv-choices {
+  display: grid;
+  gap: var(--space-2);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.lv-choice {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-4);
+  min-block-size: 3.5rem;
+  padding: var(--space-2) var(--space-4) var(--space-2) var(--space-3);
+  border: var(--rule-hair) solid var(--color-rule-strong);
+  border-radius: var(--radius-row);
+  background: var(--color-paper-raised);
+  color: var(--color-ink);
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-quick) var(--ease-out),
+    border-color var(--dur-quick) var(--ease-out),
+    transform var(--dur-quick) var(--ease-out);
+  animation: lv-step var(--dur-open) var(--ease-out) calc(50ms + var(--i) * 35ms) both;
+}
+
+.lv-choice:active {
+  transform: scale(0.99);
+}
+
+.lv-choice[data-on] {
+  border-color: var(--color-ink);
+  background: color-mix(in oklch, var(--color-ink) 6%, var(--color-paper-raised));
+}
+
+.lv-choice:has(input:focus-visible) {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.lv-choice-text {
+  min-inline-size: 0;
+}
+
+/* The letter that picks the choice, cut like the key it is. */
+.lv-key {
+  display: grid;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border: var(--rule-hair) solid var(--color-rule-strong);
+  border-radius: var(--radius-control);
+  color: var(--color-muted);
+  font-family: var(--font-figure);
+  font-size: var(--text-small);
+  font-weight: 500;
+  line-height: 1;
+  transition:
+    background-color var(--dur-quick) var(--ease-out),
+    border-color var(--dur-quick) var(--ease-out),
+    color var(--dur-quick) var(--ease-out);
+}
+
+.lv-choice[data-on] .lv-key {
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.lv-error {
+  color: var(--color-alert);
+  font-size: var(--text-small);
+  font-weight: 520;
+}
+
+.lv-fine {
+  color: var(--color-muted);
+  font-size: var(--text-small);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+/*
+ * The two buttons. On a narrow window they ride at the foot of it, Continue on
+ * the side of the thumb, for as long as the question is on screen.
+ */
+.lv-actions {
+  position: sticky;
+  inset-block-end: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-2);
+  margin-inline: calc(-1 * var(--space-gutter));
+  padding: var(--space-3) var(--space-gutter) calc(var(--space-3) + env(safe-area-inset-bottom, 0px));
+  border-block-start: var(--rule-hair) solid var(--color-rule);
+  background: var(--color-paper);
+}
+
+.lv-actions .lv-btn {
+  min-inline-size: 0;
+  padding-inline: var(--space-3);
+}
+
+.lv-actions .lv-btn:has(.lv-btn-tip) {
+  padding-inline-end: var(--space-2);
+}
+
+.lv-actions .lv-btn-ink {
+  order: 2;
+}
+
+.lv-keys {
+  display: none;
+}
+
+/* ------------------------------------------------------------------ result */
+
+.lv-result {
+  gap: var(--space-6);
+  padding-block-start: var(--space-6);
+}
+
+.lv-result .lv-count {
+  font-size: var(--text-small);
+  animation: lv-fade var(--dur-short) var(--ease-out) both;
+}
+
+.lv-result-title {
+  min-inline-size: 0;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  font-weight: 560;
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+}
+
+/* Each line rises from below its own floor, as the landing page's headline does. */
+.lv-line {
+  display: block;
+  animation: lv-line var(--dur-line) var(--ease-out) both;
+}
+
+.lv-line + .lv-line {
+  animation-delay: 90ms;
+}
+
+/* The level stands on a rule with the marker at its end: where the learner starts. */
+.lv-under {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+}
+
+.lv-under-rule,
+.lv-under-carrier {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0.02em;
+  block-size: max(0.1875rem, 0.05em);
+}
+
+.lv-under-rule {
+  z-index: -1;
+  border-radius: var(--radius-pill);
+  background: var(--color-signal);
+  transform-origin: 0 50%;
+  animation: lv-draw var(--dur-rule) var(--ease-out) 620ms both;
+}
+
+.lv-under-carrier {
+  animation: lv-ride var(--dur-rule) var(--ease-out) 620ms both;
+}
+
+.lv-under-dot {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: 0;
+  inline-size: max(0.625rem, 0.19em);
+  block-size: max(0.625rem, 0.19em);
+  border-radius: var(--radius-round);
+  background: var(--color-signal);
+  box-shadow:
+    0 0 0 max(2px, 0.03em) var(--color-paper),
+    0 0 0 max(0.3125rem, 0.085em) color-mix(in oklch, var(--color-signal) 24%, transparent);
+  transform: translate(50%, -50%);
+}
+
+.lv-under-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 1.5px var(--color-signal);
+  opacity: 0;
+  animation: lv-ping 900ms var(--ease-out) calc(620ms + var(--dur-rule) - 140ms) forwards;
+}
+
+.lv-result-copy {
+  max-inline-size: 34rem;
+  color: var(--color-body);
+  font-size: var(--text-lede);
+  line-height: 1.5;
+  text-wrap: pretty;
+  animation: lv-rise var(--dur-reveal) var(--ease-out) 320ms both;
+}
+
+/* One button, in the page rather than at the foot of the window: there is nothing left to scroll past. */
+.lv-result .lv-actions {
+  position: static;
+  grid-template-columns: minmax(0, 1fr);
+  margin-inline: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  animation: lv-rise var(--dur-reveal) var(--ease-out) 420ms both;
+}
+
+/* ------------------------------------------------------------------- notes */
+
+.lv-notes {
+  display: grid;
+  gap: var(--space-3);
+  min-inline-size: 0;
+  padding-block-start: var(--space-5);
+  border-block-start: var(--rule-hair) solid var(--color-rule);
+  font-size: var(--text-small);
+  line-height: 1.5;
+}
+
+.lv-notes-title {
+  color: var(--color-ink);
+  font-size: var(--text-small);
+  font-weight: 560;
+}
+
+.lv-topics {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.lv-topic {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  color: var(--color-body);
+}
+
+.lv-pips {
+  display: inline-flex;
+  gap: var(--space-1);
+}
+
+.lv-pips i {
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border: var(--rule-hair) solid var(--color-rule-strong);
+  border-radius: var(--radius-round);
+  transition:
+    background-color var(--dur-short) var(--ease-out),
+    border-color var(--dur-short) var(--ease-out);
+}
+
+.lv-pips i[data-on] {
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  animation: lv-pop var(--dur-open) var(--ease-out) both;
+}
+
+.lv-length {
+  color: var(--color-ink);
+  font-weight: 520;
+}
+
+.lv-notes-copy {
+  color: var(--color-muted);
+  text-wrap: pretty;
+}
+
+/* ------------------------------------------------------------------ hovers */
+
+@media (hover: hover) and (pointer: fine) {
+  .lv-btn-ink:hover:not(:disabled) {
+    --btn-ground: color-mix(in oklch, var(--color-ink) 86%, var(--color-paper));
+  }
+
+  .lv-btn-line:hover {
+    --btn-ground: color-mix(in oklch, var(--color-ink) 6%, transparent);
+    --btn-rule: var(--color-ink);
+  }
+
+  .lv-btn:hover:not(:disabled) .lv-btn-tip .lx-icon {
+    transform: translateX(0.125rem);
+  }
+
+  .lv-brand:hover {
+    opacity: 0.75;
+  }
+
+  .lv-choice:hover {
+    border-color: color-mix(in oklch, var(--color-ink) 55%, var(--color-rule-strong));
+  }
+
+  .lv-choice:hover .lv-key {
+    border-color: color-mix(in oklch, var(--color-ink) 55%, var(--color-rule-strong));
+    color: var(--color-ink);
+  }
+
+  .lv-choice[data-on]:hover,
+  .lv-choice[data-on]:hover .lv-key {
+    border-color: var(--color-ink);
+  }
+
+  .lv-choice[data-on]:hover .lv-key {
+    color: var(--color-paper);
+  }
+}
+
+/* ------------------------------------------------------------- wider views */
+
+@media (min-width: 40rem) {
+  .lv-top {
+    padding-block: var(--space-5);
+  }
+
+  .lv-main {
+    gap: var(--space-6);
+    padding-block-end: var(--space-16);
+  }
+
+  .lv-level {
+    padding: var(--space-5) var(--space-6);
+  }
+
+  .lv-rung-name {
+    font-size: var(--text-small);
+  }
+
+  /* The question is a sheet of its own from here. */
+  .lv-sheet {
+    padding: var(--space-sheet);
+    border: var(--rule-hair) solid var(--color-rule);
+    border-radius: var(--radius-slab);
+    background: var(--color-paper-raised);
+    box-shadow: var(--shadow-card);
+    animation: lv-rise var(--dur-reveal) var(--ease-out) both;
+  }
+
+  .lv-choice {
+    background: var(--color-paper);
+  }
+
+  .lv-choice[data-on] {
+    background: color-mix(in oklch, var(--color-ink) 6%, var(--color-paper));
+  }
+
+  .lv-actions {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    margin-inline: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .lv-actions .lv-btn {
+    padding-inline: var(--space-5);
+  }
+
+  .lv-actions .lv-btn:has(.lv-btn-tip) {
+    padding-inline-end: var(--space-2);
+  }
+
+  .lv-actions .lv-btn-ink {
+    order: 0;
+  }
+
+  .lv-result .lv-actions {
+    display: flex;
+  }
+
+  .lv-notes {
+    padding-inline: var(--space-2);
+  }
+
+  .lv-topics {
+    max-inline-size: 22rem;
+  }
+
+  .lv-notes-copy {
+    max-inline-size: 38rem;
+  }
+}
+
+@media (min-width: 40rem) and (hover: hover) and (pointer: fine) {
+  .lv-keys {
+    display: block;
+    margin-inline-start: auto;
+    color: var(--color-muted);
+    font-size: var(--text-small);
+    white-space: nowrap;
+  }
+
+  .lv-keys kbd {
+    display: inline-grid;
+    place-items: center;
+    min-inline-size: 1.5rem;
+    block-size: 1.5rem;
+    padding-inline: var(--space-1);
+    border: var(--rule-hair) solid var(--color-rule-strong);
+    border-radius: 0.375rem;
+    color: var(--color-body);
+    font-family: var(--font-figure);
+    font-size: var(--text-micro);
+    line-height: 1;
+  }
+}
+
+@media (min-width: 60rem) {
+  .lv-main {
+    grid-template-columns: minmax(0, 1fr) minmax(19rem, 22.5rem);
+    grid-template-areas:
+      'sheet level'
+      'sheet notes';
+    grid-template-rows: auto 1fr;
+    column-gap: var(--space-8);
+    row-gap: var(--space-6);
+    padding-block-start: var(--space-4);
+  }
+
+  .lv-sheet {
+    grid-area: sheet;
+  }
+
+  .lv-level {
+    grid-area: level;
+    gap: var(--space-4);
+    padding: var(--space-pane);
+    border-radius: var(--radius-slab);
+  }
+
+  .lv-notes {
+    grid-area: notes;
+    align-self: start;
+    padding-block-start: 0;
+    padding-inline: var(--space-pane);
+    border: 0;
+  }
+
+  .lv-title {
+    position: static;
+    inline-size: auto;
+    block-size: auto;
+    overflow: visible;
+    clip-path: none;
+    color: var(--color-muted);
+    font-size: var(--text-small);
+    font-weight: 520;
+    white-space: normal;
+  }
+
+  .lv-read {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .lv-read-level {
+    font-size: var(--text-title);
+    font-weight: 560;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+  }
+
+  .lv-read-sure {
+    color: var(--color-body);
+  }
+
+  .lv-read-sure b {
+    padding-inline-end: var(--space-half);
+    font-size: 1.375rem;
+    letter-spacing: -0.03em;
+  }
+
+  /* The ladder stands up: Olympiad at the top, the rail down its side. */
+  .lv-ladder {
+    min-block-size: 17rem;
+    margin-block-start: var(--space-2);
+  }
+
+  .lv-rungs {
+    display: grid;
+    grid-template-rows: repeat(4, minmax(0, 1fr));
+  }
+
+  .lv-rung {
+    display: grid;
+    align-content: center;
+    padding-block: var(--space-2);
+    padding-inline: 3.25rem var(--space-4);
+    border-block-start: var(--rule-hair) solid var(--color-rule);
+    text-align: start;
+  }
+
+  .lv-rung:last-child {
+    border-block-end: var(--rule-hair) solid var(--color-rule);
+  }
+
+  .lv-rung-name {
+    color: var(--color-body);
+    font-size: 1.125rem;
+    font-weight: 560;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .lv-rung-what {
+    display: block;
+    color: var(--color-muted);
+    font-size: var(--text-small);
+    line-height: 1.35;
+  }
+
+  .lv-lit {
+    inset-inline: 0;
+    inline-size: auto;
+    block-size: 25%;
+    transform: translateY(calc(var(--rung) * 100%));
+  }
+
+  .lv-rail {
+    inset-block: 0;
+    inset-inline: var(--space-4) auto;
+    inline-size: 1.5rem;
+    block-size: auto;
+  }
+
+  .lv-rail::before {
+    inset-block: 0;
+    inset-inline: calc(50% - 1px) auto;
+    inline-size: 2px;
+    block-size: auto;
+  }
+
+  /* Upright, the lines between the rungs do the ticks' work. */
+  .lv-rail::after {
+    content: none;
+  }
+
+  .lv-doubt {
+    inset-block: 0;
+    inset-inline: calc(50% - 0.3125rem) auto;
+    inline-size: 0.625rem;
+    block-size: auto;
+    background: linear-gradient(to bottom, transparent, var(--color-accent) 28%, var(--color-accent) 72%, transparent);
+    transform-origin: 50% 0;
+    transform: translateY(calc((1 - var(--high)) * 100%)) scaleY(max(0.02, calc(var(--high) - var(--low))));
+  }
+
+  .lv-carrier {
+    transform: translateY(calc((1 - var(--at)) * 100%));
+  }
+
+  .lv-dot {
+    inset-block-start: -0.4375rem;
+    inset-inline-start: calc(50% - 0.4375rem);
+  }
+
+  .lv-result {
+    align-content: center;
+    min-block-size: 30rem;
+  }
+}
+
+/* ------------------------------------------------------------------ motion */
+
+@keyframes lv-rise {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+@keyframes lv-step {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+@keyframes lv-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes lv-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-0.75rem);
+  }
+}
+
+@keyframes lv-line {
+  from {
+    transform: translateY(100%);
+    clip-path: inset(0 0 100% 0);
+  }
+
+  to {
+    transform: none;
+    clip-path: inset(-0.5em);
+  }
+}
+
+@keyframes lv-draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes lv-ride {
+  from {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+
+  12% {
+    opacity: 1;
+  }
+}
+
+@keyframes lv-ping {
+  from {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(2.8);
+  }
+}
+
+@keyframes lv-pop {
+  from {
+    transform: scale(0.6);
+  }
+}
+
+@keyframes lv-beat {
+  to {
+    transform: translateX(0.1875rem);
+  }
+}
+
+/* With motion turned down, every part is simply in place and every change is immediate. */
+@media (prefers-reduced-motion: reduce) {
+  .lv *,
+  .lv *::before,
+  .lv *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

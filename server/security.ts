@@ -78,7 +78,7 @@ const GEMINI_ORIGIN = 'https://generativelanguage.googleapis.com';
  * test recomputes it from `index.html`, so editing the script without updating
  * this fails CI instead of silently reintroducing the flash.
  */
-export const THEME_BOOT_SCRIPT_HASH = "'sha256-mMNxy1YbSrYTpfRZ+eFQj7ArqVbGaZehsgyBss1QTEY='";
+export const THEME_BOOT_SCRIPT_HASH = "'sha256-2Y4ajAE0Gh68IwDeZnDYy5pPp1w4gzaunKyQvcxnGAU='";
 
 const DOCUMENT_CSP = [
   "default-src 'self'",

@@ -1,2484 +1,2405 @@
-/* Hallmark · macrostructure: bespoke (one desk the page crosses; every section is a thing on it) · hero: a pinned camera move the scroll plays, words set into the picture
- * theme: custom · vibe: "a desk at night, every object a cited problem" · paper: oklch(15.5% 0.022 248) · accent: oklch(81% 0.115 78)
- * display: Latin Modern Roman 17 · body: Geist · axes: dark / classical-serif / warm-amber
- * studied: no · context: explicit · nav: mark, two ways in, a contents sheet · footer: a colophon
- * contrast: pass (40-41) · honest: pass (46) · chrome: pass (47) · tokens: pass (48) · responsive: pass (49) · icons: pass (30) · mobile: pass (34, 49, 50-57)
- * pre-emit critique: P5 H4 E4 S5 R4 V5
+/* Hallmark · macrostructure: Workbench · hero: one sentence over the product running (a ladder of four levels), not a screenshot of it
+ * theme: custom · vibe: "paper, ink and one live instrument" · paper: oklch(97% 0.008 91) · accent: oklch(46% 0.058 224)
+ * display: Geist · body: Geist · axes: light / grotesque-sans / muted-slate-blue
+ * genre: modern-minimal · tone: plain, candid, written for a student · nav: N5 floating pill · footer: Ft5 statement
+ * studied: no · context: inferred · pre-emit critique: P5 H4 E4 S5 R4 V5
+ * signature: one amber marker, "you, right now". It stands on the ladder, ends the rule under the headline, follows the
+ *   visitor down the nav and the three steps, and closes the page. The placement test and the workspace carry it on.
+ * motion: richer than Hallmark's default on purpose, at the owner's request. Transform, opacity and clip-path only (colour
+ *   transitions aside), every easing and duration a token, hover behind (hover: hover) and (pointer: fine). The only
+ *   loops mark work in progress (a busy button, the demo while it replays) and end with it. Under reduced motion every
+ *   animation is off and the page stands in its finished state.
+ * contrast: pass (40–41) · slop: pass (42–45) · honest: pass (46) · chrome: pass (47) · tokens: pass (48)
+ * responsive: pass (49) · icons: pass (30) · mobile: pass (34, 49, 50–57)
  */
+@import '../../tokens.css';
 
 /*
  * The landing page.
  *
- * One desk at night. The ground of the page is the dark of that room, the
- * light things on it are paper, and the one colour that is not paper or ink is
- * the lamp's. Type is two voices. The paper's own: Latin Modern for the
- * headings and Computer Modern for the problems, which are one design cut for
- * two sizes and the faces contest papers are printed in. And the page's: Geist,
- * for everything said about them, citations included.
+ * Everything here is scoped to .lx and reads its colours, type, space and
+ * motion from the .lx block in the project's tokens.css; no raw colour or font
+ * name appears below. The page is laid out for the narrowest window first and
+ * opens up at 23rem, 40rem and 60rem; the plans alone wait until 68rem for
+ * their full padding.
  *
- * Styles are written for a phone first; wider screens add to them.
+ * Three surfaces: paper (the page), a shaded paper (the plans), and slate, the
+ * dark surface the instrument, the archive and the closing line sit on. A
+ * stretch of slate re-points the paper tokens at their slate counterparts, so
+ * every part works on either surface without a second set of rules.
  */
 
-@font-face {
-  font-family: 'LM Roman 17';
-  src: url('../assets/fonts/latin-modern/lmroman17-regular.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
+/* ------------------------------------------------------------------ ground */
 
-/* A fallback cut to the same width, so the headline does not jump when the face arrives. */
-@font-face {
-  font-family: 'LM Roman 17 Fallback';
-  src: local('Georgia'), local('Times New Roman');
-  size-adjust: 93%;
-  ascent-override: 96%;
-  descent-override: 26%;
-  line-gap-override: 0%;
-}
-
-html.lp-root,
-html.lp-root body,
-html.lp-root #root {
-  background-color: var(--lp-night);
-}
-
-html.lp-root,
-html.lp-root body {
+html.lx-root,
+html.lx-root body {
   overflow-x: clip;
 }
 
-/* The tokens are the document's while the landing page is on screen, so the ground behind it can use them too. */
-html.lp-root,
-.lp {
-  /* The room. */
-  --lp-night: oklch(15.5% 0.022 248);
-  --lp-night-2: oklch(19.5% 0.026 246);
-  --lp-night-3: oklch(25% 0.03 244);
-  --lp-rule: oklch(34% 0.03 242);
-  --lp-mist: oklch(74% 0.022 240);
-  --lp-chalk: oklch(93.5% 0.012 85);
-  /* Paper, and what is put on it. */
-  --lp-paper: oklch(95.5% 0.016 86);
-  --lp-paper-2: oklch(91.5% 0.02 84);
-  --lp-paper-rule: oklch(80% 0.024 82);
-  --lp-ink: oklch(22% 0.022 252);
-  --lp-ink-2: oklch(40% 0.02 250);
-  --lp-graphite: oklch(37% 0.012 255);
-  --lp-red: oklch(52% 0.17 28);
-  /* The lamp. */
-  --lp-lamp: oklch(81% 0.115 78);
-  --lp-lamp-deep: oklch(58% 0.115 68);
-  --lp-focus: oklch(84% 0.14 82);
-  --lp-shadow: oklch(8% 0.02 250);
-
-  --lp-font-display: 'LM Roman 17', 'LM Roman 17 Fallback', 'Latin Modern Roman', Georgia, serif;
-  --lp-font-problem: 'KaTeX_Main', 'LM Roman 17', 'Times New Roman', serif;
-  --lp-font-ui: 'Geist', ui-sans-serif, system-ui, sans-serif;
-
-  --lp-text-display: clamp(1.9rem, min(9.4vw, 5.8svh), 3.6rem);
-  --lp-text-h2: clamp(2.05rem, 3.1vw + 1.1rem, 3.5rem);
-  --lp-text-h3: clamp(1.45rem, 1.2vw + 1.1rem, 1.9rem);
-  --lp-text-xl: 1.3125rem;
-  --lp-text-lg: 1.1875rem;
-  --lp-text-base: 1rem;
-  --lp-text-ui: 0.9375rem;
-  --lp-text-sm: 0.8125rem;
-  --lp-text-xs: 0.75rem;
-
-  --lp-space-2xs: 0.25rem;
-  --lp-space-xs: 0.5rem;
-  --lp-space-sm: 0.75rem;
-  --lp-space-md: 1rem;
-  --lp-space-lg: 1.5rem;
-  --lp-space-xl: 2.5rem;
-  --lp-space-2xl: 4rem;
-  --lp-space-3xl: 6rem;
-  --lp-space-4xl: 9rem;
-  --lp-gutter: clamp(1.125rem, 4.6vw, 4.5rem);
-
-  --lp-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --lp-ease-in: cubic-bezier(0.7, 0, 0.84, 0);
-  --lp-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --lp-dur-micro: 120ms;
-  --lp-dur-short: 220ms;
-  --lp-dur-long: 420ms;
-
-  --lp-z-raised: 10;
-  --lp-z-sticky: 200;
-  --lp-z-modal: 400;
+/* A link to a section stops below the floating navigation, not under it. */
+html.lx-root {
+  scroll-padding-top: 5.5rem;
 }
 
-.lp {
+.lx {
   position: relative;
-  background: var(--lp-night);
-  color: var(--lp-chalk);
-  font-family: var(--lp-font-ui);
-  font-size: var(--lp-text-base);
+  min-block-size: 100dvh;
+  background: var(--color-paper);
+  color: var(--color-body);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
   line-height: 1.55;
-  overflow-x: clip;
-  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
-.lp :focus-visible {
-  outline: 2px solid var(--lp-focus);
-  outline-offset: 3px;
+.lx ::selection {
+  background: var(--color-accent-soft);
+  color: var(--color-ink);
 }
 
-.lp ::selection {
-  background: var(--lp-lamp);
-  color: var(--lp-ink);
+.lx-stage-panel,
+.lx-archive,
+.lx-foot-close {
+  --color-paper: var(--color-slate);
+  --color-paper-raised: var(--color-slate-raised);
+  --color-paper-shade: var(--color-slate-shade);
+  --color-ink: var(--color-slate-ink);
+  --color-body: var(--color-slate-body);
+  --color-muted: var(--color-slate-muted);
+  --color-rule: var(--color-slate-rule);
+  --color-rule-strong: var(--color-slate-rule-strong);
+  --color-accent: var(--color-slate-accent);
+  --color-accent-soft: var(--color-slate-accent-soft);
+  --color-signal: var(--color-slate-signal);
+  --color-focus: var(--color-slate-focus);
+  background: var(--color-paper);
+  color: var(--color-body);
+  box-shadow: inset 0 0 0 var(--rule-hair) var(--color-rule);
 }
 
-.lp-defs {
-  position: absolute;
-}
-
-.lp-wrap {
-  width: min(100% - 2 * var(--lp-gutter), 80rem);
+.lx-wrap {
+  inline-size: min(100% - 2 * var(--space-gutter), 75rem);
   margin-inline: auto;
 }
 
-.lp-skip {
-  position: fixed;
-  left: var(--lp-gutter);
-  top: var(--lp-space-sm);
-  z-index: var(--lp-z-modal);
-  padding: var(--lp-space-xs) var(--lp-space-md);
-  background: var(--lp-paper);
-  color: var(--lp-ink);
+.lx-sr {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
   white-space: nowrap;
-  transform: translateY(-220%);
 }
 
-.lp-skip:focus-visible {
-  transform: none;
-}
-
-.lp-hold {
-  height: 120vh;
-  height: 120svh;
-}
-
-/* ---------------------------------------------------------------------------
- * Type
- * ------------------------------------------------------------------------- */
-
-.lp-h2 {
-  margin: 0;
-  min-width: 0;
-  font-family: var(--lp-font-display);
-  font-size: var(--lp-text-h2);
-  font-weight: 400;
-  font-style: normal;
-  font-variant-numeric: normal;
-  font-feature-settings: normal;
-  line-height: 1.07;
-  letter-spacing: -0.012em;
-  text-wrap: balance;
-  overflow-wrap: anywhere;
-}
-
-.lp-lede {
-  margin: 0;
-  max-width: 34rem;
-  color: var(--lp-mist);
-  font-size: var(--lp-text-lg);
-  line-height: 1.5;
-  text-wrap: pretty;
-}
-
-.lp-head {
-  display: grid;
-  gap: var(--lp-space-lg);
-  max-width: 44rem;
-}
-
-.lp-cite {
-  margin: 0;
-  color: var(--lp-lamp);
-  font-size: var(--lp-text-sm);
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.01em;
-}
-
-.lp-tabular {
+.lx-num {
   font-variant-numeric: tabular-nums;
 }
 
-.lp-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--lp-space-md) var(--lp-space-lg);
+/* A counted figure: the value holds the space, and the running count is laid over it. */
+.lx-count {
+  position: relative;
+  display: inline-block;
 }
 
-.lp-arrow {
+.lx-count-space {
+  visibility: hidden;
+}
+
+.lx-count-now {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  white-space: nowrap;
+}
+
+.lx-icon {
   flex: none;
 }
 
-/* A word a heading leans on: upright, with a pencil stroke under it. */
-.lp-under {
-  position: relative;
+/* The ring appears at once and is never animated. */
+.lx :focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.lx main:focus-visible {
+  outline: none;
+}
+
+.lx-skip {
+  position: fixed;
+  inset-block-start: var(--space-3);
+  inset-inline-start: var(--space-3);
+  z-index: var(--layer-skip);
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-pill);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-size: var(--text-small);
+  font-weight: 550;
   white-space: nowrap;
+  transform: translateY(-300%);
 }
 
-.lp-under-stroke {
-  position: absolute;
-  left: -1%;
-  bottom: -0.1em;
-  width: 100%;
-  height: 0.16em;
-  overflow: visible;
-  color: var(--lp-lamp);
+.lx-skip:focus-visible {
+  transform: none;
 }
 
-/* ---------------------------------------------------------------------------
- * Things to press
- * ------------------------------------------------------------------------- */
+/* -------------------------------------------------------------------- type */
 
-.lp-btn {
+.lx-display,
+.lx-h2,
+.lx-h3,
+.lx-foot-line {
+  font-family: var(--font-display);
+  font-style: normal;
+  color: var(--color-ink);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  min-inline-size: 0;
+}
+
+/* The smaller headings share the last of those: a long word breaks rather than push its box wider. */
+.lx-pane-title,
+.lx-step-title,
+.lx-row-title,
+.lx-plan-name {
+  overflow-wrap: anywhere;
+  min-inline-size: 0;
+}
+
+.lx-display {
+  font-size: var(--text-display);
+  font-weight: 560;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+.lx-h2 {
+  font-size: var(--text-heading);
+  font-weight: 560;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+
+.lx-h3 {
+  font-size: var(--text-title);
+  font-weight: 580;
+  line-height: 1.12;
+  letter-spacing: -0.028em;
+}
+
+.lx-lede {
+  max-inline-size: 34em;
+  font-size: var(--text-lede);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.lx-fine {
+  max-inline-size: 32em;
+  font-size: var(--text-small);
+  color: var(--color-muted);
+  text-wrap: pretty;
+}
+
+.lx-head {
+  display: grid;
+  gap: var(--space-5);
+  max-inline-size: 46rem;
+}
+
+/* ---------------------------------------------------------------- controls */
+
+.lx-btn {
+  --btn-ground: transparent;
+  --btn-ink: var(--color-ink);
+  --btn-rule: transparent;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  min-height: 3rem;
-  padding: 0 1.25rem;
-  border: 0;
-  border-radius: 3px;
-  font-family: var(--lp-font-ui);
-  font-size: var(--lp-text-ui);
+  gap: var(--space-3);
+  min-block-size: 3rem;
+  padding-inline: var(--space-5);
+  border: var(--rule-hair) solid var(--btn-rule);
+  border-radius: var(--radius-pill);
+  background: var(--btn-ground);
+  color: var(--btn-ink);
+  font-size: 0.9375rem;
   font-weight: 550;
   line-height: 1;
-  text-decoration: none;
+  letter-spacing: -0.01em;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color var(--lp-dur-micro) var(--lp-ease-out), transform var(--lp-dur-micro) var(--lp-ease-out);
+  transition:
+    background-color var(--dur-short) var(--ease-out),
+    border-color var(--dur-short) var(--ease-out),
+    transform var(--dur-quick) var(--ease-out);
 }
 
-.lp-btn-paper {
-  background: var(--lp-paper);
-  color: var(--lp-ink);
+.lx-btn:has(.lx-btn-tip) {
+  padding-inline-end: var(--space-2);
 }
 
-.lp-btn-ink {
-  background: var(--lp-ink);
-  color: var(--lp-paper);
+.lx-btn:active {
+  transform: scale(0.98);
 }
 
-.lp-btn-small {
-  min-height: 2.75rem;
-  padding: 0 1rem;
+.lx-btn-ink {
+  --btn-ground: var(--color-ink);
+  --btn-ink: var(--color-paper);
 }
 
-.lp-btn:active {
-  transform: translateY(1px);
+.lx-btn-line {
+  --btn-rule: var(--color-rule-strong);
 }
 
-.lp-btn:disabled,
-.lp-btn[aria-disabled='true'] {
-  opacity: 0.42;
+.lx-btn-small {
+  min-block-size: 2.25rem;
+  padding-inline: var(--space-4);
+  font-size: var(--text-small);
+}
+
+.lx-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.lx-btn:disabled:active {
+  transform: none;
+}
+
+/* The arrow at the end of a button, in a disc of its own. */
+.lx-btn-tip {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: var(--radius-round);
+  background: color-mix(in oklch, currentColor 15%, transparent);
+}
+
+.lx-btn-tip .lx-icon {
+  transition: transform var(--dur-short) var(--ease-out);
+}
+
+.lx-btn[aria-busy='true'] .lx-btn-tip .lx-icon {
+  animation: lx-beat var(--dur-beat) var(--ease-in-out) infinite alternate;
+}
+
+.lx-link {
+  display: inline-block;
+  color: var(--color-ink);
+  font-weight: 520;
+  text-decoration: underline;
+  text-decoration-color: var(--color-rule-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.14em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: text-decoration-color var(--dur-short) var(--ease-out);
+}
+
+.lx-quiet {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: 2.25rem;
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-pill);
+  color: var(--color-body);
+  font-size: var(--text-small);
+  font-weight: 520;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-short) var(--ease-out),
+    color var(--dur-short) var(--ease-out);
+}
+
+.lx-link:active {
+  text-decoration-color: currentColor;
+}
+
+.lx-quiet:active {
+  background: color-mix(in oklch, var(--color-ink) 14%, transparent);
+}
+
+/* A choice between a few things, as one pill: the billing period, the theme. */
+.lx-cycle,
+.lx-theme {
+  display: inline-flex;
+  gap: var(--space-half);
+  min-inline-size: 0;
+  padding: var(--space-1);
+  border: var(--rule-hair) solid var(--color-rule-strong);
+  border-radius: var(--radius-pill);
+  background: var(--color-paper-raised);
+}
+
+.lx-cycle-option,
+.lx-theme-option {
+  position: relative;
+  display: inline-flex;
+  cursor: pointer;
+}
+
+/* The radio itself lies over its label, unseen, so nothing scrolls when it takes the focus. */
+.lx-cycle-option input,
+.lx-theme-option input {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.lx-cycle-option span,
+.lx-theme-option span {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.25rem;
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-pill);
+  color: var(--color-body);
+  font-size: var(--text-small);
+  font-weight: 520;
+  white-space: nowrap;
+  transition:
+    background-color var(--dur-short) var(--ease-out),
+    color var(--dur-short) var(--ease-out);
+}
+
+.lx-theme-option span {
+  min-block-size: 2rem;
+  padding-inline: var(--space-3);
+}
+
+.lx-cycle-option input:checked + span,
+.lx-theme-option input:checked + span {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.lx-cycle-option input:focus-visible + span,
+.lx-theme-option input:focus-visible + span {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.lx-cycle-option:active input:not(:checked) + span,
+.lx-theme-option:active input:not(:checked) + span {
+  background: color-mix(in oklch, var(--color-ink) 14%, transparent);
+  color: var(--color-ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lx-btn-ink:hover:not(:disabled) {
+    --btn-ground: color-mix(in oklch, var(--color-ink) 84%, var(--color-paper));
+  }
+
+  .lx-btn:hover:not(:disabled) .lx-btn-tip .lx-icon {
+    transform: translateX(0.125rem);
+  }
+
+  .lx-btn-line:hover:not(:disabled) {
+    --btn-ground: color-mix(in oklch, var(--color-ink) 7%, transparent);
+    --btn-rule: var(--color-ink);
+  }
+
+  .lx-link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .lx-quiet:hover {
+    background: color-mix(in oklch, var(--color-ink) 8%, transparent);
+    color: var(--color-ink);
+  }
+
+  .lx-cycle-option:hover input:not(:checked) + span,
+  .lx-theme-option:hover input:not(:checked) + span {
+    background: color-mix(in oklch, var(--color-ink) 8%, transparent);
+    color: var(--color-ink);
+  }
+}
+
+/* --------------------------------------------------------------------- nav */
+
+.lx-nav-shell {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: var(--layer-nav);
+  display: flex;
+  justify-content: center;
+  padding: max(var(--space-3), env(safe-area-inset-top)) var(--space-3) 0;
+  pointer-events: none;
+}
+
+.lx-nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-inline-size: 100%;
+  padding: var(--space-1);
+  padding-inline-start: var(--space-3);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-pill);
+  background: color-mix(in oklch, var(--color-paper-raised) 74%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  backdrop-filter: blur(18px) saturate(170%);
+  pointer-events: auto;
+  transition: border-color var(--dur-short) var(--ease-out);
+  animation: lx-drop var(--dur-reveal) var(--ease-out) 120ms both;
+}
+
+/* The pill's shadow is a layer of its own, so lifting it off the page only fades that layer in. */
+.lx-nav::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: var(--shadow-float);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-short) var(--ease-out);
+}
+
+.lx-nav-shell[data-lifted] .lx-nav {
+  border-color: var(--color-rule-strong);
+}
+
+.lx-nav-shell[data-lifted] .lx-nav::before {
+  opacity: 1;
+}
+
+.lx-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-ink);
+  font-size: 1rem;
+  font-weight: 620;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+  transition: opacity var(--dur-short) var(--ease-out);
+}
+
+.lx-brand:active {
+  opacity: 0.6;
+}
+
+.lx-mark {
+  flex: none;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  color: var(--color-accent);
+}
+
+/* Under 23rem the mark stands for the name; the link still says it to a screen reader. */
+.lx-wordmark {
+  display: none;
+}
+
+.lx-wordmark span {
+  color: var(--color-muted);
+}
+
+.lx-nav-places {
+  position: relative;
+  display: none;
+}
+
+.lx-nav-places ul {
+  display: flex;
+  gap: var(--space-half);
+}
+
+/* The marker: under the place being read, and gliding to the next. Its start edge is half its width back, so a move puts its centre on the mark. */
+.lx-nav-spot {
+  position: absolute;
+  inset-block-end: 0.125rem;
+  inset-inline-start: -0.15625rem;
+  inline-size: 0.3125rem;
+  block-size: 0.3125rem;
+  border-radius: var(--radius-round);
+  background: var(--color-signal);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform var(--dur-glide) var(--ease-in-out),
+    opacity var(--dur-short) var(--ease-out);
+}
+
+.lx-nav-spot[data-on] {
+  opacity: 1;
+}
+
+.lx-nav-ways {
+  display: flex;
+  align-items: center;
+  gap: var(--space-half);
+  margin-inline-start: auto;
+}
+
+.lx-nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.25rem;
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-pill);
+  color: var(--color-body);
+  font-size: var(--text-small);
+  font-weight: 520;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-short) var(--ease-out),
+    color var(--dur-short) var(--ease-out);
+}
+
+/* The place being read: said in ink, and the marker is under it. */
+.lx-nav-link[aria-current='true'] {
+  color: var(--color-ink);
+}
+
+.lx-nav-link:active {
+  background: color-mix(in oklch, var(--color-ink) 14%, transparent);
+  color: var(--color-ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lx-brand:hover {
+    opacity: 0.75;
+  }
+
+  .lx-nav-link:hover {
+    background: color-mix(in oklch, var(--color-ink) 8%, transparent);
+    color: var(--color-ink);
+  }
+}
+
+@media (min-width: 23rem) {
+  .lx-wordmark {
+    display: inline;
+  }
+
+  .lx-nav-ways {
+    margin-inline-start: var(--space-3);
+  }
+}
+
+@media (min-width: 60rem) {
+  .lx-nav-places {
+    display: block;
+    margin-inline: var(--space-4);
+  }
+
+  .lx-nav-ways {
+    margin-inline-start: 0;
+  }
+}
+
+/* -------------------------------------------------------------------- hero */
+
+.lx-hero {
+  padding-block-start: var(--space-hero);
+}
+
+.lx-hero-head {
+  display: grid;
+  gap: var(--space-8);
+  margin-block-end: var(--space-head);
+}
+
+.lx-hero-side {
+  display: grid;
+  gap: var(--space-6);
+  justify-items: start;
+}
+
+.lx-hero-ways {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-6);
+}
+
+/* The sentence, at poster size: it is the widest thing on the page. */
+.lx-hero-title {
+  font-size: var(--text-poster);
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+/*
+ * The page's one entrance, in the order it is read: the sentence rises a line
+ * at a time out of its own floor, the rule under "edge" draws itself with the
+ * marker riding its tip, and what stands beside the sentence and the
+ * instrument follow. Each step is a keyframe that only says where it starts,
+ * so with animation off everything is simply in place.
+ */
+.lx-line {
+  display: block;
+  animation: lx-line var(--dur-line) var(--ease-out) both;
+}
+
+.lx-line + .lx-line {
+  animation-delay: 90ms;
+}
+
+.lx-hero-side {
+  animation: lx-rise var(--dur-reveal) var(--ease-out) 260ms both;
+}
+
+.lx-stage {
+  animation: lx-rise var(--dur-line) var(--ease-out) 380ms both;
+}
+
+/*
+ * A word standing on a rule, with the marker at the rule's end: the page's
+ * one amber device. The rule grows from its start and the marker's carrier, as
+ * wide as the word, slides in step with it, so the marker stays on the tip.
+ */
+.lx-under {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+}
+
+.lx-under-rule,
+.lx-under-carrier {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0.07em;
+  block-size: max(0.1875rem, 0.05em);
+}
+
+.lx-under-rule {
+  z-index: -1;
+  border-radius: var(--radius-pill);
+  background: var(--color-signal);
+  transform-origin: 0 50%;
+  animation: lx-draw var(--dur-rule) var(--ease-out) var(--under-wait, 620ms) both;
+}
+
+.lx-under-carrier {
+  animation: lx-ride var(--dur-rule) var(--ease-out) var(--under-wait, 620ms) both;
+}
+
+.lx-under-dot {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: 0;
+  inline-size: max(0.625rem, 0.19em);
+  block-size: max(0.625rem, 0.19em);
+  border-radius: var(--radius-round);
+  background: var(--color-signal);
+  box-shadow:
+    0 0 0 max(2px, 0.03em) var(--color-paper),
+    0 0 0 max(0.3125rem, 0.085em) color-mix(in oklch, var(--color-signal) 24%, transparent);
+  transform: translate(50%, -50%);
+}
+
+/* One ring leaves the marker as it arrives, and is gone. */
+.lx-under-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 1.5px var(--color-signal);
+  opacity: 0;
+  animation: lx-ping 900ms var(--ease-out) calc(var(--under-wait, 620ms) + var(--dur-rule) - 140ms) forwards;
+}
+
+@media (min-width: 60rem) {
+  .lx-hero-head {
+    gap: var(--space-10);
+  }
+
+  /* Under the sentence: what it means on the left, the way in on the right. */
+  .lx-hero-side {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    column-gap: var(--space-16);
+    row-gap: var(--space-3);
+  }
+
+  .lx-hero-side .lx-lede {
+    grid-row: 1 / span 2;
+  }
+
+  .lx-hero-ways,
+  .lx-hero-side .lx-fine {
+    grid-column: 2;
+  }
+}
+
+/* ------------------------------------------------------------------- stage */
+
+.lx-stage {
+  display: grid;
+  gap: var(--space-inset);
+  padding: var(--space-inset);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-slab);
+  background: var(--color-paper-raised);
+  box-shadow: var(--shadow-card);
+}
+
+.lx-stage-pane {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-inline-size: 0;
+  padding: var(--space-pane);
+}
+
+.lx-pane-title {
+  font-size: var(--text-title);
+  font-weight: 580;
+  line-height: 1.12;
+  letter-spacing: -0.028em;
+  color: var(--color-ink);
+  outline-offset: 6px;
+}
+
+.lx-pane-text {
+  max-inline-size: 34em;
+  text-wrap: pretty;
+}
+
+.lx-pane-text strong {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.lx-pane-ways {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.lx-pane-ways-quiet {
+  margin-inline-start: calc(var(--space-3) * -1);
+}
+
+/* The problem on the table (which one, never the problem itself), or where the run ended. */
+.lx-pick {
+  display: grid;
+  gap: var(--space-1);
+  padding-block: var(--space-4);
+  border-block: var(--rule-hair) solid var(--color-rule);
+  animation: lx-fade var(--dur-short) var(--ease-out) both;
+}
+
+.lx-pick-label {
+  font-size: var(--text-micro);
+  color: var(--color-muted);
+}
+
+.lx-pick-cite {
+  color: var(--color-ink);
+  font-size: 1.0625rem;
+  font-weight: 580;
+  letter-spacing: -0.018em;
+}
+
+.lx-pick-facts {
+  display: grid;
+  gap: var(--space-2);
+  margin-block-start: var(--space-3);
+}
+
+.lx-pick-facts > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.lx-pick-facts dt {
+  font-size: var(--text-small);
+  color: var(--color-muted);
+}
+
+.lx-pick-facts dd {
+  color: var(--color-ink);
+  font-size: 0.9375rem;
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.lx-answers {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.lx-answer {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-block-size: 3.25rem;
+  padding-inline: var(--space-3);
+  border: var(--rule-hair) solid var(--color-rule-strong);
+  border-radius: var(--radius-control);
+  background: var(--color-paper-raised);
+  color: var(--color-ink);
+  font-size: 0.9375rem;
+  font-weight: 550;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-short) var(--ease-out),
+    border-color var(--dur-short) var(--ease-out),
+    transform var(--dur-quick) var(--ease-out);
+}
+
+.lx-answer .lx-icon {
+  color: var(--color-muted);
+}
+
+.lx-answer[data-went='right'] .lx-icon {
+  color: var(--color-accent);
+}
+
+.lx-answer:active {
+  transform: scale(0.98);
+}
+
+.lx-answer:disabled {
+  opacity: 0.5;
   cursor: not-allowed;
   transform: none;
 }
 
-.lp-btn[aria-busy='true'] {
-  opacity: 0.7;
-  cursor: progress;
+@media (hover: hover) and (pointer: fine) {
+  .lx-answer:hover:not(:disabled) {
+    border-color: var(--color-ink);
+    background: var(--color-paper);
+  }
 }
 
-.lp-link,
-.lp-text-btn {
+/* The latest answers, newest first. Always four rows tall, so nothing above it moves. */
+.lx-log {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  column-gap: var(--space-3);
+  margin-block-start: auto;
+  padding-block-start: var(--space-3);
+  border-block-start: var(--rule-hair) solid var(--color-rule);
+  font-size: var(--text-small);
+  color: var(--color-muted);
+}
+
+.lx-log li {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  align-items: center;
+  block-size: 1.875rem;
+  white-space: nowrap;
+}
+
+.lx-log li:not([data-empty]):first-child {
+  animation: lx-drop var(--dur-short) var(--ease-out) both;
+}
+
+.lx-log-n {
+  font-family: var(--font-figure);
+  font-size: var(--text-micro);
+}
+
+.lx-log-area {
+  overflow: hidden;
+  color: var(--color-ink);
+  text-overflow: ellipsis;
+}
+
+.lx-log-went {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--lp-chalk);
-  font-family: var(--lp-font-ui);
-  font-size: var(--lp-text-ui);
-  font-weight: 500;
-  line-height: 1.3;
-  /* A finger tall, though the words are not. */
-  min-height: 2.75rem;
-  white-space: nowrap;
-  text-decoration: underline;
-  text-decoration-color: var(--lp-lamp);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.3em;
-  cursor: pointer;
+  gap: var(--space-1);
 }
 
-.lp-link-ink,
-.lp-text-btn {
-  color: var(--lp-ink);
-  text-decoration-color: var(--lp-ink-2);
+.lx-log-went[data-went='right'] {
+  color: var(--color-ink);
 }
 
-.lp-text-btn {
-  color: var(--lp-ink-2);
-  font-weight: 450;
+/* The level after that answer: left out where the pane is narrow. */
+.lx-log-level {
+  display: none;
+  min-inline-size: 6.25rem;
+  text-align: end;
 }
 
-.lp-link:active,
-.lp-text-btn:active,
-.lp-nav-link:active,
-.lp-brand:active,
-.lp-strip-item:active,
-.lp-cycle button:active,
-.lp-contents-list a:active,
-.lp-foot-links a:active,
-.lp-foot-links button:active,
-.lp-use:active .lp-use-action {
-  transform: translateY(1px);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .lp-btn-paper:hover:not(:disabled) {
-    background: var(--lp-chalk);
-  }
-
-  .lp-btn-ink:hover:not(:disabled) {
-    background: var(--lp-ink-2);
-  }
-
-  .lp-btn:active:not(:disabled) {
-    transform: translateY(1px);
-  }
-
-  .lp-link:hover {
-    text-decoration-thickness: 2px;
-  }
-
-  .lp-text-btn:hover {
-    color: var(--lp-ink);
+@container (min-width: 17rem) {
+  .lx-answers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-/* A range the reader drags: a hairline and a paper knob. */
-.lp input[type='range'] {
-  appearance: none;
-  width: 100%;
-  height: 2.75rem;
-  margin: 0;
-  background: transparent;
-  cursor: pointer;
+@container (min-width: 21rem) {
+  .lx-log {
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+  }
+
+  .lx-log-level {
+    display: inline;
+  }
 }
 
-.lp input[type='range']::-webkit-slider-runnable-track {
-  height: 2px;
-  background: var(--lp-rule);
-}
-
-.lp input[type='range']::-moz-range-track {
-  height: 2px;
-  background: var(--lp-rule);
-}
-
-.lp input[type='range']::-webkit-slider-thumb {
-  appearance: none;
-  width: 1.25rem;
-  height: 1.25rem;
-  /* Centred on the hairline it rides: half the line's two pixels, less half the knob. */
-  margin-top: calc((2px - 1.25rem) / 2);
-  border: 2px solid var(--lp-night);
-  border-radius: 50%;
-  background: var(--lp-lamp);
-}
-
-.lp input[type='range']::-moz-range-thumb {
-  width: 1rem;
-  height: 1rem;
-  border: 2px solid var(--lp-night);
-  border-radius: 50%;
-  background: var(--lp-lamp);
-}
-
-.lp input[type='range']:active::-webkit-slider-thumb {
-  background: var(--lp-chalk);
-}
-
-/* ---------------------------------------------------------------------------
- * Navigation
- * ------------------------------------------------------------------------- */
-
-.lp-nav {
-  position: fixed;
-  inset: 0 0 auto 0;
-  z-index: var(--lp-z-sticky);
+/* The ladder's panel. Nothing in it takes the focus, so on a narrow window it can stand first. */
+.lx-stage-panel {
+  order: -1;
   display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-inline-size: 0;
+  padding: var(--space-panel);
+  border-radius: calc(var(--radius-slab) - var(--space-inset));
+  /* The marker's carrier is as tall as the ladder and travels past its foot. */
+  overflow: clip;
+}
+
+.lx-panel-head {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--lp-space-md);
-  padding: 0.75rem var(--lp-gutter);
-  transition: transform var(--lp-dur-long) var(--lp-ease-out);
+  gap: var(--space-1) var(--space-4);
+  font-size: var(--text-small);
+  color: var(--color-muted);
 }
 
-/* The shade that keeps the corners readable once there is a page under them. */
-.lp-nav::before {
+.lx-panel-who {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-ink);
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.lx-panel-who::before {
   content: '';
-  position: absolute;
-  inset: 0 0 -1.75rem 0;
-  z-index: -1;
-  background: linear-gradient(to bottom, color-mix(in oklch, var(--lp-night) 92%, transparent), color-mix(in oklch, var(--lp-night) 0%, transparent));
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity var(--lp-dur-short) var(--lp-ease-out);
+  inline-size: 0.4375rem;
+  block-size: 0.4375rem;
+  border-radius: var(--radius-round);
+  background: var(--color-muted);
 }
 
-.lp-nav[data-moved]::before {
+.lx-panel-who[data-live]::before {
+  background: var(--color-signal);
+  animation: lx-beat var(--dur-beat) var(--ease-in-out) infinite alternate;
+}
+
+.lx-panel-count {
+  white-space: nowrap;
+}
+
+.lx-panel-count b,
+.lx-tally b {
+  color: var(--color-ink);
+  font-weight: 560;
+}
+
+.lx-panel-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+  min-block-size: 1.5rem;
+}
+
+/* One mark an answer: filled for right, hollow for wrong. */
+.lx-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  min-block-size: 0.875rem;
+}
+
+.lx-strip span {
+  inline-size: 0.5rem;
+  block-size: 0.875rem;
+  border-radius: 0.125rem;
+  background: var(--color-accent);
+  animation: lx-pop var(--dur-short) var(--ease-out) both;
+}
+
+.lx-strip span[data-went='wrong'] {
+  background: none;
+  box-shadow: inset 0 0 0 1.5px var(--color-muted);
+}
+
+.lx-tally {
+  font-size: var(--text-small);
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+@media (min-width: 60rem) {
+  /* Tall enough for the fullest state of the pane, so the ladder beside it never changes size as the words change. */
+  .lx-stage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    min-block-size: 41rem;
+  }
+
+  .lx-stage-panel {
+    order: 0;
+  }
+}
+
+/* ------------------------------------------------------------------ ladder */
+
+/*
+ * Four levels of one height, top first, with a rail down their side. The
+ * marker on the rail is where the placement puts the learner, the glow around
+ * it is how far off that may be, and the lit level is the one it names. All
+ * three are single elements moved by transforms.
+ */
+.lx-ladder {
+  position: relative;
+  flex: 1 1 auto;
+  display: grid;
+  min-block-size: 15.5rem;
+}
+
+.lx-rungs {
+  display: grid;
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+}
+
+.lx-rung {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: center;
+  align-items: center;
+  column-gap: var(--space-3);
+  padding-block: var(--space-2);
+  padding-inline: 3.25rem var(--space-4);
+  border-block-start: var(--rule-hair) solid var(--color-rule);
+}
+
+.lx-rung:last-child {
+  border-block-end: var(--rule-hair) solid var(--color-rule);
+}
+
+.lx-rung-name {
+  grid-column: 1;
+  color: var(--color-body);
+  font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
+  font-weight: 560;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  transition: color var(--dur-short) var(--ease-out);
+}
+
+.lx-rung[data-on] .lx-rung-name {
+  color: var(--color-ink);
+}
+
+.lx-rung-what {
+  grid-column: 1;
+  font-size: var(--text-small);
+  line-height: 1.35;
+  color: var(--color-muted);
+}
+
+/* How sure, said beside the level it is sure of. */
+.lx-rung-sure {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  color: var(--color-body);
+  font-size: var(--text-small);
+  white-space: nowrap;
+  animation: lx-fade var(--dur-short) var(--ease-out) both;
+}
+
+.lx-rung-sure b {
+  padding-inline-end: var(--space-half);
+  color: var(--color-ink);
+  font-size: clamp(1.375rem, 1.1rem + 1.2vw, 2rem);
+  font-weight: 560;
+  letter-spacing: -0.04em;
+}
+
+/* The lit level: one block, a quarter of the ladder tall, slid to the level named. */
+.lx-ladder-on {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 25%;
+  border-radius: var(--radius-control);
+  background: color-mix(in oklch, var(--color-ink) 8%, transparent);
+  opacity: 0;
+  transition:
+    transform var(--dur-reveal) var(--ease-out),
+    opacity var(--dur-short) var(--ease-out);
+}
+
+.lx-ladder-on[data-known] {
   opacity: 1;
 }
 
-.lp-nav[data-hidden] {
-  transform: translateY(-130%);
-  transition-timing-function: var(--lp-ease-in);
-  transition-duration: 300ms;
+.lx-rail {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: var(--space-4);
+  inline-size: 1.5rem;
+  pointer-events: none;
 }
 
-.lp-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 2.75rem;
-  color: var(--lp-chalk);
-  text-decoration: none;
-  white-space: nowrap;
+.lx-rail::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(50% - 1px);
+  inline-size: 2px;
+  border-radius: 1px;
+  background: var(--color-rule-strong);
 }
 
-.lp-mark {
-  width: 1.6rem;
-  height: 1.6rem;
-  color: var(--lp-lamp);
+/* How far off the marker may be: as tall as the rail, then scaled down to the doubt and moved to it. */
+.lx-rail-doubt {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(50% - 0.3125rem);
+  inline-size: 0.625rem;
+  background: linear-gradient(to bottom, transparent, var(--color-accent) 28%, var(--color-accent) 72%, transparent);
+  opacity: 0.6;
+  transform-origin: 50% 0;
+  transition: transform var(--dur-reveal) var(--ease-out);
 }
 
-.lp-brand-word {
-  font-size: var(--lp-text-base);
-  font-weight: 600;
-  letter-spacing: -0.02em;
+.lx-rail-carrier {
+  position: absolute;
+  inset: 0;
+  transition: transform var(--dur-reveal) var(--ease-out);
 }
 
-.lp-brand-word span {
-  color: var(--lp-mist);
-  font-weight: 400;
+.lx-rail-dot {
+  position: absolute;
+  inset-block-start: -0.4375rem;
+  inset-inline-start: calc(50% - 0.4375rem);
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+  border-radius: var(--radius-round);
+  background: var(--color-signal);
+  box-shadow:
+    0 0 0 3px var(--color-paper),
+    0 0 0 0.5rem color-mix(in oklch, var(--color-signal) 26%, transparent);
 }
 
-.lp-nav-actions {
-  display: flex;
-  align-items: center;
-  gap: var(--lp-space-xs);
+@media (min-width: 60rem) {
+  .lx-rung {
+    padding-inline: 3.75rem var(--space-5);
+  }
+
+  .lx-rail {
+    inset-inline-start: var(--space-5);
+  }
 }
 
-.lp-nav-link {
-  min-height: 2.75rem;
-  padding: 0 0.5rem;
-  border: 0;
-  background: none;
-  color: var(--lp-chalk);
-  font-family: var(--lp-font-ui);
-  font-size: var(--lp-text-ui);
-  font-weight: 500;
-  white-space: nowrap;
-  cursor: pointer;
+/* ---------------------------------------------------------------- sections */
+
+.lx-section {
+  padding-block: var(--space-section);
+}
+
+.lx-archive,
+.lx-plans {
+  margin-inline: var(--space-inset);
+  border-radius: var(--radius-slab);
 }
 
 /*
- * On a phone there is room for two of the three. The first screen already has its own way to begin,
- * so the corner keeps the way back in, for someone who has an account, and the contents.
+ * A slab of the page (the archive, the plans, the closing line) settles into
+ * its full size as it comes on screen, once. Nothing in it is hidden while it
+ * waits: it is only a little smaller and a little lower.
  */
-@media (max-width: 29.99rem) {
-  .lp-nav-actions > .lp-btn {
-    display: none;
-  }
+.lx-slab {
+  transition: transform var(--dur-line) var(--ease-out);
 }
 
-.lp-nav-contents {
-  text-decoration: underline;
-  text-decoration-color: var(--lp-lamp);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.3em;
+.lx-slab:not([data-seen]) {
+  transform: translateY(1.75rem) scale(0.955);
 }
 
-.lp-contents {
-  position: fixed;
-  inset: 0;
-  z-index: var(--lp-z-modal);
-  background: var(--lp-night);
-  overflow-y: auto;
-  overscroll-behavior: contain;
+/* A section's heading rises out of its floor the first time it is read, as the headline's lines do. */
+.lx-unveil {
+  animation: lx-unveil var(--dur-line) var(--ease-out) both paused;
 }
 
-.lp-contents-inner {
+.lx-unveil[data-seen] {
+  animation-play-state: running;
+}
+
+/* --------------------------------------------------------------------- how */
+
+.lx-how-grid {
   display: grid;
-  gap: var(--lp-space-xl);
-  width: min(100% - 2 * var(--lp-gutter), 62rem);
-  margin-inline: auto;
-  padding-block: 5.5rem var(--lp-space-2xl);
+  gap: var(--space-flow);
 }
 
-.lp-contents-close {
+/* Three steps, a row each: the number, what you do, what happens. */
+.lx-steps {
+  position: relative;
+  border-block-start: var(--rule-hair) solid var(--color-rule-strong);
+}
+
+/*
+ * The marker, at the size of a number: it stands behind the number of the step
+ * that is across the middle of the window, and glides to the next as the page
+ * is read. One element, placed by a transform from the corner of the list.
+ */
+.lx-step-disc {
   position: absolute;
-  top: 0.75rem;
-  right: var(--lp-gutter);
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  pointer-events: none;
 }
 
-.lp-contents-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--lp-rule);
-}
-
-.lp-contents-list a {
-  display: grid;
-  gap: 0.125rem;
-  padding-block: 0.75rem;
-  border-bottom: 1px solid var(--lp-rule);
-  color: var(--lp-chalk);
-  text-decoration: none;
-}
-
-.lp-contents-label {
-  font-family: var(--lp-font-display);
-  font-size: var(--lp-text-h3);
-  line-height: 1.12;
-  white-space: nowrap;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .lp-nav-link:hover {
-    color: var(--lp-lamp);
-  }
-
-  .lp-contents-list a:hover .lp-contents-label {
-    color: var(--lp-lamp);
-  }
-}
-
-/* ---------------------------------------------------------------------------
- * The opening: the desk at night
- * ------------------------------------------------------------------------- */
-
-.lp-hero {
-  position: relative;
-  height: 270vh;
-  height: 270svh;
-  background: var(--lp-night);
-}
-
-.lp-hero-stage {
-  position: sticky;
-  top: 0;
-  display: grid;
-  /* One cell. The picture fills the screen, and the words are laid over the foot of it. */
-  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-  height: 100vh;
-  height: 100svh;
-  overflow: hidden;
-}
-
-.lp-hero[data-still] {
-  height: auto;
-}
-
-.lp-hero[data-still] .lp-hero-stage {
-  position: relative;
-  height: auto;
-  min-height: 100vh;
-  min-height: 100svh;
-}
-
-/* The picture fills its window the way a photograph fills a frame: scaled to cover, centred, cropped. */
-.lp-film {
-  position: relative;
-  grid-area: 1 / 1;
-  overflow: hidden;
-  container-type: size;
-  background: var(--lp-night);
-}
-
-.lp-film-box {
-  --ratio: 1.6;
+.lx-step-disc span {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  /* The window is the screen, so a browser that cannot measure the window itself measures the screen. */
-  width: max(100vw, calc(100vh * var(--ratio)));
-  width: max(100vw, calc(100svh * var(--ratio)));
-  width: max(100cqw, calc(100cqh * var(--ratio)));
-  transform: translate(-50%, -50%);
+  inset-block-start: -1.125rem;
+  inset-inline-start: -1.125rem;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  transition: transform var(--dur-glide) var(--ease-in-out);
 }
 
-.lp-hero[data-shot='hero_tall'] .lp-film-box {
-  --ratio: 0.5625;
-}
-
-.lp-film-poster,
-.lp-film-frames {
+.lx-step-disc span::before {
+  content: '';
   position: absolute;
   inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.lp-film-frames {
+  border-radius: var(--radius-round);
+  background: var(--color-signal);
   opacity: 0;
-  transition: opacity 300ms linear;
+  transform: scale(0.6);
+  transition:
+    opacity var(--dur-short) var(--ease-out),
+    transform var(--dur-short) var(--ease-out);
 }
 
-.lp-film-frames[data-ready] {
+.lx-step-disc span[data-on]::before {
   opacity: 1;
+  transform: none;
 }
 
-/* The box the citations ride in: the same window as the picture's, over the words, and transparent to the pointer. */
-.lp-film-over {
-  z-index: 3;
-  background: none;
-  pointer-events: none;
+.lx-step {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--space-2) var(--space-4);
+  padding-block: var(--space-6);
+  border-block-end: var(--rule-hair) solid var(--color-rule);
 }
 
-.lp-film-over .lp-tags[data-live] .lp-tag-point {
-  pointer-events: auto;
-}
-
-/* Film grain: it takes the bands out of a dark gradient, and the print off a render. */
-.lp-film:not(.lp-film-over)::after,
-.lp-morning-picture::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.85 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  mix-blend-mode: overlay;
-  opacity: 0.2;
-  pointer-events: none;
-}
-
-.lp-hero-copy,
-.lp-hero-close {
-  grid-area: 1 / 1;
-  z-index: 2;
-  align-self: end;
-}
-
-.lp-hero-copy {
+.lx-step-n {
   position: relative;
-  padding: 0 var(--lp-gutter) clamp(1.25rem, 4svh, 2.5rem);
+  justify-self: start;
+  min-inline-size: 1ch;
+  color: var(--color-accent);
+  font-size: var(--text-title);
+  font-weight: 580;
+  line-height: 1.15;
+  letter-spacing: -0.028em;
+  text-align: center;
+  transition: color var(--dur-short) var(--ease-out);
 }
 
-/* The dark the words are read against. It belongs to them, so it lifts off the picture when they do. */
-.lp-hero-copy::before {
-  content: '';
-  position: absolute;
-  inset: -7rem 0 0 0;
-  z-index: -1;
-  background: linear-gradient(to top, color-mix(in oklch, var(--lp-night) 94%, transparent) 46%, color-mix(in oklch, var(--lp-night) 0%, transparent));
-  pointer-events: none;
+/* The number the marker is behind is read off the marker. */
+.lx-step[data-on] .lx-step-n {
+  color: var(--color-paper);
 }
 
-.lp-hero-title {
-  margin: 0;
-  max-width: 11em;
-  min-width: 0;
-  font-family: var(--lp-font-display);
-  font-size: var(--lp-text-display);
-  font-weight: 400;
-  font-style: normal;
-  font-variant-numeric: normal;
-  font-feature-settings: normal;
-  line-height: 1.02;
-  letter-spacing: -0.018em;
+.lx-step-title {
+  color: var(--color-ink);
+  font-size: var(--text-title);
+  font-weight: 580;
+  line-height: 1.15;
+  letter-spacing: -0.028em;
   text-wrap: balance;
-  overflow-wrap: anywhere;
-  /* The words come up after the picture, and only come up: nothing on this page slides into place. */
-  opacity: 0;
-  transition: opacity var(--lp-dur-short) var(--lp-ease-out);
 }
 
-.lp-hero-lead {
-  display: grid;
-  gap: var(--lp-space-sm);
-  margin-top: var(--lp-space-md);
-  max-width: 30rem;
-  opacity: 0;
-  transition: opacity var(--lp-dur-short) var(--lp-ease-out) 80ms;
-}
-
-.lp-hero-copy[data-ready] .lp-hero-title,
-.lp-hero-copy[data-ready] .lp-hero-lead {
-  opacity: 1;
-}
-
-.lp-hero-lead p {
-  margin: 0;
-  color: var(--lp-chalk);
-  font-size: var(--lp-text-base);
-  line-height: 1.45;
+.lx-step-body {
+  grid-column: 2;
+  max-inline-size: 46ch;
   text-wrap: pretty;
 }
 
-.lp-hero-actions {
+/* The honest footnote. It closes the steps on a narrow window, and sits under the heading, level with the last step, on a wide one. */
+.lx-candour {
+  max-inline-size: 46ch;
+  margin-block-start: calc(var(--space-6) - var(--space-flow));
+  font-size: 0.9375rem;
+  color: var(--color-muted);
+  text-wrap: pretty;
+}
+
+@media (min-width: 60rem) {
+  .lx-how-grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    align-items: start;
+    column-gap: var(--space-16);
+  }
+
+  .lx-steps {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+
+  .lx-step {
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    padding-block: var(--space-8);
+  }
+
+  .lx-candour {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: end;
+    margin-block-start: 0;
+    padding-block-end: var(--space-8);
+  }
+}
+
+/* ----------------------------------------------------------------- archive */
+
+.lx-archive .lx-wrap {
+  display: grid;
+  gap: var(--space-head);
+}
+
+.lx-stats {
+  border-block: var(--rule-hair) solid var(--color-rule);
+}
+
+.lx-stats > div {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--lp-space-xs) clamp(1rem, 4vw, 1.5rem);
-  margin-top: var(--lp-space-xs);
-}
-
-/* A short upright screen: the paragraph steps down a size so the lamp is not behind the headline. */
-@media (max-height: 40rem) and (max-aspect-ratio: 1/1) {
-  .lp-hero-lead p {
-    font-size: var(--lp-text-ui);
-    line-height: 1.4;
-  }
-}
-
-/* The slip that names the sheet the camera has come down to. */
-.lp-hero-close {
-  display: grid;
-  gap: var(--lp-space-sm);
-  justify-items: start;
-  width: min(100% - 2 * var(--lp-gutter), 24rem);
-  margin: 0 var(--lp-gutter) clamp(1.25rem, 4svh, 2.5rem);
-  padding: var(--lp-space-md) var(--lp-space-lg) var(--lp-space-lg);
-  background: var(--lp-paper);
-  color: var(--lp-ink);
-  border-radius: 2px;
-  box-shadow: 0 1.5rem 3rem -1.5rem var(--lp-shadow);
-}
-
-.lp-hero-close .lp-cite {
-  color: var(--lp-ink-2);
-}
-
-.lp-hero-close-text {
-  margin: 0;
-  font-family: var(--lp-font-problem);
-  font-size: var(--lp-text-lg);
-  line-height: 1.4;
-}
-
-.lp-cue {
-  display: none;
-}
-
-/*
- * The citations pinned to the objects. Their type is one size on every screen; how far the words stand
- * off their dots is measured in --u, a length the page sets from the width the picture is drawn at, so
- * a citation keeps its place beside its object whether the picture is a phone's or a wall's.
- */
-.lp-tags {
-  --u: 0.75rem;
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: var(--lp-text-xs);
-}
-
-.lp-tag {
-  position: absolute;
-  width: 0;
-  height: 0;
-  transition: opacity var(--lp-dur-short) var(--lp-ease-out), visibility 0s;
-}
-
-/* Under the words: out of sight and out of reach until they have gone. */
-.lp-tag[data-under] {
-  visibility: hidden;
-  opacity: 0;
-  transition: opacity var(--lp-dur-short) var(--lp-ease-out), visibility 0s linear var(--lp-dur-short);
-}
-
-/* A point is small; a finger is not. The button is a finger wide, with the dot at its centre. */
-.lp-tag-point {
-  position: absolute;
-  left: -1.375rem;
-  top: -1.375rem;
-  width: 2.75rem;
-  height: 2.75rem;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: none;
-  color: var(--lp-chalk);
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-
-.lp-tag-dot {
-  position: absolute;
-  left: calc(50% - 0.3125rem);
-  top: calc(50% - 0.3125rem);
-  width: 0.625rem;
-  height: 0.625rem;
-  border: 1.5px solid var(--lp-lamp);
-  border-radius: 50%;
-  background: var(--lp-night);
-  transition: background-color var(--lp-dur-micro) var(--lp-ease-out);
-}
-
-.lp-tag-point:active .lp-tag-dot {
-  background: var(--lp-lamp-deep);
-}
-
-/*
- * The words and the line that leads to them. Some citations are written out; the rest are their dots
- * until a pointer or the keyboard asks. Which is which is told by data-words: always, on a wide screen,
- * or only when asked.
- */
-.lp-tag-words {
-  position: absolute;
-  left: calc(50% + var(--dx) * var(--u));
-  top: calc(50% + var(--dy) * var(--u));
-  transform: translateY(-50%);
-  visibility: hidden;
-}
-
-.lp-tag[data-end] .lp-tag-words {
-  transform: translate(-100%, -50%);
-}
-
-.lp-tag-lead {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: calc(var(--reach) * var(--u));
-  height: 1px;
-  background: var(--lp-lamp);
-  opacity: 0.7;
-  transform-origin: 0 50%;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-/* (Cramped: there is no room for the words on either side of the dot just now, so it stands alone.) */
-.lp-tag[data-words='always']:not([data-cramped]) .lp-tag-words,
-.lp-tag[data-words='always']:not([data-cramped]) .lp-tag-lead,
-.lp-tag-point:focus-visible .lp-tag-words,
-.lp-tag:has(.lp-tag-point:focus-visible) .lp-tag-lead {
-  visibility: visible;
-}
-
-.lp-tag-cite {
-  display: block;
-  padding: 0.25rem 0.5rem;
-  background: color-mix(in oklch, var(--lp-night) 78%, transparent);
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.01em;
-  line-height: 1;
-  white-space: nowrap;
-}
-
-/* The slip a citation opens: what the object is, and what the problem asks of it. */
-.lp-tag-slip {
-  position: absolute;
-  left: 0;
-  bottom: calc(100% + 0.5rem);
-  z-index: var(--lp-z-raised);
-  display: grid;
-  gap: 0.25rem;
-  width: 14.5rem;
-  padding: 0.75rem 1rem;
-  background: var(--lp-paper);
-  color: var(--lp-ink);
-  border-radius: 2px;
-  box-shadow: 0 1.25rem 2.5rem -1.25rem var(--lp-shadow);
-  font-family: var(--lp-font-ui);
-  font-size: var(--lp-text-sm);
-  line-height: 1.4;
-  white-space: normal;
-  visibility: hidden;
-  opacity: 0;
-  transition: opacity var(--lp-dur-micro) var(--lp-ease-out), visibility 0s linear var(--lp-dur-micro);
-}
-
-.lp-tag[data-end] .lp-tag-slip {
-  left: auto;
-  right: 0;
-}
-
-.lp-tag[data-drop] .lp-tag-slip {
-  top: calc(100% + 0.5rem);
-  bottom: auto;
-}
-
-.lp-tag-slip b {
-  font-family: var(--lp-font-display);
-  font-size: var(--lp-text-lg);
-  font-weight: 400;
-  line-height: 1.1;
-}
-
-.lp-tag-slip em {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  margin-top: 0.25rem;
-  color: var(--lp-ink-2);
-  font-style: normal;
-  font-weight: 550;
-}
-
-.lp-tag-point:focus-visible {
-  outline-offset: -0.75rem;
-}
-
-.lp-tag-point:focus-visible .lp-tag-dot {
-  background: var(--lp-lamp);
-}
-
-/* The keyboard is answered at once. */
-.lp-tag-point:focus-visible .lp-tag-slip {
-  visibility: visible;
-  opacity: 1;
-  transition-delay: 0s;
-}
-
-.lp-tag:has(.lp-tag-point:focus-visible) {
-  z-index: var(--lp-z-raised);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .lp-tag-point:hover .lp-tag-dot {
-    background: var(--lp-lamp);
-  }
-
-  .lp-tag-point:hover .lp-tag-words,
-  .lp-tag:has(.lp-tag-point:hover) .lp-tag-lead {
-    visibility: visible;
-  }
-
-  /* A pointer is answered after a beat, so one that is only crossing the desk opens nothing. */
-  .lp-tag-point:hover .lp-tag-slip {
-    visibility: visible;
-    opacity: 1;
-    transition-delay: 180ms;
-  }
-
-  .lp-tag:has(.lp-tag-point:hover) {
-    z-index: var(--lp-z-raised);
-  }
-}
-
-/* The narrowest phones: the mark and the two ways in still share one line. */
-@media (max-width: 22.4rem) {
-  .lp-nav {
-    gap: var(--lp-space-xs);
-    padding-inline: 0.75rem;
-  }
-
-  .lp-brand {
-    gap: 0.25rem;
-  }
-
-  .lp-nav-actions {
-    gap: 0.125rem;
-  }
-
-  .lp-nav-link {
-    padding-inline: 0.25rem;
-  }
-
-  .lp-nav-contents {
-    padding-right: 0;
-  }
-}
-
-/* A phone on its side: the screen is short, so the headline and the paragraph share its foot side by side. */
-@media (min-aspect-ratio: 11/10) and (max-width: 59.99rem) {
-  .lp-hero-copy {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-    align-items: end;
-    gap: var(--lp-space-lg);
-  }
-
-  .lp-hero-lead {
-    margin-top: 0;
-  }
-}
-
-/* A screen wide enough for the words to be set into the picture's quiet corners. */
-@media (min-width: 60rem) and (min-aspect-ratio: 11/10) {
-  .lp {
-    --lp-text-display: min(clamp(3.4rem, 5.3vw + 0.55rem, 5.5rem), 12.4svh);
-  }
-
-  .lp-contents-list a {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: baseline;
-    gap: var(--lp-space-lg);
-    padding-block: 1rem;
-  }
-
-  .lp-hero {
-    height: 330vh;
-    height: 330svh;
-  }
-
-  .lp-hero-stage {
-    display: block;
-  }
-
-  .lp-film {
-    position: absolute;
-    inset: 0;
-  }
-
-  .lp-hero-copy {
-    position: absolute;
-    inset: 0;
-    /* An absolutely placed box that is told where to align shrinks to its content; this one is the whole stage. */
-    align-self: stretch;
-    padding: 0;
-    pointer-events: none;
-  }
-
-  /* A shade for each corner the words are set in: one down from the top, for the headline and the navigation... */
-  .lp-hero-copy::before {
-    inset: 0;
-    background: linear-gradient(to bottom, color-mix(in oklch, var(--lp-night) 58%, transparent), color-mix(in oklch, var(--lp-night) 0%, transparent) 22%);
-  }
-
-  /*
-   * ...and one that belongs to the paragraph and goes where it goes. On a screen squarer than the
-   * picture, what lies under the paragraph is a sheet of white paper; this is what it is read against.
-   */
-  .lp-hero-lead::before {
-    content: '';
-    position: absolute;
-    inset: -4rem calc(-1 * var(--lp-gutter)) calc(-1 * clamp(2.25rem, 7svh, 4.5rem)) -5rem;
-    z-index: -1;
-    background: radial-gradient(closest-side, color-mix(in oklch, var(--lp-night) 88%, transparent) 52%, color-mix(in oklch, var(--lp-night) 0%, transparent));
-    pointer-events: none;
-  }
-
-  .lp-hero-title {
-    position: absolute;
-    left: var(--lp-gutter);
-    top: clamp(5.75rem, 14svh, 9.25rem);
-    max-width: 8.6em;
-  }
-
-  .lp-hero-lead {
-    position: absolute;
-    right: var(--lp-gutter);
-    bottom: clamp(2.25rem, 7svh, 4.5rem);
-    width: min(24.5rem, 30vw);
-    margin: 0;
-    pointer-events: auto;
-  }
-
-  .lp-hero-close {
-    position: absolute;
-    left: var(--lp-gutter);
-    bottom: clamp(2.25rem, 8svh, 5rem);
-    align-self: auto;
-    width: 22.5rem;
-    margin: 0;
-    rotate: -1.1deg;
-  }
-
-  .lp-cue {
-    position: absolute;
-    left: var(--lp-gutter);
-    bottom: clamp(2.25rem, 7svh, 4.5rem);
-    z-index: 2;
-    display: flex;
-    align-items: center;
-    gap: var(--lp-space-sm);
-    margin: 0;
-    color: var(--lp-mist);
-    font-size: var(--lp-text-sm);
-    letter-spacing: 0.01em;
-    pointer-events: none;
-  }
-
-  .lp-cue i {
-    width: 1px;
-    height: 2.25rem;
-    background: var(--lp-lamp);
-  }
-
-  .lp-tag[data-words='wide']:not([data-cramped]) .lp-tag-words,
-  .lp-tag[data-words='wide']:not([data-cramped]) .lp-tag-lead {
-    visibility: visible;
-  }
-}
-
-/* ---------------------------------------------------------------------------
- * Paper: the slip a problem is on
- * ------------------------------------------------------------------------- */
-
-.lp-slip {
-  display: grid;
-  gap: var(--lp-space-lg);
-  min-width: 0;
-  padding: clamp(1.25rem, 3.2vw, 2.5rem);
-  background: var(--lp-paper);
-  color: var(--lp-ink);
-  border-radius: 2px;
-  box-shadow: 0 2rem 4rem -2rem var(--lp-shadow);
-}
-
-.lp-slip-head {
-  display: flex;
-  flex-wrap: wrap;
+  flex-direction: row-reverse;
   align-items: baseline;
   justify-content: space-between;
-  gap: var(--lp-space-xs) var(--lp-space-md);
-  padding-bottom: var(--lp-space-sm);
-  border-bottom: 1px solid var(--lp-ink);
+  gap: var(--space-4);
+  padding-block: var(--space-4);
 }
 
-.lp-slip-kind {
-  font-size: var(--lp-text-sm);
-  font-weight: 600;
-  letter-spacing: 0.01em;
+.lx-stats > div + div {
+  border-block-start: var(--rule-hair) solid var(--color-rule);
 }
 
-.lp-slip .lp-cite {
-  color: var(--lp-ink-2);
+.lx-stats dt {
+  font-size: var(--text-small);
+  color: var(--color-muted);
 }
 
-.lp-slip-prompt {
-  margin: 0;
-  font-family: var(--lp-font-problem);
-  font-size: var(--lp-text-xl);
-  line-height: 1.46;
-  text-wrap: pretty;
-}
-
-.lp-slip-prompt .katex,
-.lp-choice .katex,
-.lp-slip-foot .katex {
-  font-size: 1em;
-}
-
-.lp-choices {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
-  gap: var(--lp-space-2xs) var(--lp-space-sm);
-}
-
-.lp-choice {
-  position: relative;
-  display: inline-flex;
-  justify-self: start;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 3rem;
-  padding: 0.25rem 0.75rem;
-  border: 0;
-  border-radius: 2px;
-  background: none;
-  color: var(--lp-ink);
-  font-family: var(--lp-font-problem);
-  font-size: var(--lp-text-xl);
-  line-height: 1.2;
-  text-align: left;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background-color var(--lp-dur-micro) var(--lp-ease-out);
-}
-
-.lp-choice-letter {
-  font-weight: 700;
-}
-
-.lp-choice:active:not(:disabled) {
-  transform: translateY(1px);
-}
-
-.lp-choice:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
-.lp-choice[data-state='wrong'] {
-  color: var(--lp-red);
-}
-
-/* On paper the ring is ink: the lamp's colour would not show against it. */
-.lp-slip :focus-visible,
-.lp-plan :focus-visible,
-.lp-notes-sheet :focus-visible,
-.lp-hero-close :focus-visible {
-  outline-color: var(--lp-ink);
-}
-
-/* The pencil ring round a choice: drawn, not switched on. */
-.lp-ring {
-  position: absolute;
-  inset: 0.125rem -0.125rem;
-  width: calc(100% + 0.25rem);
-  height: calc(100% - 0.25rem);
-  overflow: visible;
-  color: var(--lp-graphite);
-  pointer-events: none;
-}
-
-.lp-choice[data-state='wrong'] .lp-ring {
-  color: var(--lp-red);
-}
-
-.lp-ring path {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: lp-draw 380ms var(--lp-ease-out) forwards;
-}
-
-@keyframes lp-draw {
-  to { stroke-dashoffset: 0; }
-}
-
-.lp-answer {
-  display: grid;
-  gap: var(--lp-space-xs);
-}
-
-.lp-answer label {
-  color: var(--lp-ink-2);
-  font-size: var(--lp-text-sm);
-}
-
-.lp-answer-row {
-  display: flex;
-  align-items: stretch;
-  gap: var(--lp-space-sm);
-}
-
-.lp-answer input {
-  width: 6.5ch;
-  min-height: 3rem;
-  padding: 0 0.5rem;
-  border: 0;
-  border-bottom: 2px solid var(--lp-ink);
-  border-radius: 0;
-  background: var(--lp-paper-2);
-  color: var(--lp-ink);
-  font-family: var(--lp-font-problem);
-  font-size: var(--lp-text-h3);
+.lx-stats dd {
+  color: var(--color-ink);
+  font-size: var(--text-figure);
+  font-weight: 520;
   line-height: 1;
-  text-align: center;
-  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.055em;
 }
 
-.lp-answer[data-state='wrong'] input {
-  border-bottom-color: var(--lp-red);
-  color: var(--lp-red);
-}
-
-.lp-answer input:read-only {
-  background: none;
-}
-
-.lp-slip-foot {
+/* Which years each shelf has papers for. */
+.lx-cover {
+  --cover-start: 0px;
+  --cover-end: 0px;
+  container-type: inline-size;
   display: grid;
-  gap: var(--lp-space-sm);
-  /* A line is kept for what comes back, so the first word of it does not push the page down. */
-  min-height: 1lh;
+  gap: var(--space-5);
 }
 
-.lp-slip-foot p {
-  margin: 0;
-  font-size: var(--lp-text-base);
-  line-height: 1.5;
+.lx-cover-caption {
+  font-size: var(--text-small);
+  color: var(--color-muted);
 }
 
-.lp-slip-foot .lp-slip-reason {
-  font-family: var(--lp-font-problem);
-  font-size: var(--lp-text-lg);
+.lx-cover-rows {
+  display: grid;
+  gap: var(--space-6);
 }
 
-.lp-slip-reason b {
-  font-family: var(--lp-font-ui);
-  font-size: var(--lp-text-base);
+.lx-cover-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--space-3) var(--space-4);
+}
+
+.lx-cover-name {
+  grid-area: 1 / 1;
+  display: grid;
+  gap: var(--space-half);
+  color: var(--color-muted);
+  font-size: var(--text-small);
+  line-height: 1.35;
+}
+
+.lx-cover-name strong {
+  color: var(--color-ink);
+  font-size: 1.0625rem;
   font-weight: 600;
+  letter-spacing: -0.015em;
 }
 
-.lp-slip-miss {
-  color: var(--lp-red);
+.lx-cover-count {
+  grid-area: 1 / 2;
+  display: grid;
+  gap: var(--space-half);
+  justify-items: end;
+  color: var(--color-muted);
+  font-size: var(--text-small);
+  line-height: 1.35;
+  text-align: end;
 }
 
-.lp-slip-foot .lp-slip-nudge {
-  padding-left: var(--lp-space-md);
-  border-left: 1px solid var(--lp-paper-rule);
-  color: var(--lp-ink-2);
-  font-family: var(--lp-font-problem);
-  font-size: var(--lp-text-lg);
-  font-style: italic;
+.lx-cover-count b {
+  color: var(--color-ink);
+  font-weight: 520;
+  white-space: nowrap;
 }
 
-.lp-slip-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0 var(--lp-space-lg);
+.lx-cover-track {
+  grid-area: 2 / 1 / 3 / -1;
+  position: relative;
+  block-size: 0.875rem;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .lp-choice:hover:not(:disabled):not([data-state]) {
-    background: var(--lp-paper-2);
+.lx-cover-track::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 50%;
+  border-block-start: var(--rule-hair) solid var(--color-rule);
+}
+
+/* A run of years: a solid bar on a narrow chart, a tick a year once there is room. */
+.lx-cover-track span {
+  position: absolute;
+  inset-block: 0;
+  border-radius: 0.125rem;
+  background: var(--color-accent);
+}
+
+/* The chart is drawn once, left to right, by a cover that is slid off each row. */
+.lx-cover-track::after {
+  content: '';
+  position: absolute;
+  inset: -1px 0;
+  background: var(--color-paper);
+  transform-origin: 100% 50%;
+  transition: transform var(--dur-draw) var(--ease-out) calc(var(--row) * 110ms);
+}
+
+.lx-cover[data-seen] .lx-cover-track::after {
+  transform: scaleX(0);
+}
+
+.lx-cover-axis {
+  position: relative;
+  block-size: 1.25rem;
+  margin-inline: var(--cover-start) var(--cover-end);
+  font-family: var(--font-figure);
+  font-size: var(--text-micro);
+  color: var(--color-muted);
+}
+
+/* Each label starts where its year does, so the first one stays inside the column on a phone. */
+.lx-cover-axis li {
+  position: absolute;
+  inset-block-start: 0;
+}
+
+@container (min-width: 46rem) {
+  .lx-cover-track span {
+    border-radius: 0;
+    background: linear-gradient(to right, var(--color-accent) 58%, transparent 58%) 0 0 / calc(100% / var(--years)) 100%;
   }
 }
 
-/* ---------------------------------------------------------------------------
- * Pick one up
- * ------------------------------------------------------------------------- */
-
-.lp-try {
-  padding-block: var(--lp-space-3xl) var(--lp-space-2xl);
+/* One problem from each shelf. */
+.lx-specimens {
+  display: grid;
+  gap: var(--space-6);
 }
 
-/* Six photographs to choose from. On a phone they are two rows of three, so none is off the edge of the screen. */
-.lp-strip {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--lp-space-md) var(--lp-space-sm);
-  margin: var(--lp-space-xl) 0 var(--lp-space-lg);
-  padding: 0.25rem;
+.lx-specimens-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-8);
 }
 
-.lp-strip-item {
+/* Tabs of one width each, so the chosen one can be shown by a cover that slides. */
+.lx-tabs {
+  position: relative;
   display: grid;
-  gap: 0.125rem;
-  justify-items: start;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--lp-mist);
-  font-family: var(--lp-font-ui);
-  text-align: left;
+  grid-template-columns: repeat(var(--tabs), minmax(0, 1fr));
+  inline-size: 100%;
+  padding: var(--space-1);
+  border: var(--rule-hair) solid var(--color-rule-strong);
+  border-radius: var(--radius-pill);
+}
+
+.lx-tab {
+  min-block-size: 2.25rem;
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-pill);
+  color: var(--color-body);
+  font-size: var(--text-small);
+  font-weight: 520;
+  white-space: nowrap;
   cursor: pointer;
+  transition:
+    background-color var(--dur-short) var(--ease-out),
+    color var(--dur-short) var(--ease-out);
 }
 
-.lp-strip-item img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1;
-  margin-bottom: 0.25rem;
-  border-radius: 2px;
-  outline: 2px solid transparent;
-  outline-offset: 3px;
-  opacity: 0.6;
-  transition: opacity var(--lp-dur-short) var(--lp-ease-out);
-}
-
-.lp-strip-name {
-  color: var(--lp-chalk);
-  font-size: var(--lp-text-ui);
-  font-weight: 500;
-  line-height: 1.2;
+/*
+ * The chosen tab: a second copy of the row in ink, lying over the first and
+ * cut down to one tab's width. Choosing another tab slides the cut, so the
+ * words change colour exactly where the ink is and never before or after it.
+ */
+.lx-tabs-on {
+  position: absolute;
+  inset: var(--space-1);
+  display: grid;
+  grid-template-columns: repeat(var(--tabs), minmax(0, 1fr));
+  border-radius: var(--radius-pill);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-size: var(--text-small);
+  font-weight: 520;
   white-space: nowrap;
+  pointer-events: none;
+  clip-path: inset(0 calc((var(--tabs) - 1 - var(--tab)) * 100% / var(--tabs)) 0 calc(var(--tab) * 100% / var(--tabs)) round var(--radius-pill));
+  transition: clip-path var(--dur-glide) var(--ease-in-out);
 }
 
-/* The citation is on the slip below as well; under a small photograph there is no room to repeat it. */
-.lp-strip-cite {
+.lx-tabs-on span {
+  display: grid;
+  place-items: center;
+  padding-inline: var(--space-2);
+}
+
+.lx-tab:active:not([aria-selected='true']) {
+  background: color-mix(in oklch, var(--color-ink) 16%, transparent);
+  color: var(--color-ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lx-tab:hover:not([aria-selected='true']) {
+    background: color-mix(in oklch, var(--color-ink) 10%, transparent);
+    color: var(--color-ink);
+  }
+}
+
+.lx-specimen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-block-size: 17rem;
+  padding: var(--space-sheet);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-card);
+  background: var(--color-paper-raised);
+}
+
+.lx-specimen-cite {
+  font-family: var(--font-figure);
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+}
+
+.lx-specimen-prompt {
+  max-inline-size: 60ch;
+  color: var(--color-ink);
+  font-size: clamp(1.0625rem, 0.96rem + 0.55vw, 1.375rem);
+  line-height: 1.55;
+  overflow-wrap: break-word;
+  animation: lx-fade var(--dur-short) var(--ease-out) both;
+}
+
+.lx-maths-wait {
+  color: var(--color-muted);
+}
+
+.lx-specimen-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.lx-specimen-options li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4) var(--space-2) var(--space-3);
+  border: var(--rule-hair) solid var(--color-rule-strong);
+  border-radius: var(--radius-pill);
+  color: var(--color-ink);
+}
+
+.lx-specimen-letter {
+  font-family: var(--font-figure);
+  font-size: var(--text-micro);
+  color: var(--color-muted);
+}
+
+.lx-specimen-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+  margin-block-start: auto;
+  padding-block-start: var(--space-4);
+  border-block-start: var(--rule-hair) solid var(--color-rule);
+  font-size: var(--text-small);
+  color: var(--color-muted);
+}
+
+.lx-specimen-foot .lx-quiet {
+  margin-inline-start: calc(var(--space-3) * -1);
+}
+
+.lx-specimen-foot .lx-link {
+  margin-inline-start: auto;
+}
+
+.lx-specimen-answer {
+  color: var(--color-ink);
+  font-family: var(--font-figure);
+  font-size: 0.9375rem;
+  font-weight: 550;
+  animation: lx-fade var(--dur-short) var(--ease-out) both;
+}
+
+.lx-specimen-answer[hidden] {
   display: none;
-  font-size: var(--lp-text-xs);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.01em;
+}
+
+@media (min-width: 40rem) {
+  .lx-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .lx-stats > div {
+    flex-direction: column-reverse;
+    align-items: start;
+    justify-content: start;
+    gap: var(--space-2);
+    padding: var(--space-8) var(--space-6) var(--space-8) 0;
+  }
+
+  .lx-stats > div + div {
+    padding-inline-start: var(--space-6);
+    border-block-start: 0;
+    border-inline-start: var(--rule-hair) solid var(--color-rule);
+  }
+
+  .lx-tabs {
+    display: inline-flex;
+    inline-size: auto;
+  }
+
+  .lx-tab {
+    padding-inline: var(--space-4);
+  }
+}
+
+@media (min-width: 60rem) {
+  .lx-cover {
+    --cover-name: 15rem;
+    --cover-count: 12rem;
+    --cover-start: calc(var(--cover-name) + var(--space-8));
+    --cover-end: calc(var(--cover-count) + var(--space-8));
+  }
+
+  .lx-cover-rows {
+    gap: var(--space-5);
+  }
+
+  .lx-cover-row {
+    grid-template-columns: var(--cover-name) minmax(0, 1fr) var(--cover-count);
+    align-items: center;
+    column-gap: var(--space-8);
+  }
+
+  .lx-cover-name,
+  .lx-cover-count,
+  .lx-cover-track {
+    grid-area: auto;
+  }
+}
+
+/* ---------------------------------------------------------------- practice */
+
+.lx-practice .lx-wrap {
+  display: grid;
+  gap: var(--space-flow);
+}
+
+.lx-rows {
+  border-block-start: var(--rule-hair) solid var(--color-rule-strong);
+}
+
+/* Each row leads somewhere: the link's hit area is stretched over the whole of it. */
+.lx-row {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: var(--space-3);
+  padding-block: var(--space-row);
+  border-block-end: var(--rule-hair) solid var(--color-rule);
+}
+
+.lx-row-title {
+  color: var(--color-ink);
+  font-size: clamp(1.5rem, 1.1rem + 1.7vw, 2.375rem);
+  font-weight: 560;
+  line-height: 1.06;
+  letter-spacing: -0.038em;
+  text-wrap: balance;
+}
+
+.lx-row-body {
+  max-inline-size: 46ch;
+  text-wrap: pretty;
+}
+
+.lx-row-link {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: var(--space-3);
+  margin-block-start: var(--space-2);
+  color: var(--color-ink);
+  font-size: 0.9375rem;
+  font-weight: 550;
   white-space: nowrap;
 }
 
-.lp-strip-item[aria-selected='true'] img {
-  outline-color: var(--lp-lamp);
-  opacity: 1;
+.lx-row-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
 }
 
-.lp-strip-item[aria-selected='true'] .lp-strip-cite {
-  color: var(--lp-lamp);
+.lx-row-link .lx-btn-tip {
+  border: var(--rule-hair) solid var(--color-rule-strong);
+  background: none;
+  transition:
+    background-color var(--dur-short) var(--ease-out),
+    border-color var(--dur-short) var(--ease-out),
+    color var(--dur-short) var(--ease-out);
 }
 
-.lp-strip-item:focus-visible {
+.lx-row-link .lx-icon {
+  transition: transform var(--dur-short) var(--ease-out);
+}
+
+/* A wash behind the row being pointed at: it rises from the rule the row stands on. */
+.lx-row::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline: calc(var(--space-gutter) * -0.5);
+  z-index: -1;
+  border-radius: var(--radius-control);
+  background: var(--color-paper-shade);
+  opacity: 0;
+  transform: scaleY(0.6);
+  transform-origin: 50% 100%;
+  transition:
+    opacity var(--dur-short) var(--ease-out),
+    transform var(--dur-short) var(--ease-out);
+}
+
+.lx-row-link:focus-visible {
   outline: none;
 }
 
-.lp-strip-item:focus-visible img {
-  outline-color: var(--lp-focus);
-  opacity: 1;
+.lx-row-link:focus-visible::after {
+  border-radius: var(--radius-control);
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+
+.lx-row:active .lx-btn-tip {
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-paper);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .lp-strip-item:hover img {
+  .lx-row:hover .lx-btn-tip {
+    border-color: var(--color-ink);
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  .lx-row:hover::before {
     opacity: 1;
+    transform: none;
   }
-}
 
-.lp-try-body {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--lp-space-lg);
-  align-items: start;
-}
-
-.lp-try-plate {
-  margin: 0;
-}
-
-.lp-try-frame {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  border-radius: 2px;
-  background: var(--lp-night-2);
-}
-
-.lp-plate-image {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0;
-  transition: opacity var(--lp-dur-long) var(--lp-ease-out);
-}
-
-.lp-plate-image[data-arrived] {
-  opacity: 1;
-}
-
-.lp figcaption {
-  margin-top: var(--lp-space-sm);
-  color: var(--lp-mist);
-  font-size: var(--lp-text-sm);
-  line-height: 1.45;
-}
-
-.lp figcaption .katex {
-  font-size: 1.05em;
+  .lx-row:hover .lx-row-link .lx-icon {
+    transform: translateX(0.125rem);
+  }
 }
 
 @media (min-width: 60rem) {
-  .lp-strip {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: var(--lp-space-lg);
-  }
-
-  .lp-strip-cite {
-    display: block;
-  }
-
-  .lp-try-body {
-    grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
-    gap: clamp(1.5rem, 3vw, 3rem);
-  }
-
-  .lp-try-body .lp-slip {
-    margin-top: var(--lp-space-xl);
-  }
-}
-
-/* ---------------------------------------------------------------------------
- * The sheets the page draws on
- * ------------------------------------------------------------------------- */
-
-.lp-hands,
-.lp-level {
-  padding-block: var(--lp-space-2xl);
-}
-
-.lp-hands-grid,
-.lp-level-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--lp-space-xl);
-  align-items: center;
-}
-
-.lp-hands-copy,
-.lp-level-copy {
-  display: grid;
-  gap: var(--lp-space-lg);
-  min-width: 0;
-}
-
-/* On a phone the sheet is the picture: the photograph is cropped to it. */
-.lp-sheet {
-  position: relative;
-  margin: 0 calc(-1 * var(--lp-gutter));
-}
-
-.lp-sheet-view {
-  position: relative;
-  aspect-ratio: calc(var(--w) * var(--pw)) / calc(var(--h) * var(--ph));
-  overflow: hidden;
-  background: var(--lp-paper-2);
-}
-
-.lp-sheet-view .lp-plate-image {
-  position: absolute;
-  left: calc(-100% * var(--pl) / var(--pw));
-  top: calc(-100% * var(--pt) / var(--ph));
-  width: calc(100% / var(--pw));
-  height: calc(100% / var(--ph));
-  max-width: none;
-  object-fit: fill;
-}
-
-.lp-sheet-drawing {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  mix-blend-mode: multiply;
-  touch-action: pan-y;
-}
-
-.lp-sheet figcaption {
-  padding-inline: var(--lp-gutter);
-}
-
-/* What is printed on the sheet, and what is pencilled. The units are the sheet's millimetres. */
-.lp-print {
-  fill: var(--lp-ink);
-  stroke: none;
-  font-family: var(--lp-font-problem);
-  font-size: 7.6px;
-}
-
-.lp-print rect,
-.lp-print path {
-  fill: none;
-  stroke: var(--lp-ink);
-  stroke-width: 0.32;
-}
-
-.lp-print rect[data-next] {
-  stroke-width: 0.7;
-}
-
-.lp-print .lp-print-rule {
-  stroke: var(--lp-ink-2);
-  stroke-width: 0.25;
-  stroke-dasharray: 1.4 1.4;
-}
-
-.lp-print-small {
-  font-size: 7px;
-}
-
-/* The names of the levels along the scale. On a phone only the two ends are named: the rest would be too small to read. */
-.lp-print-label {
-  fill: var(--lp-ink-2);
-  font-family: var(--lp-font-ui);
-  font-size: 8.4px;
-  font-weight: 500;
-}
-
-.lp-print-label[data-mid] {
-  display: none;
-}
-
-.lp-print-label[data-here] {
-  fill: var(--lp-ink);
-  font-weight: 700;
-}
-
-.lp-pencil {
-  fill: none;
-  stroke: var(--lp-graphite);
-  stroke-width: 0.62;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  filter: url(#lp-pencil);
-}
-
-/* A filter is redrawn whole on every change, so while something is being dragged the line goes plain. */
-.lp-sheet-drawing[data-dragging] .lp-pencil {
-  filter: none;
-}
-
-.lp-pencil-line {
-  stroke-width: 0.46;
-}
-
-.lp-pencil-fine {
-  stroke-width: 0.36;
-}
-
-.lp-pencil-curve {
-  stroke-width: 0.8;
-}
-
-.lp-pencil-text {
-  fill: var(--lp-graphite);
-  stroke: none;
-  font-family: var(--lp-font-problem);
-  font-size: 7.5px;
-  font-style: italic;
-}
-
-.lp-pencil-tick,
-.lp-pencil-cross {
-  stroke-width: 0.95;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: lp-draw 340ms var(--lp-ease-out) forwards;
-}
-
-.lp-pencil-cross {
-  stroke: var(--lp-red);
-}
-
-.lp-handle {
-  cursor: grab;
-  touch-action: none;
-}
-
-.lp-sheet-drawing[data-dragging] .lp-handle {
-  cursor: grabbing;
-}
-
-.lp-handle-hit {
-  fill: transparent;
-  stroke: none;
-}
-
-.lp-handle-grip {
-  fill: var(--lp-paper);
-  stroke: var(--lp-red);
-  stroke-width: 0.9;
-}
-
-.lp-slip-small {
-  gap: var(--lp-space-md);
-  padding: clamp(1rem, 2.4vw, 1.75rem);
-}
-
-.lp-slip-small .lp-slip-prompt {
-  font-size: var(--lp-text-lg);
-}
-
-.lp-slip-small .lp-choice {
-  font-size: var(--lp-text-lg);
-}
-
-.lp-hands-controls,
-.lp-level-controls {
-  display: grid;
-  gap: 0;
-}
-
-.lp-hands-controls label,
-.lp-level-controls label {
-  color: var(--lp-mist);
-  font-size: var(--lp-text-sm);
-}
-
-.lp-hands-read {
-  margin: 0;
-  color: var(--lp-mist);
-}
-
-.lp-figure {
-  color: var(--lp-chalk);
-  font-family: var(--lp-font-display);
-  font-size: var(--lp-text-h3);
-  line-height: 1;
-}
-
-.lp-readout {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--lp-space-md);
-  margin: 0;
-  padding-block: var(--lp-space-md);
-  border-block: 1px solid var(--lp-rule);
-}
-
-.lp-readout dt {
-  color: var(--lp-mist);
-  font-size: var(--lp-text-sm);
-}
-
-.lp-readout dd {
-  margin: 0;
-  font-size: var(--lp-text-lg);
-  font-weight: 500;
-  white-space: nowrap;
-}
-
-.lp-readout dd span {
-  color: var(--lp-mist);
-  font-weight: 400;
-}
-
-.lp-level-result {
-  margin: 0;
-  min-height: 1.6em;
-  color: var(--lp-mist);
-  font-size: var(--lp-text-lg);
-}
-
-.lp-level-result[data-done] {
-  color: var(--lp-chalk);
-}
-
-.lp-level-result b {
-  color: var(--lp-lamp);
-  font-weight: 600;
-}
-
-.lp-level .lp-text-btn,
-.lp-morning .lp-text-btn {
-  color: var(--lp-chalk);
-  text-decoration-color: var(--lp-lamp);
-}
-
-@media (min-width: 60rem) {
-  .lp-hands,
-  .lp-level {
-    padding-block: var(--lp-space-3xl);
-  }
-
-  .lp-hands-grid {
-    grid-template-columns: minmax(0, 0.74fr) minmax(0, 1fr);
-    gap: clamp(2rem, 4vw, 4rem);
-  }
-
-  .lp-level-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.7fr);
-    gap: clamp(2rem, 4vw, 4rem);
-  }
-
-  /* Wide enough for the whole photograph: the sheet lies on the desk, pencil beside it. */
-  .lp-sheet {
-    margin: 0;
-  }
-
-  .lp-sheet-view {
-    aspect-ratio: var(--w) / var(--h);
-    border-radius: 2px;
-  }
-
-  .lp-sheet-view .lp-plate-image {
-    position: static;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .lp-sheet-drawing {
-    inset: auto;
-    left: calc(100% * var(--pl));
-    top: calc(100% * var(--pt));
-    width: calc(100% * var(--pw));
-    height: calc(100% * var(--ph));
-  }
-
-  .lp-sheet figcaption {
-    padding-inline: 0;
-  }
-
-  .lp-print-label {
-    font-size: 5.8px;
-  }
-
-  .lp-print-label[data-mid] {
-    display: inline;
-  }
-
-  .lp-print-small {
-    font-size: 5.6px;
-  }
-
-  .lp-hands .lp-sheet {
-    margin-right: calc(-1 * min(var(--lp-gutter), 3rem));
-  }
-
-  .lp-level .lp-sheet {
-    margin-left: calc(-1 * min(var(--lp-gutter), 3rem));
-  }
-}
-
-/* ---------------------------------------------------------------------------
- * The pile
- * ------------------------------------------------------------------------- */
-
-.lp-archive {
-  padding-block: var(--lp-space-2xl) var(--lp-space-3xl);
-}
-
-.lp-archive-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--lp-space-xl);
-}
-
-.lp-archive-pile {
-  margin: 0;
-  width: min(100%, 26rem);
-}
-
-.lp-archive-pile .lp-plate-image {
-  aspect-ratio: 2 / 3;
-  height: auto;
-  border-radius: 2px;
-}
-
-.lp-archive-copy {
-  display: grid;
-  gap: var(--lp-space-lg);
-  justify-items: start;
-  min-width: 0;
-}
-
-.lp-figures {
-  display: grid;
-  grid-template-columns: repeat(3, auto);
-  justify-content: start;
-  gap: var(--lp-space-md) clamp(1.25rem, 5vw, 3rem);
-  margin: 0;
-}
-
-.lp-figures div {
-  display: flex;
-  flex-direction: column-reverse;
-}
-
-.lp-figures dt {
-  margin-top: 0.5rem;
-  color: var(--lp-mist);
-  font-size: var(--lp-text-sm);
-}
-
-.lp-figures dd {
-  margin: 0;
-  font-family: var(--lp-font-display);
-  font-size: var(--lp-text-h2);
-  line-height: 1;
-}
-
-.lp-ledger {
-  width: 100%;
-  max-width: 36rem;
-  border-collapse: collapse;
-  font-size: var(--lp-text-base);
-}
-
-.lp-ledger th,
-.lp-ledger td {
-  padding: 0.75rem 0.75rem 0.75rem 0;
-  border-bottom: 1px solid var(--lp-rule);
-  text-align: left;
-  vertical-align: baseline;
-}
-
-.lp-ledger thead th {
-  color: var(--lp-mist);
-  font-size: var(--lp-text-sm);
-  font-weight: 400;
-  white-space: nowrap;
-}
-
-.lp-ledger tbody th {
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.lp-ledger td {
-  color: var(--lp-mist);
-}
-
-.lp-ledger .lp-num {
-  padding-right: 0;
-  padding-left: 0.75rem;
-  color: var(--lp-chalk);
-  text-align: right;
-}
-
-.lp-ledger thead .lp-num {
-  color: var(--lp-mist);
-}
-
-@media (min-width: 60rem) {
-  .lp-archive-grid {
-    grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr);
-    gap: clamp(2.5rem, 7vw, 7rem);
+  .lx-row {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) minmax(0, 2.4fr);
     align-items: center;
+    column-gap: var(--space-12);
   }
 
-  .lp-archive-pile {
-    width: 100%;
-    margin-top: calc(-1 * var(--lp-space-2xl));
-  }
-}
-
-/* ---------------------------------------------------------------------------
- * What an account is for
- * ------------------------------------------------------------------------- */
-
-.lp-account {
-  padding-block: var(--lp-space-xl) var(--lp-space-3xl);
-}
-
-.lp-account-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--lp-space-xl);
-}
-
-.lp-account-copy {
-  display: grid;
-  gap: var(--lp-space-lg);
-  min-width: 0;
-}
-
-.lp-uses {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--lp-rule);
-}
-
-.lp-use {
-  display: grid;
-  gap: 0.25rem;
-  width: 100%;
-  padding: 1.25rem 0;
-  border: 0;
-  border-bottom: 1px solid var(--lp-rule);
-  background: none;
-  color: var(--lp-chalk);
-  font-family: var(--lp-font-ui);
-  text-align: left;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.lp-use-title {
-  font-family: var(--lp-font-display);
-  font-size: var(--lp-text-h3);
-  line-height: 1.15;
-}
-
-.lp-use-body {
-  max-width: 34rem;
-  color: var(--lp-mist);
-  font-size: var(--lp-text-base);
-}
-
-.lp-use-action {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-top: 0.125rem;
-  color: var(--lp-lamp);
-  font-size: var(--lp-text-ui);
-  font-weight: 500;
-  white-space: nowrap;
-}
-
-.lp-use-action .lp-arrow {
-  transition: transform var(--lp-dur-short) var(--lp-ease-out);
-}
-
-.lp-account-note {
-  margin: 0;
-  max-width: 34rem;
-  color: var(--lp-mist);
-}
-
-.lp-account-plate {
-  margin: 0;
-}
-
-.lp-account-plate .lp-plate-image {
-  aspect-ratio: 4 / 3;
-  height: auto;
-  border-radius: 2px;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .lp-use:hover .lp-use-action .lp-arrow {
-    transform: translateX(3px);
+  .lx-row-link {
+    justify-self: end;
+    margin-block-start: 0;
   }
 }
 
-@media (min-width: 60rem) {
-  .lp-account-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.78fr);
-    gap: clamp(2.5rem, 6vw, 6rem);
-    align-items: start;
-  }
+/* ------------------------------------------------------------------- plans */
 
-  .lp-account-plate {
-    margin-top: calc(var(--lp-text-h2) * 1.07 + var(--lp-space-lg));
-  }
-
-  .lp-account-plate .lp-plate-image {
-    aspect-ratio: 1 / 1.04;
-  }
+.lx-plans {
+  background: var(--color-paper-shade);
 }
 
-/* ---------------------------------------------------------------------------
- * Pricing: three slips
- * ------------------------------------------------------------------------- */
-
-.lp-plans {
-  padding-block: var(--lp-space-2xl) var(--lp-space-3xl);
-}
-
-.lp-plans-head {
-  max-width: none;
-}
-
-.lp-cycle {
+.lx-plans-top {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 var(--lp-space-lg);
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-6) var(--space-10);
+  margin-block-end: var(--space-flow);
 }
 
-.lp-cycle button {
-  min-height: 2.75rem;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--lp-mist);
-  font-family: var(--lp-font-ui);
-  font-size: var(--lp-text-ui);
-  font-weight: 500;
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-.lp-cycle button[aria-checked='true'] {
-  color: var(--lp-chalk);
-  text-decoration: underline;
-  text-decoration-color: var(--lp-lamp);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.45em;
-}
-
-.lp-plan-row {
+/* Three plans as three columns of one sheet. */
+.lx-plan-sheet {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--lp-space-lg);
-  margin-top: var(--lp-space-xl);
-  align-items: start;
+  border: var(--rule-hair) solid var(--color-rule-strong);
+  border-radius: var(--radius-card);
+  background: var(--color-paper-raised);
 }
 
-.lp-plan {
+.lx-plan {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-inline-size: 0;
+  padding: var(--space-plan);
+}
+
+.lx-plan + .lx-plan {
+  border-block-start: var(--rule-hair) solid var(--color-rule);
+}
+
+.lx-plan-name {
+  color: var(--color-ink);
+  font-size: 1.125rem;
+  font-weight: 620;
+  letter-spacing: -0.02em;
+}
+
+.lx-plan-price {
   display: grid;
-  gap: var(--lp-space-md);
-  align-content: start;
-  min-width: 0;
-  padding: clamp(1.25rem, 2.6vw, 2rem);
-  background: var(--lp-paper);
-  color: var(--lp-ink);
-  border-radius: 2px;
-  box-shadow: 0 2rem 4rem -2rem var(--lp-shadow);
+  gap: var(--space-2);
 }
 
-.lp-plan[data-plan='team'] {
-  background: var(--lp-paper-2);
-}
-
-.lp-plan-name {
-  margin: 0;
-  font-family: var(--lp-font-ui);
-  font-size: var(--lp-text-base);
-  font-weight: 600;
-  font-variant-numeric: normal;
-}
-
-.lp-plan-price {
-  display: grid;
-  gap: 0.25rem;
-  margin: 0;
-}
-
-.lp-plan-price strong {
-  font-family: var(--lp-font-display);
-  font-size: var(--lp-text-h2);
-  font-weight: 400;
+.lx-plan-price strong {
+  color: var(--color-ink);
+  font-size: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+  font-weight: 540;
   line-height: 1;
+  letter-spacing: -0.055em;
 }
 
-.lp-plan-price span,
-.lp-plan-for,
-.lp-plan-plus,
-.lp-plan-fine {
-  margin: 0;
-  color: var(--lp-ink-2);
-  font-size: var(--lp-text-ui);
-  line-height: 1.45;
+.lx-plan-price span {
+  font-size: var(--text-small);
+  color: var(--color-muted);
 }
 
-.lp-plan-for {
-  color: var(--lp-ink);
-  font-size: var(--lp-text-base);
+/* A new figure comes in from below when the billing period changes. */
+.lx-plan-figure {
+  display: block;
+  animation: lx-roll var(--dur-open) var(--ease-out) both;
 }
 
-.lp-plan-plus {
-  padding-top: var(--lp-space-sm);
-  border-top: 1px solid var(--lp-paper-rule);
+.lx-plan-for {
+  font-size: 0.9375rem;
+  text-wrap: pretty;
 }
 
-.lp-plan-list {
+.lx-plan-list {
   display: grid;
-  gap: 0.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.lp-plan-list li {
-  display: grid;
-  grid-template-columns: 1rem minmax(0, 1fr);
-  gap: 0.5rem;
-  align-items: start;
+  gap: var(--space-3);
+  padding-block-start: var(--space-5);
+  border-block-start: var(--rule-hair) solid var(--color-rule);
+  font-size: 0.9375rem;
   line-height: 1.4;
 }
 
-.lp-plan-list li[data-state='planned'] {
-  color: var(--lp-ink-2);
+.lx-plan-list li {
+  display: grid;
+  grid-template-columns: 1rem minmax(0, 1fr);
+  gap: var(--space-2);
 }
 
-.lp-plan-list em {
-  font-size: var(--lp-text-sm);
-  font-style: normal;
+.lx-plan-list .lx-icon {
+  margin-block-start: var(--space-half);
+  color: var(--color-accent);
+}
+
+.lx-plan-list li[data-state='planned'],
+.lx-plan-list li[data-state='planned'] .lx-icon {
+  color: var(--color-muted);
+}
+
+.lx-plan-list .lx-plan-plus {
+  display: block;
+  color: var(--color-ink);
+  font-weight: 560;
+}
+
+.lx-plan-soon {
+  display: inline-block;
+  margin-inline-start: var(--space-1);
+  padding: 0 var(--space-2);
+  border: var(--rule-hair) solid var(--color-rule-strong);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-micro);
+  font-weight: 500;
+  line-height: 1.4;
   white-space: nowrap;
 }
 
-.lp-plan-mark {
-  width: 1rem;
-  height: 1rem;
-  margin-top: 0.25rem;
-}
-
-.lp-plan-action {
+.lx-plan-way {
   display: grid;
-  gap: var(--lp-space-sm);
-  justify-items: start;
-  margin-top: var(--lp-space-xs);
+  gap: var(--space-3);
+  margin-block-start: auto;
+  padding-block-start: var(--space-3);
 }
 
-.lp-promises {
+/* On the narrowest phones the longest label only just fits its card, so the button gives up some of its own padding. */
+.lx-plan-way .lx-btn {
+  justify-content: space-between;
+  padding-inline-start: var(--space-4);
+}
+
+@media (min-width: 23rem) {
+  .lx-plan-way .lx-btn {
+    padding-inline-start: var(--space-5);
+  }
+}
+
+.lx-promises {
   display: grid;
-  gap: var(--lp-space-md) var(--lp-space-xl);
-  margin: var(--lp-space-2xl) 0 0;
-  padding: 0;
-  list-style: none;
-  color: var(--lp-mist);
+  gap: var(--space-5) var(--space-10);
+  margin-block-start: var(--space-flow);
+  font-size: 0.9375rem;
+  text-wrap: pretty;
 }
 
-.lp-promises b {
-  color: var(--lp-chalk);
+.lx-promises strong {
+  display: block;
+  color: var(--color-ink);
   font-weight: 600;
 }
 
 @media (min-width: 60rem) {
-  .lp-plans-head {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: end;
+  /* The three plans share one set of rows, so prices, lists and buttons stay level across them. */
+  .lx-plan-sheet {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .lp-plan-row {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.14fr) minmax(0, 0.94fr);
-    gap: clamp(1rem, 2vw, 1.75rem);
+  /*
+   * One column of its own, held to the plan's width: left to size itself it
+   * would grow to the longest button and push everything past the padding.
+   * Three columns are narrow when they first appear, so the padding starts
+   * small and takes its full size once there is room (68rem, below).
+   */
+  .lx-plan {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: subgrid;
+    grid-row: span 5;
+    row-gap: var(--space-5);
+    padding: var(--space-5);
   }
 
-  /* Three slips put down by hand: none of them square to the others. */
-  .lp-plan[data-plan='free'] {
-    margin-top: var(--lp-space-xl);
-    rotate: -0.5deg;
+  .lx-plan + .lx-plan {
+    border-block-start: 0;
+    border-inline-start: var(--rule-hair) solid var(--color-rule);
   }
 
-  .lp-plan[data-plan='pro'] {
-    rotate: 0.35deg;
+  .lx-plan-list,
+  .lx-plan-way {
+    align-content: start;
   }
 
-  .lp-plan[data-plan='team'] {
-    margin-top: var(--lp-space-3xl);
-    rotate: -0.25deg;
+  .lx-plan-way {
+    margin-block-start: 0;
   }
 
-  .lp-promises {
+  .lx-promises {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-/* ---------------------------------------------------------------------------
- * Notes for candidates
- * ------------------------------------------------------------------------- */
-
-.lp-notes {
-  padding-block: var(--lp-space-xl) var(--lp-space-3xl);
+@media (min-width: 68rem) {
+  .lx-plan {
+    padding: var(--space-plan);
+  }
 }
 
-.lp-notes-sheet {
-  max-width: 66rem;
-  padding: clamp(1.5rem, 5vw, 4.25rem);
-  background: var(--lp-paper);
-  color: var(--lp-ink);
-  border-radius: 2px;
-  box-shadow: 0 2.5rem 5rem -2.5rem var(--lp-shadow);
+/* --------------------------------------------------------------- questions */
+
+.lx-questions-grid {
+  display: grid;
+  gap: var(--space-flow);
 }
 
-.lp-notes-head {
+.lx-faq {
+  border-block-start: var(--rule-hair) solid var(--color-rule-strong);
+}
+
+.lx-faq-item {
+  border-block-end: var(--rule-hair) solid var(--color-rule);
+}
+
+.lx-faq-item summary {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--lp-space-md) var(--lp-space-xl);
-  padding-bottom: var(--lp-space-lg);
-  border-bottom: 1px solid var(--lp-ink);
-}
-
-.lp-notes-list {
-  margin: var(--lp-space-lg) 0 0;
-}
-
-.lp-notes-list div {
-  padding-block: var(--lp-space-md);
-  break-inside: avoid;
-}
-
-.lp-notes-list dt {
-  font-family: var(--lp-font-display);
-  font-size: var(--lp-text-xl);
-  line-height: 1.2;
-}
-
-.lp-notes-list dd {
-  margin: 0.5rem 0 0;
-  max-width: 36rem;
-  color: var(--lp-ink-2);
-  line-height: 1.55;
-}
-
-@media (min-width: 60rem) {
-  .lp-notes-sheet {
-    margin-left: clamp(0rem, 6vw, 7rem);
-  }
-
-  .lp-notes-list {
-    columns: 2;
-    column-gap: clamp(2rem, 5vw, 4.5rem);
-  }
-}
-
-/* ---------------------------------------------------------------------------
- * The close: the same desk, the next morning
- * ------------------------------------------------------------------------- */
-
-.lp-morning {
-  position: relative;
-  display: grid;
-  grid-template-rows: 54vh auto;
-  grid-template-rows: 54svh auto;
-  background: var(--lp-night);
-}
-
-.lp-morning-picture {
-  position: relative;
-  grid-area: 1 / 1;
-  overflow: hidden;
-  container-type: size;
-}
-
-.lp-morning-day {
-  position: absolute;
-  inset: 0;
-}
-
-.lp-morning-veil {
-  display: none;
-}
-
-.lp-morning-copy {
-  display: grid;
-  gap: var(--lp-space-lg);
-  padding: var(--lp-space-xl) var(--lp-gutter) var(--lp-space-2xl);
-}
-
-.lp-morning-lead {
-  display: grid;
-  gap: var(--lp-space-lg);
-  justify-items: start;
-  max-width: 30rem;
-}
-
-.lp-morning-lead p {
-  margin: 0;
-  font-size: var(--lp-text-lg);
-  line-height: 1.45;
-  text-wrap: pretty;
-}
-
-/* The last screen is the first one again, by daylight: the words sit where they sat then. */
-@media (min-width: 60rem) and (min-aspect-ratio: 11/10) {
-  .lp-morning {
-    display: block;
-    min-height: 100vh;
-    min-height: 100svh;
-  }
-
-  .lp-morning-picture {
-    position: absolute;
-    inset: 0;
-  }
-
-  .lp-morning-veil {
-    position: absolute;
-    inset: 0;
-    display: block;
-    background:
-      linear-gradient(to bottom, color-mix(in oklch, var(--lp-night) 100%, transparent), color-mix(in oklch, var(--lp-night) 0%, transparent) 30%),
-      radial-gradient(52% 58% at 100% 100%, color-mix(in oklch, var(--lp-night) 86%, transparent), color-mix(in oklch, var(--lp-night) 0%, transparent) 72%);
-    pointer-events: none;
-  }
-
-  .lp-morning-copy {
-    position: absolute;
-    inset: 0;
-    padding: 0;
-    pointer-events: none;
-  }
-
-  .lp-morning-title {
-    position: absolute;
-    left: var(--lp-gutter);
-    top: clamp(5.75rem, 14svh, 9.25rem);
-    max-width: 11.5em;
-    font-size: min(var(--lp-text-h2) * 1.18, 9.4svh);
-  }
-
-  .lp-morning-lead {
-    position: absolute;
-    right: var(--lp-gutter);
-    bottom: clamp(2.25rem, 7svh, 4.5rem);
-    width: min(24.5rem, 30vw);
-    pointer-events: auto;
-  }
-}
-
-/* ---------------------------------------------------------------------------
- * The foot
- * ------------------------------------------------------------------------- */
-
-.lp-foot {
-  padding-block: var(--lp-space-2xl) var(--lp-space-xl);
-  border-top: 1px solid var(--lp-rule);
-  background: var(--lp-night);
-}
-
-.lp-foot-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--lp-space-xl);
-}
-
-.lp-foot-brand p,
-.lp-colophon p {
-  margin: var(--lp-space-xs) 0 0;
-  color: var(--lp-mist);
-}
-
-.lp-colophon h2 {
-  margin: 0;
-  font-family: var(--lp-font-ui);
-  font-size: var(--lp-text-sm);
-  font-weight: 600;
-  font-variant-numeric: normal;
-}
-
-.lp-colophon p {
-  max-width: 34rem;
-  font-size: var(--lp-text-ui);
-  line-height: 1.55;
-}
-
-.lp-foot-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-content: start;
-  gap: 0 var(--lp-space-lg);
-}
-
-.lp-foot-links a,
-.lp-foot-links button {
-  display: inline-flex;
   align-items: center;
-  min-height: 2.75rem;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--lp-chalk);
-  font-family: var(--lp-font-ui);
-  font-size: var(--lp-text-ui);
-  white-space: nowrap;
-  text-decoration: underline;
-  text-decoration-color: var(--lp-rule);
-  text-underline-offset: 0.3em;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-block: var(--space-5);
+  color: var(--color-ink);
+  font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.25rem);
+  font-weight: 560;
+  letter-spacing: -0.018em;
+  list-style: none;
   cursor: pointer;
 }
 
+.lx-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.lx-faq-item summary:focus-visible {
+  border-radius: var(--radius-control);
+}
+
+/* A plus that lays its upright down into a minus when the answer is open. */
+.lx-faq-sign {
+  position: relative;
+  flex: none;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  border: var(--rule-hair) solid var(--color-rule-strong);
+  border-radius: var(--radius-round);
+  transition:
+    background-color var(--dur-short) var(--ease-out),
+    border-color var(--dur-short) var(--ease-out),
+    color var(--dur-short) var(--ease-out),
+    transform var(--dur-quick) var(--ease-out);
+}
+
+.lx-faq-item summary:active .lx-faq-sign {
+  transform: scale(0.92);
+}
+
+.lx-faq-sign::before,
+.lx-faq-sign::after {
+  content: '';
+  position: absolute;
+  inset-block-start: calc(50% - 0.75px);
+  inset-inline-start: calc(50% - 0.3125rem);
+  inline-size: 0.625rem;
+  block-size: 1.5px;
+  background: currentColor;
+}
+
+.lx-faq-sign::after {
+  transform: rotate(90deg);
+  transition: transform var(--dur-short) var(--ease-out);
+}
+
+.lx-faq-item[open] .lx-faq-sign::after {
+  transform: none;
+}
+
+.lx-faq-item[open] .lx-faq-sign {
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.lx-faq-item p {
+  max-inline-size: 30em;
+  padding-block-end: var(--space-6);
+  text-wrap: pretty;
+}
+
+.lx-faq-item[open] p {
+  animation: lx-fade var(--dur-reveal) var(--ease-out) both;
+}
+
+/*
+ * Where the browser can size a closed answer to nothing and an open one to its
+ * words, the answer opens and closes rather than appearing. Elsewhere it
+ * appears, as a plain disclosure does.
+ */
+@supports selector(::details-content) {
+  .lx-faq {
+    interpolate-size: allow-keywords;
+  }
+
+  .lx-faq-item::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size var(--dur-open) var(--ease-in-out),
+      content-visibility var(--dur-open) allow-discrete;
+  }
+
+  .lx-faq-item[open]::details-content {
+    block-size: auto;
+  }
+}
+
 @media (hover: hover) and (pointer: fine) {
-  .lp-foot-links a:hover,
-  .lp-foot-links button:hover {
-    text-decoration-color: var(--lp-lamp);
+  .lx-faq-item:not([open]) summary:hover .lx-faq-sign {
+    border-color: var(--color-ink);
   }
 }
 
 @media (min-width: 60rem) {
-  .lp-foot-grid {
-    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr) auto;
-    gap: clamp(2rem, 5vw, 5rem);
+  .lx-questions-grid {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    align-items: start;
+    column-gap: var(--space-16);
   }
 
-  .lp-foot-links {
-    flex-direction: column;
-    gap: 0;
+  .lx-questions .lx-head {
+    position: sticky;
+    inset-block-start: 6.5rem;
   }
 }
 
-/* ---------------------------------------------------------------------------
- * Less motion
- * ------------------------------------------------------------------------- */
+/* -------------------------------------------------------------------- foot */
 
+.lx-foot {
+  padding-block-end: max(var(--space-5), env(safe-area-inset-bottom));
+}
+
+.lx-foot-close {
+  display: grid;
+  gap: var(--space-8);
+  padding: var(--space-close) var(--space-close-side);
+  border-radius: var(--radius-slab);
+}
+
+.lx-foot-line {
+  max-inline-size: 11em;
+  font-size: clamp(2.375rem, 1rem + 6.4vw, 5.75rem);
+  font-weight: 560;
+  line-height: 0.98;
+  letter-spacing: -0.048em;
+}
+
+/* The rule under the last word waits until the line is on screen, then draws as the headline's did. */
+.lx-foot-line .lx-under {
+  --under-wait: 160ms;
+}
+
+.lx-foot-line:not([data-seen]) .lx-under-rule,
+.lx-foot-line:not([data-seen]) .lx-under-carrier,
+.lx-foot-line:not([data-seen]) .lx-under-dot::after {
+  animation-play-state: paused;
+}
+
+.lx-foot-ways {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-6);
+}
+
+.lx-foot-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-6);
+  padding-block: var(--space-6) var(--space-2);
+  font-size: var(--text-small);
+  color: var(--color-muted);
+}
+
+.lx-foot-note {
+  flex: 1 1 16rem;
+}
+
+@media (min-width: 60rem) {
+  .lx-foot-close {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+}
+
+/* ----------------------------------------------------------------- fingers */
+
+/*
+ * Under a finger every control is at least 44px. This comes after every
+ * control's own rule on purpose, since it has to outrank the size each one
+ * gives itself for a mouse.
+ */
+@media (pointer: coarse) {
+  .lx-btn-small,
+  .lx-quiet,
+  .lx-nav-link,
+  .lx-tab,
+  .lx-row-link,
+  .lx-cycle-option span,
+  .lx-theme-option span {
+    min-block-size: 2.75rem;
+  }
+
+  .lx-brand {
+    min-inline-size: 2.75rem;
+    min-block-size: 2.75rem;
+  }
+
+  .lx-link {
+    padding-block: var(--space-3);
+    margin-block: calc(var(--space-3) * -1);
+  }
+}
+
+/* ------------------------------------------------------------------ motion */
+
+@keyframes lx-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.875rem);
+  }
+}
+
+/* A line rises out of a floor that stays where the line will rest: it travels its own height while its cover is drawn back by the same amount. */
+@keyframes lx-line {
+  from {
+    transform: translateY(100%);
+    clip-path: inset(0 0 100% 0);
+  }
+
+  to {
+    transform: none;
+    clip-path: inset(-0.5em);
+  }
+}
+
+@keyframes lx-unveil {
+  from {
+    transform: translateY(45%);
+    clip-path: inset(0 0 100% 0);
+  }
+
+  to {
+    transform: none;
+    clip-path: inset(-0.5em);
+  }
+}
+
+@keyframes lx-draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes lx-ride {
+  from {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+
+  12% {
+    opacity: 1;
+  }
+}
+
+@keyframes lx-roll {
+  from {
+    opacity: 0;
+    transform: translateY(35%);
+  }
+}
+
+@keyframes lx-ping {
+  from {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(2.8);
+  }
+}
+
+@keyframes lx-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes lx-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-0.375rem);
+  }
+}
+
+@keyframes lx-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+@keyframes lx-beat {
+  to {
+    opacity: 0.3;
+  }
+}
+
+/*
+ * Less motion: nothing travels. Entrances and the chart's reveal are simply
+ * there, the live dot holds still, and the marker on the ladder steps to its
+ * place without a glide. Transitions are already cut for the whole product in
+ * src/index.css, and Stage.tsx shows the finished placement instead of
+ * replaying it.
+ */
 @media (prefers-reduced-motion: reduce) {
-  .lp-ring path,
-  .lp-pencil-tick,
-  .lp-pencil-cross {
-    animation: none;
-    stroke-dashoffset: 0;
-  }
-
-  .lp-hero-title,
-  .lp-hero-lead {
-    transition: none;
-  }
-
-  .lp-nav[data-hidden] {
-    transform: none;
-  }
-
-  .lp-use:hover .lp-use-action .lp-arrow {
-    transform: none;
-  }
-
-  .lp-tag,
-  .lp-tag-slip,
-  .lp-film-frames,
-  .lp-plate-image {
-    transition: none;
+  .lx *,
+  .lx *::before,
+  .lx *::after {
+    animation: none !important;
   }
 }

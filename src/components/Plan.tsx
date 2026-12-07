@@ -11,15 +11,15 @@
  * are still being built carry an "in the works" mark wherever they are listed.
  */
 
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useEffect, useState } from 'react';
 import { m } from 'motion/react';
 import { ArrowUpRight, Check, CreditCard, Info, Users } from 'lucide-react';
 import { PLANS, PLAN_ORDER, TEAM_MIN_SEATS, dollars, monthlyEquivalent, yearlySaving, type BillingCycle, type Plan as PlanData, type PlanId } from '../../shared/plans';
 import { useAuth } from '../context/AuthContext';
 import { openBillingPortal, registerInterest, startCheckout, usePlan } from '../services/data/plan';
+import PageHead from './surface/PageHead';
 import '../styles/plan.css';
 
-type Vars = CSSProperties & Record<`--${string}`, string | number>;
 type Notice = { text: string; tone: 'ok' | 'error' | 'info' };
 
 const formatDate = (iso: string) => new Date(iso).toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' });
@@ -140,34 +140,26 @@ export default function Plan() {
 
   return (
     <div className="plan-page">
-      <header className="pl-hero">
-        <div className="pl-hero-copy">
-          <h1>Practice is free. Pro adds <em>contest prep.</em></h1>
-          <p className="pl-status">{status}</p>
-        </div>
-        {/* Three steps, each a little taller: the plans as a staircase rather than a table. */}
-        <div className="pl-steps" aria-hidden="true">
-          {PLAN_ORDER.map((id, index) => (
-            <div key={id} className={`pl-step${id === current ? ' is-here' : ''}`} style={{ '--h': (index + 1) / PLAN_ORDER.length, '--i': index } as Vars}>
-              <span>{id === current && <i />}</span><small>{PLANS[id].name}</small>
-            </div>
-          ))}
-        </div>
-      </header>
+      {/* The billing period sits beside the heading: it is the one control that changes every price below. */}
+      <PageHead
+        title={<>Practice is free. Pro adds <em>contest prep.</em></>}
+        lede={status}
+        aside={(
+          <div className="pg-segment pl-cycle" role="radiogroup" aria-label="Billing period">
+            {(['monthly', 'yearly'] as const).map(value => (
+              <button key={value} type="button" role="radio" aria-checked={cycle === value} onClick={() => setCycle(value)}>
+                {cycle === value && <m.i layoutId="pl-cycle-thumb" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
+                <span>{value === 'monthly' ? 'Monthly' : 'Yearly'}{value === 'yearly' && <em>save {saving}%</em>}</span>
+              </button>
+            ))}
+          </div>
+        )}
+      />
 
       {plan.preview && !plan.loading && (
-        <p className="pl-preview"><Info size={16} aria-hidden="true" /><span><b>Pro is in preview.</b> Checkout isn’t open yet, so everything Pro includes is unlocked for every account in the meantime. The prices below are what it will cost when it opens.</span></p>
+        <p className="pl-preview"><Info size={15} aria-hidden="true" /><span><b>Pro is in preview.</b> Checkout isn’t open yet, so everything Pro includes is unlocked for every account in the meantime. The prices below are what it will cost when it opens.</span></p>
       )}
       {notice && <p className={`pl-notice is-${notice.tone}`} role="status">{notice.text}</p>}
-
-      <div className="pl-cycle" role="radiogroup" aria-label="Billing period">
-        {(['monthly', 'yearly'] as const).map(value => (
-          <button key={value} type="button" role="radio" aria-checked={cycle === value} onClick={() => setCycle(value)}>
-            {cycle === value && <m.span layoutId="pl-cycle-thumb" className="pl-cycle-thumb" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
-            <span>{value === 'monthly' ? 'Monthly' : 'Yearly'}{value === 'yearly' && <em>save {saving}%</em>}</span>
-          </button>
-        ))}
-      </div>
 
       <div className="pl-grid">
         {PLAN_ORDER.map((id, index) => {

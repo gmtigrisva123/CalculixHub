@@ -456,53 +456,55 @@ export default function Profile({ userStats, completedProblems, problems, onLogo
 
   return (
     <div className="profile-page">
+      {/* The learner's record on one slate card: who they are, the rank they hold, and the five figures. Their name is the page's heading. */}
       <section className="pf-hero" aria-labelledby="pf-name">
-        <div className="pf-hero-main">
-          <div className="pf-face-wrap">
-            <svg className="pf-face-ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="57" /></svg>
+        <div className="pf-hero-top">
+          <div className="pf-hero-main">
             {profile
-              ? <button type="button" className="pf-face is-editable" onClick={() => setPhotoOpen(true)} aria-label="Change profile photo"><UserAvatar src={profile.avatar_url} seed={profile.id} /><span className="pf-face-badge" aria-hidden="true"><Camera size={14} strokeWidth={2.2} /></span></button>
+              ? <button type="button" className="pf-face is-editable" onClick={() => setPhotoOpen(true)} aria-label="Change profile photo"><UserAvatar src={profile.avatar_url} seed={profile.id} /><span className="pf-face-badge" aria-hidden="true"><Camera size={13} strokeWidth={2.2} /></span></button>
               : <div className="pf-face"><UserAvatar src={null} /></div>}
-          </div>
 
-          <div className="pf-identity">
-            <p className="pf-eyebrow">{profile ? <>{profile.username ? `@${profile.username}` : 'No username yet'}</> : 'Guest session'}</p>
-            <h1 id="pf-name">{displayName}</h1>
-            <p className="pf-chips">
-              <span className="pf-chip">{userStats.level ? `Practising at ${userStats.level}` : 'Not placed yet'}</span>
-              {userStats.rank > 0 && <span className="pf-chip">#{grouped(userStats.rank)} worldwide</span>}
-            </p>
-            {profile?.bio
-              ? <p className="pf-bio">{profile.bio}</p>
-              : <p className="pf-bio is-empty">{profile ? 'No bio yet. Say what you are working toward.' : 'You’re looking around as a guest, so nothing here is saved yet.'}</p>}
-            <ul className="pf-facts">
-              {profile?.country && <li><MapPin size={14} aria-hidden="true" />{profile.country}</li>}
-              {memberSince && <li><CalendarDays size={14} aria-hidden="true" />Joined {memberSince}</li>}
-              {profile && <li><Users size={14} aria-hidden="true" /><b>{grouped(profile.follower_count)}</b> {profile.follower_count === 1 ? 'follower' : 'followers'} · <b>{grouped(profile.following_count)}</b> following</li>}
-            </ul>
-            <div className="pf-actions">
-              {profile ? <>
-                <button type="button" className="pf-btn is-light" onClick={() => setEditOpen(true)}><PencilLine size={15} aria-hidden="true" />Edit profile</button>
-                <button type="button" className="pf-btn is-glass" onClick={() => setShareOpen(true)}><Share2 size={15} aria-hidden="true" />Share card</button>
-                <button type="button" className="pf-btn is-ghost" onClick={onLogout}><LogOut size={15} aria-hidden="true" />Sign out</button>
-              </> : <>
-                <a className="pf-btn is-light" href="/?auth=signup">Create a free account<ArrowUpRight size={15} aria-hidden="true" /></a>
-                <button type="button" className="pf-btn is-ghost" onClick={onLogout}><LogOut size={15} aria-hidden="true" />Leave</button>
-              </>}
+            <div className="pf-identity">
+              <p className="pf-eyebrow">{profile ? <>{profile.username ? `@${profile.username}` : 'No username yet'}</> : 'Guest session'}</p>
+              <h1 id="pf-name">{displayName}</h1>
+              <p className="pf-chips">
+                <span className="pf-chip">{userStats.level ? `Practising at ${userStats.level}` : 'Not placed yet'}</span>
+                {userStats.rank > 0 && <span className="pf-chip">#{grouped(userStats.rank)} worldwide</span>}
+              </p>
+              {profile?.bio
+                ? <p className="pf-bio">{profile.bio}</p>
+                : <p className="pf-bio is-empty">{profile ? 'No bio yet. Say what you are working toward.' : 'You’re looking around as a guest, so nothing here is saved yet.'}</p>}
+              <ul className="pf-facts">
+                {profile?.country && <li><MapPin size={14} aria-hidden="true" />{profile.country}</li>}
+                {memberSince && <li><CalendarDays size={14} aria-hidden="true" />Joined {memberSince}</li>}
+                {profile && <li><Users size={14} aria-hidden="true" /><b>{grouped(profile.follower_count)}</b> {profile.follower_count === 1 ? 'follower' : 'followers'} · <b>{grouped(profile.following_count)}</b> following</li>}
+              </ul>
+              <div className="pf-actions">
+                {profile ? <>
+                  <button type="button" className="pf-btn is-light" onClick={() => setEditOpen(true)}><PencilLine size={15} aria-hidden="true" />Edit profile</button>
+                  <button type="button" className="pf-btn is-glass" onClick={() => setShareOpen(true)}><Share2 size={15} aria-hidden="true" />Share card</button>
+                  <button type="button" className="pf-btn is-ghost" onClick={onLogout}><LogOut size={15} aria-hidden="true" />Sign out</button>
+                </> : <>
+                  <a className="pf-btn is-light" href="/?auth=signup">Create a free account<ArrowUpRight size={15} aria-hidden="true" /></a>
+                  <button type="button" className="pf-btn is-ghost" onClick={onLogout}><LogOut size={15} aria-hidden="true" />Leave</button>
+                </>}
+              </div>
             </div>
           </div>
-        </div>
 
-        <aside className="pf-ladder" aria-labelledby="pf-ladder-title">
-          <p className="pf-ladder-kicker" id="pf-ladder-title">Rank</p>
-          <p className="pf-ladder-name">{rank.name}</p>
-          <p className="pf-ladder-next">{nextTier ? <><b>{grouped(nextTier.minPoints - userStats.points)}</b> points to {nextTier.name}</> : 'The top of the ladder.'}</p>
-          <ol className="pf-rungs" style={{ '--p': ladder } as Vars}>
-            {RANK_TIERS.map((tier, index) => <li key={tier.name} className={index < tierIndex ? 'is-done' : index === tierIndex ? 'is-current' : undefined} aria-current={index === tierIndex ? 'step' : undefined}>
-              <i aria-hidden="true">{index < tierIndex && <Check size={10} strokeWidth={3.2} />}</i><span>{tier.name}</span><small>{grouped(tier.minPoints)}</small>
-            </li>)}
-          </ol>
-        </aside>
+          <aside className="pf-ladder" aria-labelledby="pf-ladder-title">
+            <p className="pf-ladder-kicker" id="pf-ladder-title">Rank</p>
+            <div className="pf-ladder-head">
+              <p className="pf-ladder-name">{rank.name}</p>
+              <p className="pf-ladder-next">{nextTier ? <><b>{grouped(nextTier.minPoints - userStats.points)}</b> points to {nextTier.name}</> : 'The top of the ladder.'}</p>
+            </div>
+            <ol className="pf-rungs" style={{ '--p': ladder } as Vars}>
+              {RANK_TIERS.map((tier, index) => <li key={tier.name} className={index < tierIndex ? 'is-done' : index === tierIndex ? 'is-current' : undefined} aria-current={index === tierIndex ? 'step' : undefined}>
+                <i aria-hidden="true">{index < tierIndex && <Check size={10} strokeWidth={3.2} />}</i><span>{tier.name}</span><small>{grouped(tier.minPoints)}</small>
+              </li>)}
+            </ol>
+          </aside>
+        </div>
 
         <dl className="pf-stats">
           <div><dt>Points</dt><dd><AnimatedNumber value={userStats.points} format={grouped} /></dd><Spark timeline={userStats.learningTimeline} /></div>

@@ -1,9 +1,11 @@
-/* Hallmark · macrostructure: floodlit stage → ticket board → rule strip (bespoke, inside the workspace system)
- * genre: playful · tone: competitive, warm, alive · anchor hue: steel blue (refresh.css --ac)
- * display and body: Geist · notation: Newsreader
- * Previous: a static orbit diagram beside a plain list. Current: a living stadium, ticket-cut matches, rules that act themselves out.
- * honest: pass (46) · chrome: pass (47) · tokens: pass (48) · contrast: pass (40–41) · mobile: pass (34, 49, 50–57)
- * Scope: the Arena lobby only. Everything is namespaced `al-`; arena-admin.css, which the Admin workspace shares, is untouched.
+/* The Arena lobby: page head → what is on → the match board → how a match works.
+ * genre: workspace paper with one slate instrument · tone: plain, precise, calm · anchor hue: steel blue (refresh.css --ac)
+ * display and body: Geist
+ * Previous: a floodlit stadium hero that carried the headline, with the next match and the four steps inside it.
+ * Current: the shared page head (styles/page.css), then the next or live match as the lobby's one slate card (a single
+ * quiet line when there is nothing to count down to), then the board. The steps and the house rules close the page.
+ * Scope: the Arena lobby only. Everything is namespaced `al-`, or sits under `.arena-space.is-lobby`; a running match
+ * and arena-admin.css, which the Admin workspace shares, are untouched.
  */
 
 /* --------------------------------------------------------------------------
@@ -15,10 +17,10 @@
   --al-math: 'Newsreader', Georgia, serif;
   --al-ease: cubic-bezier(.32, .72, 0, 1);
 
-  /* The stage is a floodlit night arena in both themes. ArenaStage reads these. */
-  --al-stage-top: #284350;
-  --al-stage-bottom: #172730;
-  --al-stage-edge: #36525d;
+  /* Slate: the surface the one live instrument sits on, taken from the shell's shared slate (styles/shell.css). It is dark in both themes. ArenaStage reads the same names. */
+  --al-stage-top: var(--ws-slate-hi, #1b3039);
+  --al-stage-bottom: var(--ws-slate, #0f1d23);
+  --al-stage-edge: var(--ws-slate-line, #36525d);
   --al-stage-ink: #f4f1e8;
   --al-stage-muted: #a9bcc1;
   --al-stage-glow: #afcbd3;
@@ -34,11 +36,9 @@
   --al-stage-veil: rgb(255 255 255 / .06);
   --al-stage-veil-strong: rgb(255 255 255 / .1);
   --al-stage-rule: rgb(255 255 255 / .13);
-  --al-stage-grid: rgb(255 255 255 / .035);
   --al-stage-shade: rgb(6 14 18 / .3);
-  --al-stage-bloom: rgb(175 203 211 / .17);
   --al-stage-live-veil: rgb(255 159 127 / .14);
-  --al-stage-drop: 0 44px 80px -50px rgb(17 34 42 / .75);
+  --al-card-drop: 0 18px 34px -26px rgb(17 34 42 / .7);
 
   /* The four domains on paper, for crests and ticket accents. Each clears 4.5:1 on the ticket. */
   --al-alg: #8f5f17;
@@ -51,10 +51,7 @@
 }
 
 :root[data-theme='dark'] .arena-space {
-  --al-stage-top: #19303a;
-  --al-stage-bottom: #0e181d;
-  --al-stage-edge: #2c434c;
-  --al-stage-drop: 0 44px 80px -50px rgb(0 0 0 / .9);
+  --al-card-drop: 0 18px 34px -24px rgb(0 0 0 / .8);
   --al-alg: #e1ad66;
   --al-geo: #4fb8a8;
   --al-com: #a98cf8;
@@ -64,213 +61,148 @@
 }
 
 /* --------------------------------------------------------------------------
- * Hero: the floodlit stage
+ * The lobby's frame
  * ------------------------------------------------------------------------ */
 
-.al-hero {
-  container: al-hero / inline-size;
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  margin: 0 0 28px;
-  border: 1px solid var(--al-stage-edge);
-  border-radius: 28px;
-  color: var(--al-stage-ink);
-  background:
-    radial-gradient(65% 80% at 76% 44%, var(--al-stage-bloom), transparent 72%),
-    linear-gradient(155deg, var(--al-stage-top), var(--al-stage-bottom) 72%);
-  box-shadow: var(--al-stage-drop);
-}
-.al-hero::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image: linear-gradient(var(--al-stage-grid) 1px, transparent 1px), linear-gradient(90deg, var(--al-stage-grid) 1px, transparent 1px);
-  background-size: 32px 32px;
-  -webkit-mask-image: radial-gradient(120% 100% at 70% 40%, #000 30%, transparent 82%);
-  mask-image: radial-gradient(120% 100% at 70% 40%, #000 30%, transparent 82%);
-}
-.al-hero :focus-visible { outline-color: var(--al-stage-glow); }
-.al-hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
-  grid-template-areas: 'copy stage' 'foot stage';
-  grid-template-rows: auto 1fr;
-  min-height: 548px;
-}
-.al-hero-copy { grid-area: copy; min-width: 0; padding: 40px 0 8px 44px; }
-.al-hero-foot { grid-area: foot; display: grid; align-content: end; gap: 28px; min-width: 0; padding: 20px 0 36px 44px; }
-
-.al-title {
-  min-width: 0;
-  margin: 0 0 16px;
-  font-family: var(--al-display);
-  font-size: clamp(2.2rem, 5cqi, 4.1rem);
-  font-weight: 650;
-  line-height: 1.04;
-  letter-spacing: -.05em;
-  color: var(--al-stage-ink);
-  overflow-wrap: anywhere;
-}
-.al-title-line { display: block; }
-.al-title-accent { position: relative; width: fit-content; max-width: 100%; padding-bottom: .1em; color: var(--al-stage-glow); }
-.al-word { display: inline-block; overflow: hidden; vertical-align: top; margin-bottom: -.12em; padding: 0 .03em .12em; }
-.al-word > span { display: inline-block; }
-.al-underline { position: absolute; left: 0; bottom: -.08em; width: 100%; height: .3em; overflow: visible; }
-.al-underline path { fill: none; stroke: var(--al-stage-pencil); stroke-width: 2; stroke-linecap: round; }
-.al-lead { max-width: 46ch; margin: 0; font-size: clamp(15px, 1.7cqi, 18px); line-height: 1.6; color: var(--al-stage-muted); text-wrap: pretty; }
-
-/* The stage itself */
-.al-stage { grid-area: stage; position: relative; min-width: 0; min-height: 440px; }
-.al-stage canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
-.al-stage-caption { position: absolute; left: 24px; bottom: 16px; z-index: 1; display: grid; gap: 4px; max-width: calc(100% - 192px); margin: 0; pointer-events: none; }
-.al-stage-caption span { font-size: 12px; font-weight: 550; color: var(--al-stage-muted); }
-.al-stage-caption strong { display: block; overflow: hidden; font-family: var(--al-math); font-size: 15.5px; font-weight: 500; line-height: 1.3; color: var(--al-stage-ink); text-overflow: ellipsis; white-space: nowrap; }
-.al-stage-controls { position: absolute; right: 20px; bottom: 16px; z-index: 1; display: flex; align-items: center; gap: 12px; }
-.al-stage-hint { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--al-stage-muted); white-space: nowrap; animation: al-breathe 4s var(--al-ease) infinite; }
-.al-stage-pause {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border: 1px solid var(--al-stage-rule);
-  border-radius: 50%;
-  background: var(--al-stage-shade);
-  color: var(--al-stage-ink);
-  cursor: pointer;
-  transition: background-color .2s, border-color .2s, transform .16s;
-}
-.al-stage-pause[aria-pressed='true'] { border-color: var(--al-stage-glow); color: var(--al-stage-glow); }
-.al-stage-pause:active { transform: scale(.92); }
-
-/* What is on next: straight on the stage, no card of its own */
-.al-next { display: grid; gap: 16px; max-width: 480px; padding-top: 24px; border-top: 1px solid var(--al-stage-rule); }
-.al-next-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-width: 0; }
-.al-next-head strong { min-width: 0; font-family: var(--al-display); font-size: 17px; font-weight: 650; letter-spacing: -.02em; overflow-wrap: anywhere; }
-.al-pill { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: 999px; background: var(--al-stage-veil-strong); color: var(--al-stage-glow); font-size: 10.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
-.al-next.is-live .al-pill { background: var(--al-stage-live-veil); color: var(--al-stage-live); }
-.al-next-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 20px; }
-.al-next-label { display: block; margin-bottom: 8px; font-size: 11px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: var(--al-stage-muted); }
-.al-count { display: flex; gap: 8px; }
-.al-count-unit { display: grid; justify-items: center; gap: 4px; min-width: 56px; padding: 8px; border: 1px solid var(--al-stage-rule); border-radius: 12px; background: var(--al-stage-shade); }
-.al-count-digits { display: flex; font-family: var(--al-display); font-size: clamp(24px, 2.9cqi, 31px); font-weight: 650; line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-.al-digit { position: relative; display: inline-block; width: .64em; height: 1.08em; overflow: hidden; }
-.al-digit > span { position: absolute; inset: 0; display: grid; place-items: center; }
-.al-count-unit small { font-size: 9.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--al-stage-muted); }
-.al-next-find {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 8px 16px;
-  border: 1px solid var(--al-stage-rule);
-  border-radius: 12px;
-  background: transparent;
-  color: var(--al-stage-ink);
-  font: inherit;
-  font-size: 13.5px;
-  font-weight: 650;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background-color .2s, border-color .2s, transform .16s;
-}
-.al-next-find:active { transform: scale(.97); }
-.al-next.is-quiet { grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 16px; }
-.al-next.is-quiet > svg { margin-top: 2px; color: var(--al-stage-glow); }
-.al-next.is-quiet strong { display: block; font-family: var(--al-display); font-size: 17px; font-weight: 650; letter-spacing: -.02em; }
-.al-next.is-quiet p { margin: 4px 0 0; font-size: 14px; line-height: 1.55; color: var(--al-stage-muted); }
-.al-next.is-waiting { gap: 12px; }
-
-.al-dot { position: relative; display: inline-block; flex-shrink: 0; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
-.al-dot::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: currentColor; animation: al-ping 1.8s var(--al-ease) infinite; }
-
-/* Register · Enter · Think · Finish */
-.al-journey { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 480px; margin: 0; padding: 0; list-style: none; }
-.al-journey::before,
-.al-journey::after { content: ''; position: absolute; top: 15.5px; left: 12.5%; right: 12.5%; height: 1px; }
-.al-journey::before { background: var(--al-stage-rule); }
-.al-journey::after { background: linear-gradient(90deg, transparent, var(--al-stage-glow)); transform-origin: left; animation: al-rail 5.4s linear infinite; }
-.al-journey li { position: relative; z-index: 1; display: grid; justify-items: center; gap: 8px; font-size: 12.5px; font-weight: 600; color: var(--al-stage-muted); }
-.al-journey-icon { position: relative; display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--al-stage-rule); border-radius: 50%; background: var(--al-stage-bottom); color: var(--al-stage-glow); animation: al-step 5.4s var(--al-ease) infinite; animation-delay: calc(var(--i) * 1.44s); }
-.al-journey-icon::after { content: ''; position: absolute; inset: -5px; border: 1px solid var(--al-stage-glow); border-radius: 50%; opacity: 0; animation: al-halo 5.4s var(--al-ease) infinite; animation-delay: inherit; }
-
-/* The LED band */
+/* The lobby starts where every workspace page starts and is as wide as they are; the shell already pads the page. */
+.arena-space.is-lobby { max-width: none; padding: 0; }
 
 /* Inside a match the page opens on the match's own title, with no label above it. */
 .arena-space .arena-heading h1 { margin-top: 0; }
 
 /* --------------------------------------------------------------------------
+ * What is on
+ * ------------------------------------------------------------------------ */
+
+/* Nothing to count down to: one quiet line. */
+.al-next.is-quiet { display: flex; align-items: flex-start; gap: 10px; margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--ct-muted); }
+.al-next.is-quiet > svg { flex: none; margin-top: 2px; color: var(--ct-subtle); }
+.al-next.is-quiet strong { font-weight: 600; color: var(--ct); }
+
+/* A live or upcoming match: the lobby's one slate card. */
+.al-next.is-card {
+  container: al-next / inline-size;
+  margin: 0;
+  border: 1px solid var(--al-stage-edge);
+  border-radius: 20px;
+  color: var(--al-stage-ink);
+  background: linear-gradient(150deg, var(--al-stage-top), var(--al-stage-bottom) 82%);
+  box-shadow: var(--al-card-drop);
+}
+.al-next.is-card :focus-visible { outline-color: var(--al-stage-glow); }
+.al-next-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 16px 28px; padding: 18px 22px; }
+.al-next-main { display: grid; justify-items: start; gap: 6px; min-width: 0; }
+.al-pill { display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px; border-radius: 999px; background: var(--al-stage-veil-strong); color: var(--al-stage-glow); font-size: 10.5px; font-weight: 700; line-height: 1.3; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
+.al-next.is-live .al-pill { background: var(--al-stage-live-veil); color: var(--al-stage-live); }
+.al-next-title { min-width: 0; margin: 0; font: 600 clamp(18px, 2.4cqi, 22px)/1.25 var(--al-display); letter-spacing: -.025em; color: var(--al-stage-ink); overflow-wrap: anywhere; }
+.al-next-meta { display: flex; flex-wrap: wrap; gap: 0 14px; margin: 0; padding: 0; list-style: none; font-size: 13.5px; line-height: 1.5; color: var(--al-stage-muted); }
+.al-next-clock { display: grid; gap: 6px; margin: 0; }
+.al-next-label { font-size: 10.5px; font-weight: 700; line-height: 1.3; letter-spacing: .12em; text-transform: uppercase; color: var(--al-stage-muted); }
+.al-count { display: flex; gap: 6px; }
+.al-count-unit { display: grid; justify-items: center; gap: 3px; min-width: 52px; padding: 7px 8px 6px; border: 1px solid var(--al-stage-rule); border-radius: 11px; background: var(--al-stage-shade); }
+.al-count-digits { font: 600 24px/1 var(--al-display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.al-count-unit small { font-size: 9.5px; font-weight: 700; line-height: 1.2; letter-spacing: .12em; text-transform: uppercase; color: var(--al-stage-muted); }
+.al-next-find {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--al-stage-ink);
+  color: var(--al-stage-sign);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform .16s var(--al-ease), background-color .16s;
+}
+.al-next-find:active { transform: scale(.97); }
+
+.al-dot { position: relative; display: inline-block; flex-shrink: 0; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.al-dot::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: currentColor; animation: al-ping 1.8s var(--al-ease) infinite; }
+
+/* --------------------------------------------------------------------------
+ * Notes: one line each, under what is on. A running match keeps its own boxes.
+ * ------------------------------------------------------------------------ */
+
+.arena-space.is-lobby :is(.arena-notice, .arena-note) { position: relative; margin: 10px 0 0; padding: 0 0 0 26px; border: 0; border-radius: 0; font-size: 13.5px; line-height: 1.5; color: var(--ct-muted); }
+.arena-space.is-lobby :is(.arena-notice, .arena-note) > svg { position: absolute; top: 2px; left: 0; color: var(--ct-subtle); }
+/* Something went wrong: the same line, in the colour that says so. */
+.arena-space.is-lobby .arena-notice { color: var(--ct); font-weight: 500; }
+.arena-space.is-lobby .arena-notice > svg { color: var(--st-critical); }
+.arena-space.is-lobby .arena-note a { color: var(--ac-text); font-weight: 600; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 30%, transparent); text-underline-offset: 3px; white-space: nowrap; transition: text-decoration-color .16s; }
+/* An inline link's own padding widens what a finger can hit without moving the line it sits on. */
+@media (pointer: coarse) { .arena-space.is-lobby .arena-note a { padding-block: 13px; } }
+
+/* --------------------------------------------------------------------------
  * The match board
  * ------------------------------------------------------------------------ */
 
-.al-board { container: al-board / inline-size; margin-top: 52px; }
-.al-board-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 20px; margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--ln); }
-.al-board-head h2 { min-width: 0; margin: 0; font-family: var(--al-display); font-size: clamp(26px, 3vw, 34px); font-weight: 650; line-height: 1.1; letter-spacing: -.04em; color: var(--ct); overflow-wrap: anywhere; }
-.al-board-count { display: flex; align-items: center; gap: 8px; margin: 8px 0 0; font-size: 13.5px; color: var(--ct-muted); }
+.al-board { container: al-board / inline-size; margin-top: 30px; }
+/* Refresh keeps its place on the title's row at every width; the title's side gives way first. */
+.al-board-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px 14px; margin-bottom: 16px; }
+.al-board-head h2 { min-width: 0; margin: 0; font: 560 clamp(20px, 2vw, 24px)/1.2 var(--al-display); letter-spacing: -.03em; color: var(--ct); }
+.al-board-count { display: flex; align-items: center; gap: 8px; margin: 4px 0 0; font-size: 13.5px; line-height: 1.4; color: var(--ct-muted); }
 .al-board-count::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--ac); }
-.al-refresh svg { transition: transform .6s var(--al-ease); }
-.al-refresh:active:not(:disabled) svg { transform: rotate(-200deg); transition-duration: .3s; }
-.al-board-list { display: grid; gap: 16px; }
+.al-refresh svg { transition: transform .3s var(--al-ease); }
+.al-refresh:active:not(:disabled) svg { transform: rotate(-180deg); }
+.al-board-list { display: grid; gap: 14px; }
 
-/* A match, cut like a ticket */
+/* A match, cut like a ticket. The padding is the stub's and the body's, so the stub reaches the ticket's edges and
+ * its two notches sit on them (arena-admin.css pads every .arena-match). */
 .al-ticket {
   --al-hue: var(--al-geo);
+  --al-stub: 136px;
   position: relative;
-  isolation: isolate;
   display: grid;
-  grid-template-columns: 152px minmax(0, 1fr);
+  grid-template-columns: var(--al-stub) minmax(0, 1fr);
+  padding: 0;
   border: 1px solid var(--ln);
   border-radius: 22px;
   background: var(--sf-raised);
-  transition: border-color .3s;
 }
-/* The ticket lights up in its own hue under the pointer; it is not a link, so it does not lift. */
-.al-ticket::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  background: radial-gradient(380px circle at var(--al-mx, 50%) var(--al-my, 50%), color-mix(in srgb, var(--al-hue) 11%, transparent), transparent 65%);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity .35s;
-}
+/* The ring "Find it on the board" draws round a ticket: opacity and scale only. */
+.al-ticket::after { content: ''; position: absolute; inset: -5px; border: 2px solid var(--al-hue); border-radius: 26px; opacity: 0; pointer-events: none; }
+.al-ticket.is-found::after { animation: al-found 1.6s var(--al-ease); }
 .al-ticket:focus { outline: none; }
 .al-ticket:focus-visible { outline: 2px solid var(--al-hue); outline-offset: 4px; }
-.al-ticket.is-found { animation: al-found 1.6s var(--al-ease); }
 
-.al-ticket-stub { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; padding: 24px 20px 20px 24px; border-right: 1.5px dashed var(--ln-strong); }
+.al-ticket-stub { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; padding: 20px 16px 18px 22px; border-right: 1.5px dashed var(--ln-strong); }
 .al-ticket-stub::before,
-.al-ticket-stub::after { content: ''; position: absolute; right: -10.5px; width: 19px; height: 19px; border: 1px solid var(--ln); border-radius: 50%; background: var(--sf); transition: border-color .3s; }
+.al-ticket-stub::after { content: ''; position: absolute; right: -10.5px; width: 19px; height: 19px; border: 1px solid var(--ln); border-radius: 50%; background: var(--sf); }
 .al-ticket-stub::before { top: -10px; clip-path: inset(50% -2px -2px -2px); }
 .al-ticket-stub::after { bottom: -10px; clip-path: inset(-2px -2px 50% -2px); }
-.al-stub-month { font-size: 11.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--al-hue); }
-.al-stub-day { font-family: var(--al-display); font-size: 46px; font-weight: 650; line-height: .95; letter-spacing: -.05em; color: var(--ct); }
-.al-stub-time { font-size: 12.5px; color: var(--ct-muted); white-space: nowrap; }
-.al-crest { width: 72px; height: 72px; margin-top: auto; padding-top: 16px; overflow: visible; color: var(--al-hue); transition: transform 1.2s var(--al-ease); }
+.al-stub-month { font-size: 11px; font-weight: 700; line-height: 1.3; letter-spacing: .14em; text-transform: uppercase; color: var(--al-hue); }
+.al-stub-day { font-family: var(--al-display); font-size: 38px; font-weight: 600; line-height: .95; letter-spacing: -.045em; color: var(--ct); }
+.al-stub-time { font-size: 12.5px; line-height: 1.4; color: var(--ct-muted); white-space: nowrap; }
+.al-crest { width: 46px; height: 46px; margin-top: auto; padding-top: 12px; box-sizing: content-box; overflow: visible; color: var(--al-hue); }
 .al-crest circle { fill: color-mix(in srgb, var(--al-hue) 7%, transparent); stroke: color-mix(in srgb, var(--al-hue) 28%, transparent); stroke-width: 1; }
-.al-crest path { fill: none; stroke: currentColor; stroke-width: 1.15; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; animation: al-draw 2.4s var(--al-ease) .2s backwards; }
-.al-ticket.is-live .al-crest { animation: al-spin 32s linear infinite; }
+.al-crest path { fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linejoin: round; }
 
-.al-ticket-body { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 28px; min-width: 0; padding: 24px 24px 24px 32px; }
-.al-ticket-info { display: grid; flex: 1 1 320px; gap: 8px; min-width: 0; }
-.al-ticket-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
-.al-ticket .al-status { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: 999px; background: var(--sf-sunken); color: var(--ct-muted); font-size: 11px; font-weight: 700; line-height: 1.35; letter-spacing: .1em; text-transform: uppercase; }
+.al-ticket-body { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 28px; min-width: 0; padding: 20px 22px 20px 28px; }
+.al-ticket-info { display: grid; flex: 1 1 320px; gap: 6px; min-width: 0; }
+.al-ticket-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.al-ticket .al-status { display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px; border-radius: 999px; background: var(--sf-sunken); color: var(--ct-muted); font-size: 10.5px; font-weight: 700; line-height: 1.3; letter-spacing: .1em; text-transform: uppercase; }
 .al-ticket.is-live .al-status { background: color-mix(in srgb, var(--al-live) 12%, transparent); color: var(--al-live); }
 .al-ticket.is-upcoming .al-status { background: color-mix(in srgb, var(--al-hue) 12%, transparent); color: color-mix(in srgb, var(--al-hue) 72%, var(--ct)); }
-.al-ticket-clock { font-size: 13px; font-weight: 650; color: var(--ct); font-variant-numeric: tabular-nums; }
-.al-ticket h3 { min-width: 0; margin: 4px 0 0; font-family: var(--al-display); font-size: clamp(21px, 2.3vw, 27px); font-weight: 650; line-height: 1.18; letter-spacing: -.035em; color: var(--ct); overflow-wrap: anywhere; }
-.al-ticket-desc { max-width: 62ch; margin: 0; font-size: 15px; line-height: 1.6; color: var(--ct-muted); }
-.al-ticket-meta { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 4px 0 0; padding: 0; list-style: none; font-size: 13.5px; color: var(--ct-muted); }
-.al-ticket-meta li { display: inline-flex; align-items: center; gap: 8px; }
+.al-ticket-clock { font-size: 13px; font-weight: 600; color: var(--ct); font-variant-numeric: tabular-nums; }
+.al-ticket h3 { min-width: 0; margin: 2px 0 0; font: 600 clamp(17px, 1.7vw, 20px)/1.25 var(--al-display); letter-spacing: -.025em; color: var(--ct); overflow-wrap: anywhere; }
+.al-ticket-desc { max-width: 62ch; margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--ct-muted); }
+.al-ticket-meta { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 2px 0 0; padding: 0; list-style: none; font-size: 13.5px; color: var(--ct-muted); }
+.al-ticket-meta li { display: inline-flex; align-items: center; gap: 7px; }
 .al-ticket-meta svg { color: var(--al-hue); }
 .al-ticket .arena-match-actions { flex: 0 1 auto; align-items: center; margin-top: 0; }
-.al-ticket .arena-action-hint { max-width: 200px; }
-.al-ticket-progress { position: absolute; left: 24px; right: 24px; bottom: -1px; height: 3px; overflow: hidden; border-radius: 3px; background: color-mix(in srgb, var(--al-live) 14%, transparent); }
-.al-ticket-progress > span { display: block; height: 100%; background: linear-gradient(90deg, color-mix(in srgb, var(--al-live) 40%, transparent), var(--al-live)); transform-origin: left; transition: transform 1s linear; }
+.al-ticket .arena-match-actions button { white-space: nowrap; }
+.al-ticket .arena-action-hint { max-width: 200px; line-height: 1.4; }
+/* How far through its window a live match is, drawn under the body so it stays clear of the stub's notch. */
+.al-ticket-progress { position: absolute; left: calc(var(--al-stub) + 28px); right: 22px; bottom: -1px; height: 3px; overflow: hidden; border-radius: 3px; background: color-mix(in srgb, var(--al-live) 14%, transparent); }
+.al-ticket-progress > span { display: block; height: 100%; background: linear-gradient(90deg, color-mix(in srgb, var(--al-live) 40%, transparent), var(--al-live)); transform-origin: left; }
 
 /* Loading and empty */
 .al-ticket-ghost { pointer-events: none; }
@@ -282,163 +214,153 @@
 .al-skel.is-tall { width: 62%; height: 32px; }
 .al-skel.is-title { width: 55%; height: 24px; }
 .al-skel.is-wide { width: 80%; }
-.al-next .al-skel { background: var(--al-stage-veil-strong); }
-.al-next .al-skel::after { background: linear-gradient(90deg, transparent, var(--al-stage-veil-strong), transparent); }
 
-.al-empty { display: grid; justify-items: center; gap: 8px; padding: 36px 20px 44px; border: 1px dashed var(--ln-strong); border-radius: 22px; background: var(--sf-raised); text-align: center; }
-.al-empty-art { width: 180px; height: auto; margin-bottom: 8px; overflow: visible; color: var(--ac); }
-.al-empty-rim { fill: none; stroke: var(--ln-strong); stroke-width: 1.2; }
-.al-empty-field { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-dasharray: 5 8; opacity: .6; transform-box: fill-box; transform-origin: center; animation: al-spin 26s linear infinite; }
-.al-empty-seat { fill: currentColor; opacity: .3; transform-box: fill-box; transform-origin: center; animation: al-seat 3.6s var(--al-ease) infinite; animation-delay: calc(var(--i) * .2s); }
-.al-empty-flag { fill: none; stroke: var(--al-live); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.al-empty.is-offline .al-empty-art { color: var(--ct-subtle); }
-.al-empty.is-offline .al-empty-flag { stroke: var(--ct-subtle); }
-.al-empty.is-offline .al-empty-field,
-.al-empty.is-offline .al-empty-seat { animation: none; }
-.al-empty h3 { min-width: 0; margin: 0; font-family: var(--al-display); font-size: 24px; font-weight: 650; letter-spacing: -.03em; color: var(--ct); overflow-wrap: anywhere; }
-.al-empty p { max-width: 46ch; margin: 0; color: var(--ct-muted); }
+/* The shared empty state (styles/page.css), a little shorter: the board's head already says what is wrong. */
+.al-empty.pg-empty { padding-block: clamp(28px, 4vw, 44px); }
+.al-empty.is-offline .pg-empty-mark { color: var(--ct-subtle); }
 
 /* --------------------------------------------------------------------------
- * The house rules: one strip, three segments, each drawing beside its words
+ * How a match works: the four steps as one slim strip, then the house rules
  * ------------------------------------------------------------------------ */
 
-.al-rules { container: al-rules / inline-size; margin-top: 52px; }
-.al-rules-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--ln); border-radius: 22px; background: var(--sf-raised); }
-.al-rule { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 16px; min-width: 0; padding: 24px; }
+.al-rules { container: al-rules / inline-size; margin-top: 44px; }
+.al-rules-title { margin: 0 0 14px; font: 560 clamp(20px, 2vw, 24px)/1.2 var(--al-display); letter-spacing: -.03em; color: var(--ct); }
+.al-rules-panel { border: 1px solid var(--ln); border-radius: 22px; background: var(--sf-raised); }
+
+/* Register · Enter · Think · Finish */
+.al-journey { position: relative; display: flex; align-items: center; margin: 0; padding: 13px 24px; border-bottom: 1px solid var(--ln); list-style: none; counter-reset: al-step; font-size: 13.5px; font-weight: 600; line-height: 1.3; color: var(--ct); }
+.al-journey li { display: flex; align-items: center; gap: 9px; min-width: 0; counter-increment: al-step; white-space: nowrap; }
+.al-journey li:not(:last-child) { flex: 1; }
+.al-journey li::before { content: counter(al-step); display: grid; place-items: center; flex: none; width: 22px; height: 22px; border: 1px solid var(--ln-strong); border-radius: 50%; background: var(--sf); color: var(--ct-muted); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.al-journey li:not(:last-child)::after { content: ''; flex: 1; min-width: 10px; height: 1px; margin: 0 14px 0 5px; background: var(--ln-strong); }
+
+.al-rules-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.al-rule { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 16px; min-width: 0; padding: 20px 24px 22px; }
 .al-rule + .al-rule { border-left: 1px solid var(--ln); }
-.al-rule-art { display: flex; align-items: center; height: 44px; margin-top: 4px; color: var(--ac); }
-.al-rule h3 { min-width: 0; margin: 0 0 4px; font-family: var(--al-display); font-size: 17px; font-weight: 650; line-height: 1.3; letter-spacing: -.02em; color: var(--ct); overflow-wrap: anywhere; }
-.al-rule p { margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--ct-muted); }
+.al-rule-art { display: flex; align-items: center; height: 40px; margin-top: 3px; color: var(--ac); }
+.al-rule h3 { min-width: 0; margin: 0 0 3px; font: 600 15px/1.35 var(--al-display); letter-spacing: -.015em; color: var(--ct); overflow-wrap: anywhere; }
+.al-rule p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--ct-muted); }
 .al-art { width: auto; height: 100%; overflow: visible; }
 
+/* The three drawings are still: each rule shows the state its old loop came to rest in. */
 .al-pip-ring { fill: var(--sf); stroke: var(--ln-strong); stroke-width: 1.5; }
-.al-pip-mark { fill: none; stroke: var(--ct-subtle); stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; transform-box: fill-box; transform-origin: center; animation: al-miss 6s var(--al-ease) infinite both; }
-.al-pip-1 .al-pip-mark { animation-delay: .8s; }
-.al-pip-2 .al-pip-mark { stroke: var(--al-hit); stroke-width: 2.7; animation-name: al-mark; animation-delay: 1.6s; }
-.al-pip-2 .al-pip-ring { fill: color-mix(in srgb, var(--al-hit) 12%, var(--sf)); stroke: var(--al-hit); animation: al-ring 6s var(--al-ease) 1.6s infinite both; }
-.al-pip-points { fill: var(--al-hit); font-size: 11px; font-weight: 700; text-anchor: middle; animation: al-points 6s var(--al-ease) 1.6s infinite both; }
+.al-pip-mark { fill: none; stroke: var(--ct-subtle); stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+.al-pip-2 .al-pip-mark { stroke: var(--al-hit); stroke-width: 2.7; }
+.al-pip-2 .al-pip-ring { fill: color-mix(in srgb, var(--al-hit) 12%, var(--sf)); stroke: var(--al-hit); }
+.al-pip-points { fill: var(--al-hit); font-size: 11px; font-weight: 700; text-anchor: middle; }
 
 .al-clock-face { fill: var(--sf); stroke: var(--ln-strong); stroke-width: 1.5; }
-.al-clock-sweep { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: .25; transform: rotate(-90deg); transform-origin: 32px 32px; animation: al-sweep 6s linear infinite; }
+.al-clock-sweep { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: .25; transform: rotate(-90deg); transform-origin: 32px 32px; }
 .al-clock-ticks line { stroke: var(--ct-subtle); stroke-width: 1.2; }
-.al-clock-hand { stroke: var(--ct); stroke-width: 2; stroke-linecap: round; transform: rotate(270deg); transform-origin: 32px 32px; animation: al-turn 6s linear infinite; }
+.al-clock-hand { stroke: var(--ct); stroke-width: 2; stroke-linecap: round; transform: rotate(270deg); transform-origin: 32px 32px; }
 .al-clock-hub { fill: var(--ct); }
 .al-sync { stroke: var(--ln-strong); stroke-width: 1.5; stroke-dasharray: 2 4; }
-.al-sync-dot { fill: currentColor; animation: al-sync 2s var(--al-ease) infinite; }
+.al-sync-dot { fill: currentColor; }
 .al-server rect { fill: var(--sf); stroke: var(--ln-strong); stroke-width: 1.5; }
-.al-server-led { fill: var(--al-hit); animation: al-breathe 2s var(--al-ease) infinite; }
-.al-server-led.is-late { animation-delay: 1s; }
+.al-server-led { fill: var(--al-hit); }
 
-.al-bar { transform-box: fill-box; transform-origin: 50% 100%; animation: al-rise 6s var(--al-ease) infinite both; }
-.al-bar-1 { fill: currentColor; animation-delay: .25s; }
+.al-bar-1 { fill: currentColor; }
 .al-bar-2 { fill: color-mix(in srgb, currentColor 55%, var(--sf-raised)); }
-.al-bar-3 { fill: color-mix(in srgb, currentColor 32%, var(--sf-raised)); animation-delay: .5s; }
-.al-podium-star { fill: var(--al-alg); transform-box: fill-box; transform-origin: center; animation: al-star 6s var(--al-ease) .25s infinite both; }
+.al-bar-3 { fill: color-mix(in srgb, currentColor 32%, var(--sf-raised)); }
+.al-podium-star { fill: currentColor; }
 .al-podium-floor { stroke: var(--ln-strong); stroke-width: 1.5; stroke-linecap: round; }
 
 /* --------------------------------------------------------------------------
- * Hover, only where there is a pointer to hover with. One effect per element.
+ * Hover, only where there is a pointer to hover with
  * ------------------------------------------------------------------------ */
 
 @media (hover: hover) and (pointer: fine) {
-  .al-stage-pause:hover { background: var(--al-stage-veil-strong); }
-  .al-next-find:hover { border-color: var(--al-stage-glow); background: var(--al-stage-veil); }
-  .al-ticket:hover { border-color: color-mix(in srgb, var(--al-hue) 45%, var(--ln)); }
-  .al-ticket:hover::before { opacity: 1; }
-  .al-ticket:hover .al-ticket-stub::before,
-  .al-ticket:hover .al-ticket-stub::after { border-color: color-mix(in srgb, var(--al-hue) 45%, var(--ln)); }
-  .al-ticket:hover .al-crest { transform: rotate(40deg); }
+  .al-next-find:hover { background: var(--al-stage-spark); }
+  .arena-space.is-lobby .arena-note a:hover { text-decoration-color: currentColor; }
+}
+/* arena-admin.css lifts its buttons on :hover wherever they are; a finger leaves that hover behind after a tap. */
+@media (hover: none), (pointer: coarse) {
+  @media (hover: hover) and (pointer: fine) { .arena-space.is-lobby :is(.arena-primary, .arena-quiet):hover { transform: none; } }
+  .arena-space.is-lobby :is(.arena-primary, .arena-quiet):active:not(:disabled) { transform: scale(.97); }
 }
 
 /* --------------------------------------------------------------------------
- * Motion
+ * Motion: a live dot, a loading shimmer and the ring round a found ticket.
+ * arena-admin.css stops all three under prefers-reduced-motion.
  * ------------------------------------------------------------------------ */
 
 @keyframes al-ping { from { transform: scale(1); opacity: .55; } to { transform: scale(3.2); opacity: 0; } }
-@keyframes al-breathe { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
-@keyframes al-rail { 0% { transform: scaleX(0); opacity: 1; } 80% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
-@keyframes al-step { 0%, 22%, 100% { transform: scale(1); } 6% { transform: scale(1.16); } }
-@keyframes al-halo { 0%, 100% { transform: scale(.85); opacity: 0; } 6% { transform: scale(1); opacity: .9; } 24% { transform: scale(1.35); opacity: 0; } }
-@keyframes al-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes al-spin { to { transform: rotate(360deg); } }
-@keyframes al-found { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--al-hue) 0%, transparent); } 18% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--al-hue) 32%, transparent); } 100% { box-shadow: 0 0 0 16px transparent; } }
+@keyframes al-found { 0% { opacity: 0; transform: scale(.985); } 18% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.012); } }
 @keyframes al-shimmer { to { transform: translateX(100%); } }
-@keyframes al-seat { 0%, 32%, 100% { opacity: .3; transform: translateY(0); } 12% { opacity: 1; transform: translateY(-3px); } }
-@keyframes al-miss { 0% { opacity: 0; transform: scale(.3); } 5% { opacity: 1; transform: scale(1.15); } 7% { transform: translateX(-2px); } 9% { transform: translateX(2px); } 11%, 72% { opacity: 1; transform: none; } 80%, 100% { opacity: 0; transform: scale(.8); } }
-@keyframes al-mark { 0% { opacity: 0; transform: scale(.3); } 6% { opacity: 1; transform: scale(1.2); } 11%, 72% { opacity: 1; transform: none; } 80%, 100% { opacity: 0; transform: scale(.8); } }
-@keyframes al-ring { 0%, 3%, 80%, 100% { fill: var(--sf); stroke: var(--ln-strong); } 8%, 72% { fill: color-mix(in srgb, var(--al-hit) 12%, var(--sf)); stroke: var(--al-hit); } }
-@keyframes al-points { 0%, 4% { opacity: 0; transform: translateY(8px); } 12%, 60% { opacity: 1; transform: none; } 72%, 100% { opacity: 0; transform: translateY(-6px); } }
-@keyframes al-sweep { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes al-turn { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-@keyframes al-sync { 0% { transform: translateX(0); opacity: 0; } 15%, 80% { opacity: 1; } 100% { transform: translateX(-36px); opacity: 0; } }
-@keyframes al-rise { 0% { transform: scaleY(0); } 14%, 78% { transform: scaleY(1); } 90%, 100% { transform: scaleY(0); } }
-@keyframes al-star { 0%, 12% { transform: scale(0) rotate(-40deg); opacity: 0; } 20% { transform: scale(1.25) rotate(8deg); opacity: 1; } 26%, 76% { transform: none; opacity: 1; } 86%, 100% { transform: scale(0); opacity: 0; } }
 
-/* The stage's pause button stops every loop in the lobby, not only the canvas. */
-.arena-space[data-arena-paused] :is(.al-hero, .al-board, .al-rules) *,
-.arena-space[data-arena-paused] :is(.al-hero, .al-board, .al-rules) *::before,
-.arena-space[data-arena-paused] :is(.al-hero, .al-board, .al-rules) *::after { animation-play-state: paused !important; }
-
-/* Reduced motion: arena-admin.css already stops every animation in .arena-space.
-   Each drawing's resting style is its finished state, so nothing is left half-drawn. */
 @media (prefers-reduced-motion: reduce) {
-  .al-next-find:active, .al-stage-pause:active, .al-ticket:hover .al-crest { transform: none; }
+  .al-next-find:active, .arena-space.is-lobby :is(.arena-primary, .arena-quiet):active { transform: none; }
 }
 
 /* --------------------------------------------------------------------------
- * Layout: the hero, board and rules answer to their own width, not the
- * window's, because the workspace sidebar decides how much room there is.
+ * Layout: each block answers to its own width, not the window's, because the
+ * workspace sidebar decides how much room there is.
  * ------------------------------------------------------------------------ */
 
-@container al-hero (max-width: 820px) {
-  .al-hero-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'copy' 'stage' 'foot'; grid-template-rows: auto; min-height: 0; }
-  .al-hero-copy { padding: 32px 28px 0; }
-  .al-title { font-size: clamp(2.1rem, 8.2cqi, 3.5rem); }
-  .al-stage { min-height: 0; aspect-ratio: 16 / 11; max-height: 460px; }
-  .al-hero-foot { padding: 0 28px 28px; }
-  .al-next, .al-journey { max-width: none; }
+@container al-next (max-width: 760px) {
+  .al-next-grid { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+  .al-next-main { grid-column: 1 / -1; }
 }
 
-@container al-hero (max-width: 480px) {
-  .al-hero-copy { padding: 24px 20px 0; }
-  .al-title { font-size: clamp(1.9rem, 10.4cqi, 2.6rem); }
-  .al-stage { aspect-ratio: 1 / .9; }
-  .al-stage-caption { left: 16px; bottom: 12px; max-width: calc(100% - 72px); }
-  .al-stage-caption strong { white-space: normal; font-size: 14px; text-wrap: balance; }
-  .al-stage-hint { display: none; }
-  .al-stage-controls { right: 16px; bottom: 12px; }
-  .al-hero-foot { gap: 24px; padding: 0 20px 24px; }
+@container al-next (max-width: 470px) {
+  .al-next-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 16px; }
   .al-count { width: 100%; }
   .al-count-unit { flex: 1; min-width: 0; }
-  .al-next-row > div:first-child { flex: 1 1 100%; }
-  .al-next-find { flex: 1 1 100%; justify-content: center; }
-  .al-journey li { font-size: 11.5px; }
 }
 
 @container al-board (max-width: 560px) {
   .al-ticket { grid-template-columns: minmax(0, 1fr); }
-  .al-ticket-stub { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 16px 84px 16px 20px; border-right: 0; border-bottom: 1.5px dashed var(--ln-strong); }
+  .al-ticket-stub { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 14px 76px 14px 18px; border-right: 0; border-bottom: 1.5px dashed var(--ln-strong); }
   .al-ticket-stub::before { top: auto; right: auto; left: -10px; bottom: -10.5px; clip-path: inset(-2px -2px -2px 50%); }
   .al-ticket-stub::after { right: -10px; bottom: -10.5px; clip-path: inset(-2px 50% -2px -2px); }
-  .al-stub-day { order: -1; font-size: 32px; }
+  .al-stub-day { order: -1; font-size: 30px; }
   .al-stub-time { flex-basis: 100%; }
-  .al-crest { position: absolute; top: 50%; right: 16px; width: 52px; height: 52px; margin: -26px 0 0; padding: 0; }
-  .al-ticket-body { padding: 20px 20px 24px; }
-  .al-ticket-progress { left: 20px; right: 20px; }
+  .al-crest { position: absolute; top: 50%; right: 16px; width: 44px; height: 44px; margin: -22px 0 0; padding: 0; }
+  .al-ticket-body { padding: 16px 18px 20px; }
+  .al-ticket-progress { left: 18px; right: 18px; }
+  /* Two buttons share a row when both fit on one line each; otherwise each takes the row. */
+  .al-ticket .arena-match-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(148px, 1fr)); width: 100%; }
+  .al-ticket .arena-action-hint { max-width: none; }
 }
 
 @container al-rules (max-width: 1000px) {
   .al-rules-strip { grid-template-columns: minmax(0, 1fr); }
-  .al-rule { gap: 24px; }
   .al-rule + .al-rule { border-top: 1px solid var(--ln); border-left: 0; }
 }
 
-@container al-rules (max-width: 400px) {
-  .al-rule { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 20px; }
-  .al-rule-art { height: 44px; margin-top: 0; }
+@container al-rules (max-width: 520px) {
+  /* The steps stand in four columns, each number over its word, on a rule that runs behind the numbers. */
+  .al-journey { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 13px 8px 12px; font-size: 12.5px; }
+  .al-journey::before { content: ''; position: absolute; top: 24px; left: 12.5%; right: 12.5%; height: 1px; background: var(--ln-strong); }
+  .al-journey li, .al-journey li:not(:last-child) { position: relative; flex: none; flex-direction: column; gap: 6px; }
+  .al-journey li:not(:last-child)::after { display: none; }
+  .al-rule { gap: 14px; padding: 16px 16px 18px; }
+  .al-rule-art { height: 32px; }
 }
 
 @media (max-width: 600px) {
-  .al-hero { margin-bottom: 20px; border-radius: 22px; }
-  .al-board, .al-rules { margin-top: 40px; }
+  .al-board { margin-top: 26px; }
+  .al-rules { margin-top: 36px; }
 }
+
+/* --------------------------------------------------------------------------
+ * Parked. components/arena/ArenaStage.tsx (the stadium drawing) is not mounted
+ * by the lobby any more, but the file is kept as it was. These are its own
+ * rules, unchanged, so the drawing still looks right if it is mounted again;
+ * it also reads the --al-stage-* tokens above. Whoever mounts it gives it a
+ * place and a size: the hero grid that used to do that is gone. Delete this
+ * block together with that file.
+ * ------------------------------------------------------------------------ */
+
+.al-stage { position: relative; min-width: 0; min-height: 440px; }
+.al-stage canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
+.al-stage-caption { position: absolute; left: 24px; bottom: 16px; z-index: 1; display: grid; gap: 4px; max-width: calc(100% - 192px); margin: 0; pointer-events: none; }
+.al-stage-caption span { font-size: 12px; font-weight: 550; color: var(--al-stage-muted); }
+.al-stage-caption strong { display: block; overflow: hidden; font-family: var(--al-math); font-size: 15.5px; font-weight: 500; line-height: 1.3; color: var(--al-stage-ink); text-overflow: ellipsis; white-space: nowrap; }
+.al-stage-controls { position: absolute; right: 20px; bottom: 16px; z-index: 1; display: flex; align-items: center; gap: 12px; }
+.al-stage-hint { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--al-stage-muted); white-space: nowrap; animation: al-breathe 4s var(--al-ease) infinite; }
+.al-stage-pause { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--al-stage-rule); border-radius: 50%; background: var(--al-stage-shade); color: var(--al-stage-ink); cursor: pointer; transition: background-color .2s, border-color .2s, transform .16s; }
+.al-stage-pause[aria-pressed='true'] { border-color: var(--al-stage-glow); color: var(--al-stage-glow); }
+.al-stage-pause:active { transform: scale(.92); }
+@media (hover: hover) and (pointer: fine) { .al-stage-pause:hover { background: var(--al-stage-veil-strong); } }
+@keyframes al-breathe { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }

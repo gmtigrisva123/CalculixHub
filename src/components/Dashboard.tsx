@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { m, useReducedMotion } from 'motion/react';
 import { MoonStar, Sun, Sunrise, Sunset } from 'lucide-react';
 import type { UserStats, WeeklyChallenge, Contest, Topic, Level } from '../../shared/types';
@@ -17,7 +17,6 @@ import DashboardHero from './dashboard/DashboardHero';
 import Instruments from './dashboard/Instruments';
 import TopicTiles from './dashboard/TopicTiles';
 import MomentumChart from './dashboard/MomentumChart';
-import ProofTile from './dashboard/ProofTile';
 import NextAdventure from './dashboard/NextAdventure';
 import RaceDay from './dashboard/RaceDay';
 import { activeDays, dailyPoints, greeting, pointsCurve, standing, thinnestTopic, weekTotal } from './dashboard/dashboardModel';
@@ -32,21 +31,20 @@ const hasRaceDay = (): boolean => {
 /**
  * The workspace home, in the order a learner uses it:
  *
- *   1. what to do next (and the countdown, for someone training for a date);
- *   2. where they stand: the four figures, then this week day by day, beside
- *      what is coming up;
- *   3. the four topics, to choose from;
- *   4. one proof to look at.
+ *   1. what to do next, beside the level they stand on (and the countdown,
+ *      for someone training for a date);
+ *   2. the four topics, to choose from;
+ *   3. where they stand: the four figures, then this week day by day, beside
+ *      what is coming up.
  *
  * Presentation only: every figure is read from the props, and every action
- * calls the handler it always did. The animation stops on the hero's pause
- * control, off screen, in a hidden tab, and under reduced motion.
+ * calls the handler it always did. Nothing on the page moves on its own for
+ * long: entrances play once, and a topic's drawing runs only while that topic
+ * is pointed at or focused.
  */
 export default function Dashboard({ minutesPerDay = 30, userStats: stats, weeklyChallenges, contests, onNavigateToTab: navigate, onJoinChallenge, onJoinContest }: DashboardProps) {
   const still = Boolean(useReducedMotion());
   const { profile } = useAuth();
-  const [paused, setPaused] = useState(false);
-  const togglePause = useCallback(() => setPaused((value) => !value), []);
   const rootRef = useSpotlight<HTMLDivElement>();
   // A countdown someone set is the first thing they want; the offer to set one can wait below.
   const [training] = useState(hasRaceDay);
@@ -77,7 +75,7 @@ export default function Dashboard({ minutesPerDay = 30, userStats: stats, weekly
   const raceDay = <RaceDay skills={stats.skills} minutesPerDay={minutesPerDay} navigate={navigate} still={still} />;
 
   return (
-    <div className="dh" ref={rootRef} data-dh-paused={paused || undefined}>
+    <div className="dh" ref={rootRef}>
       <header className="dh-head">
         <m.p className="dh-greeting" {...intro(0)}>
           <GreetingIcon size={15} aria-hidden="true" />
@@ -92,9 +90,11 @@ export default function Dashboard({ minutesPerDay = 30, userStats: stats, weekly
         </m.p>
       </header>
 
-      <DashboardHero still={still} paused={paused} focus={focus} onTogglePause={togglePause} onBegin={(topic) => navigate('learn', topic ? { topic } : undefined)} />
+      <DashboardHero still={still} focus={focus} level={stats.level} onBegin={(topic) => navigate('learn', topic ? { topic } : undefined)} />
 
       {training && raceDay}
+
+      <TopicTiles skills={stats.skills} still={still} navigate={navigate} />
 
       <Instruments
         points={stats.points}
@@ -120,10 +120,6 @@ export default function Dashboard({ minutesPerDay = 30, userStats: stats, weekly
       </div>
 
       {!training && raceDay}
-
-      <TopicTiles skills={stats.skills} still={still} paused={paused} navigate={navigate} />
-
-      <ProofTile still={still} paused={paused} navigate={navigate} />
     </div>
   );
 }

@@ -55,11 +55,11 @@ button:not(:disabled), a, summary, select { cursor: pointer; }
 .cx-mark { border: 0; border-radius: 12px; background: #ccff7b; color: #174e36; font-family: var(--font-sans); font-weight: 750; }
 .cx-card, .cx-card-bezel, .cx-card-quantum, .cx-glass-panel { border: 1px solid var(--ln); border-radius: 20px; background: var(--cx-tint, var(--sf-raised)); box-shadow: 0 4px 20px -12px #17291f12; backdrop-filter: none; }
 .cx-card { background: var(--sf-raised); }
-.cx-card-bezel:hover, .cx-card-quantum:hover { box-shadow: 0 10px 26px -18px #17291f40; border-color: var(--ln-strong); }
+@media (hover: hover) and (pointer: fine) { .cx-card-bezel:hover, .cx-card-quantum:hover { box-shadow: 0 10px 26px -18px #17291f40; border-color: var(--ln-strong); } }
 .cx-btn { min-height: 42px; border-radius: 12px; font-family: var(--font-sans); font-size: 13px; font-weight: 600; letter-spacing: -.01em; padding: .75rem 1.15rem; transition: transform .16s, background .16s, box-shadow .16s; }
 .cx-btn:active:not(:disabled) { transform: scale(.97); }
 .cx-btn-primary { background: var(--ac); color: var(--ac-contrast); border-color: var(--ac); box-shadow: var(--ev-accent); }
-.cx-btn-primary:hover:not(:disabled) { background: var(--ac-hover); color: var(--ac-contrast); }
+@media (hover: hover) and (pointer: fine) { .cx-btn-primary:hover:not(:disabled) { background: var(--ac-hover); color: var(--ac-contrast); } }
 .cx-btn-ghost { box-shadow: none; }
 .cx-chip { border-radius: 999px; letter-spacing: 0; font-weight: 550; }
 .cx-tag { border-radius: 7px; letter-spacing: .025em; font-size: 10px; text-transform: none; padding: 4px 8px; }
@@ -83,8 +83,12 @@ button:not(:disabled), a, summary, select { cursor: pointer; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
-/* Quiet study palette shared with the bespoke landing page. */
-:root { --sf:#f7f5ef; --sf-raised:#fdfcf7; --sf-sunken:#eeede7; --sf-overlay:#fdfcf7; --sf-rail:#f7f5ef; --ct:#293d46; --ct-muted:#5c6b70; --ct-subtle:#6d797c; --ct-rail:#617176; --ln:#e2dfd5; --ln-faint:#ebe8df; --ln-strong:#cbc9bf; --ac:#426c7b; --ac-hover:#345664; --ac-muted:#e5edef; --ac-text:#3b6270; --ac-contrast:#faf9f4; }
+/*
+ * Quiet study palette. The two quieter inks are set so that the quietest still
+ * reads at 4.5:1 on every paper it is put on (page, card, sunken well and the
+ * rail's desk), and the middle one keeps a clear step above it.
+ */
+:root { --sf:#f7f5ef; --sf-raised:#fdfcf7; --sf-sunken:#eeede7; --sf-overlay:#fdfcf7; --sf-rail:#f7f5ef; --ct:#293d46; --ct-muted:#4c5b61; --ct-subtle:#5e6a6d; --ct-rail:#56656a; --ln:#e2dfd5; --ln-faint:#ebe8df; --ln-strong:#cbc9bf; --ac:#426c7b; --ac-hover:#345664; --ac-muted:#e5edef; --ac-text:#3b6270; --ac-contrast:#faf9f4; }
 :root[data-theme='dark'] { --sf:#1b272d; --sf-raised:#22333b; --sf-sunken:#182329; --sf-overlay:#2a3d46; --sf-rail:#1b272d; --ct:#eeeae0; --ct-muted:#b5c0c0; --ct-subtle:#9eaeae; --ct-rail:#a4b4b5; --ln:#384950; --ln-faint:#303f45; --ln-strong:#4b646e; --ac:#afcbd3; --ac-hover:#c3d9dd; --ac-muted:#2b454e; --ac-text:#b0cfd7; --ac-contrast:#213740; }
 body { font-family:'Geist',sans-serif; }
 .workspace-refresh { font-family:'Geist',sans-serif; }

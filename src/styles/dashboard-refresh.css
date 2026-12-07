@@ -1,9 +1,10 @@
-/* Hallmark · macrostructure: Bento Grid, as a living instrument panel — night stage → instruments → topic medallions → momentum · proof · next → closing line
- * genre: atmospheric stage on the workspace paper · tone: luxurious, precise, alive · anchor hue: the workspace accent (refresh.css --ac) + four validated topic hues
- * display and body: Geist · notation: Newsreader · nav/footer: the workspace shell's own
- * enrichment: a canvas drawing machine (64 Fourier circles drawing one curve per domain), a live proof in each topic medallion, a visual proof of (x + y)²
- * motion: one orchestrated entrance, count-ups and draw-ons for data; ambient loops pause off screen, in hidden tabs and on the stage's pause control, and hold still under reduced motion
- * Previous: pastel cards in micro type, a static formula over the headline, every day's value printed on its bar, a light hero that stayed light at night.
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4
+ * macrostructure: Bento Grid, as a learner's own panel — next step beside the level they stand on → the four topics → figures → this week · coming up
+ * genre: workspace paper with one slate instrument · tone: plain, precise, calm · anchor hue: the workspace accent (refresh.css --ac) + four validated topic hues, amber kept for the learner's marker
+ * display and body: Geist · nav/footer: the workspace shell's own
+ * enrichment: none added (an app page: function carries it). The level ladder is the learner's saved level, the topic drawings are the tiles' own marks
+ * motion: one short entrance, count-ups and draw-ons for data; a topic's drawing runs only while its tile is pointed at or focused; decorative loops play three times and rest; everything holds still under reduced motion
+ * Previous: a 470px night stage with a formula-drawing machine and its caption, four always-moving medallions, a visual proof of (x + y)² as a closing tile.
  * honest: pass (46 — every figure and mark is read from the learner's stats) · chrome: pass (47) · tokens: pass (48) · contrast: pass (40–41) · mobile: pass (34, 49–53)
  * dataviz: topic marks #c8842a #209d8c #8b5cf6 #0484c0 pass validate_palette on #fdfcf7, #22333b and the night stage; bars clear 3:1 on the card
  * Scope: the workspace Dashboard only. Everything is namespaced `dh-`.
@@ -82,6 +83,9 @@
   --dh-stage-grid: rgb(255 255 255 / .05);
   --dh-stage-bloom: rgb(175 203 211 / .17);
   --dh-stage-warm: rgb(225 173 102 / .11);
+  /* The learner's marker on the level ladder: the one amber mark on the stage. */
+  --dh-marker: var(--dh-alg-glow);
+  --dh-marker-wash: rgb(225 173 102 / .28);
   --dh-stage-drop: 0 50px 90px -56px rgb(15 30 37 / .8);
   --dh-stage-shine: inset 0 1px 0 rgb(255 255 255 / .07);
   --dh-cta-glow: 0 14px 34px -14px rgb(175 203 211 / .7), inset 0 -2px 0 rgb(21 38 46 / .12);
@@ -118,7 +122,8 @@
 .dh [data-topic='num'] { --dh-hue: var(--dh-num); --dh-hue-glow: var(--dh-num-glow); }
 
 .dh :focus-visible { outline: 2px solid var(--dh-focus); outline-offset: 3px; }
-.dh-hero :focus-visible { outline-color: var(--dh-stage-glow); }
+/* On the stage the ring is the amber mark, as on every dark instrument (design.md, Interaction). */
+.dh-hero :focus-visible { outline-color: var(--ws-mark, var(--dh-stage-glow)); }
 
 /* --------------------------------------------------------------------------
  * Header
@@ -226,8 +231,8 @@
   transition: background-color .2s var(--dh-ease);
 }
 .dh-link svg { transition: transform .25s var(--dh-ease-out); }
-.dh-link:hover { background: var(--dh-accent-wash); }
-.dh-link:hover svg { transform: translate(2px, -2px); }
+@media (hover: hover) and (pointer: fine) { .dh-link:hover { background: var(--dh-accent-wash); } }
+@media (hover: hover) and (pointer: fine) { .dh-link:hover svg { transform: translate(2px, -2px); } }
 .dh-link:active { transform: scale(.97); }
 
 
@@ -262,7 +267,7 @@
   mask-image: radial-gradient(90% 90% at 30% 30%, #000 20%, transparent 80%);
 }
 
-.dh-hero-copy { position: relative; z-index: 1; min-width: 0; padding: 30px 22px 26px; }
+.dh-hero-copy { position: relative; z-index: 1; min-width: 0; padding: 26px 22px 22px; }
 .dh-live-dot { position: relative; flex-shrink: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--dh-alg-glow); }
 .dh-live-dot::after {
   content: '';
@@ -274,10 +279,10 @@
 }
 
 .dh-hero-title {
-  margin: 22px 0 16px;
+  margin: 0 0 14px;
   min-width: 0;
   font-family: var(--dh-display);
-  font-size: clamp(2.2rem, .9rem + 3.6cqi, 4.1rem);
+  font-size: clamp(1.95rem, 1.2rem + 2.4cqi, 3.1rem);
   font-weight: 650;
   line-height: 1.03;
   letter-spacing: -.05em;
@@ -291,8 +296,8 @@
 .dh-underlined { position: relative; display: inline-block; }
 .dh-underline { position: absolute; left: -2%; bottom: -.04em; width: 104%; height: .3em; overflow: visible; }
 .dh-underline path { fill: none; stroke: var(--dh-alg-glow); stroke-width: 2.2; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-.dh-hero-lead { margin: 0; max-width: 36ch; color: var(--dh-stage-muted); font-size: 16px; line-height: 1.65; }
-.dh-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 26px; }
+.dh-hero-lead { margin: 0; max-width: 40ch; color: var(--dh-stage-muted); font-size: 15.5px; line-height: 1.6; }
+.dh-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 22px; }
 
 .dh-cta {
   display: inline-flex;
@@ -324,6 +329,29 @@
   .dh-cta:hover { background: var(--dh-cta-hover); }
   .dh-cta:hover .dh-cta-arrow { transform: rotate(45deg); }
 }
+
+/*
+ * Where the learner stands. Four levels and one amber marker: a rail lying
+ * down under the words on a phone, a ladder standing beside them once there is
+ * room. The same list either way; only the lit level's name is shown while it
+ * lies down, and the full ladder names all four.
+ */
+.dh-hero-level { position: relative; z-index: 1; min-width: 0; padding: 0 22px 24px; }
+.dh-level { display: grid; gap: 8px; min-width: 0; padding: 14px 16px 13px; border: 1px solid var(--dh-stage-rule); border-radius: 18px; background: var(--dh-stage-veil); }
+.dh-level-title { margin: 0; color: var(--dh-stage-muted); font-size: 12.5px; font-weight: 600; line-height: 1.3; }
+.dh-level-read { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin: 0; min-width: 0; }
+.dh-level-read strong { color: var(--dh-stage-ink); font-family: var(--dh-display); font-size: 19px; font-weight: 650; line-height: 1.25; letter-spacing: -.025em; }
+.dh-level-read span { color: var(--dh-stage-muted); font-size: 13.5px; line-height: 1.4; }
+.dh-rungs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin: 4px 0 0; padding: 0; list-style: none; }
+.dh-rung { position: relative; display: block; height: 20px; min-width: 0; }
+.dh-rung-stop { position: absolute; inset: 7px 0; border-radius: 999px; background: var(--dh-stage-veil-strong); }
+.dh-rung[data-on] .dh-rung-stop { background: var(--dh-marker-wash); }
+.dh-rung-dot { position: absolute; top: 50%; left: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--dh-marker); box-shadow: 0 0 0 3px var(--dh-night-mid); }
+/* The marker announces itself twice as the page opens, then holds still. */
+.dh-rung-dot::after { content: ''; position: absolute; inset: -5px; border-radius: 50%; border: 1px solid var(--dh-marker); opacity: 0; animation: dh-ping 1.5s var(--dh-ease) .7s 2; }
+.dh-rung-name,
+.dh-rung-what { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.dh-level-ends { display: flex; justify-content: space-between; gap: 12px; margin: 0; color: var(--dh-stage-muted); font-size: 11.5px; line-height: 1.3; }
 
 /* The drawing machine. */
 .dh-stage { position: relative; min-width: 0; min-height: 440px; border-top: 1px solid var(--dh-stage-rule); }
@@ -380,18 +408,19 @@
   color: var(--dh-stage-ink);
   transition: background-color .2s var(--dh-ease);
 }
-.dh-stage-pause:hover { background: var(--dh-stage-veil-strong); }
+@media (hover: hover) and (pointer: fine) { .dh-stage-pause:hover { background: var(--dh-stage-veil-strong); } }
 .dh-stage-pause:active { transform: scale(.94); }
 
 /* --------------------------------------------------------------------------
  * Instruments
  * ------------------------------------------------------------------------ */
 
+.dh-standing { margin-top: 40px; }
 .dh-instruments {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
-  margin-top: 14px;
+  margin-top: 18px;
 }
 .dh-instrument { display: flex; flex-direction: column; min-height: 196px; padding: 16px 16px 15px; }
 .dh-instrument-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
@@ -407,7 +436,7 @@
   color: var(--dh-accent);
 }
 .dh-instrument[data-kind='streak'] .dh-instrument-icon { color: var(--dh-flame); background: color-mix(in srgb, var(--dh-flame) 12%, var(--dh-card)); }
-.dh-instrument[data-lit] .dh-instrument-icon svg { transform-origin: 50% 85%; animation: dh-flicker 2.6s ease-in-out infinite; }
+.dh-instrument[data-lit] .dh-instrument-icon svg { transform-origin: 50% 85%; animation: dh-flicker 2.6s ease-in-out 3; }
 .dh-figure {
   margin: 14px 0 6px;
   color: var(--dh-ink);
@@ -526,7 +555,8 @@
   inset: -6px;
   border-radius: 50%;
   border: 1.5px solid var(--dh-accent);
-  animation: dh-ping 2.6s var(--dh-ease) infinite;
+  opacity: 0;
+  animation: dh-ping 2.6s var(--dh-ease) 3;
 }
 .dh-chain-label { color: var(--dh-ink-2); font-size: 11px; font-weight: 600; }
 .dh-chain-day[data-today] .dh-chain-label { color: var(--dh-ink); font-weight: 800; }
@@ -710,7 +740,7 @@
 .dh-proof-steps li > span:first-child { color: var(--dh-ink); text-align: right; }
 .dh-proof-result { color: var(--dh-ink); }
 .dh-proof-cta svg { transition: transform .3s var(--dh-ease-out); }
-.dh-proof-cta:hover svg { transform: translateX(4px); }
+@media (hover: hover) and (pointer: fine) { .dh-proof-cta:hover svg { transform: translateX(4px); } }
 .dh-proof-cta:active { transform: scale(.98); }
 
 .dh-next { display: flex; flex-direction: column; padding: 20px 18px 18px; }
@@ -748,7 +778,7 @@
   white-space: nowrap;
   transition: background-color .2s var(--dh-ease), color .2s var(--dh-ease), border-color .2s var(--dh-ease);
 }
-.dh-join:hover:not(:disabled) { border-color: var(--dh-accent); background: var(--dh-accent); color: var(--dh-accent-ink); }
+@media (hover: hover) and (pointer: fine) { .dh-join:hover:not(:disabled) { border-color: var(--dh-accent); background: var(--dh-accent); color: var(--dh-accent-ink); } }
 .dh-join:active:not(:disabled) { transform: scale(.97); }
 .dh-join:disabled { border-color: var(--dh-rule); color: var(--dh-ink-2); cursor: default; }
 
@@ -761,7 +791,7 @@
 .dh-summit-route { fill: none; stroke: var(--dh-accent); stroke-width: 2; stroke-linecap: round; }
 .dh-summit-stop { fill: var(--dh-hue); stroke: var(--dh-card); stroke-width: 2.5; transform-box: fill-box; transform-origin: center; }
 .dh-summit-flag line { stroke: var(--dh-ink); stroke-width: 1.6; stroke-linecap: round; }
-.dh-summit-pennant { fill: var(--dh-flame); transform-box: fill-box; transform-origin: left center; animation: dh-wave 2.4s ease-in-out infinite; }
+.dh-summit-pennant { fill: var(--dh-flame); transform-box: fill-box; transform-origin: left center; animation: dh-wave 2.4s ease-in-out 3; }
 
 .dh-passes,
 .dh-next-empty { margin-bottom: 4px; }
@@ -783,8 +813,27 @@
 }
 
 @container dh (min-width: 46rem) {
-  .dh-hero { grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); min-height: 470px; }
-  .dh-hero-copy { display: flex; flex-direction: column; justify-content: center; padding: 44px 8px 44px 44px; }
+  .dh-hero { grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); align-items: center; }
+  .dh-hero-copy { display: flex; flex-direction: column; justify-content: center; padding: 38px 8px 38px 40px; }
+  /* The ladder stands up: Olympiad at the top, the lit level named in full. */
+  .dh-hero-level { padding: 30px 34px 30px 20px; }
+  .dh-level { gap: 10px; max-width: 26rem; margin-left: auto; padding: 18px 14px 12px 18px; }
+  .dh-level[data-placed] .dh-level-read { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .dh-level-ends { display: none; }
+  .dh-rungs { display: flex; flex-direction: column-reverse; gap: 0; margin: 0; }
+  .dh-rung { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; align-items: center; column-gap: 12px; height: auto; min-height: 38px; padding: 0 12px 0 10px; border-radius: 11px; }
+  .dh-rung[data-on] { background: var(--dh-stage-veil-strong); }
+  .dh-rung-stop { position: relative; inset: auto; justify-self: center; width: 8px; height: 8px; border: 1.5px solid var(--dh-stage-muted); border-radius: 50%; background: none; }
+  .dh-rung[data-on] .dh-rung-stop { border-color: transparent; background: none; }
+  /* The rail: each stop is joined to the one below it. */
+  .dh-rung-stop::before { content: ''; position: absolute; top: calc(100% + 4px); left: 50%; width: 1px; height: 22px; margin-left: -.5px; background: var(--dh-stage-rule); }
+  .dh-rung:first-child .dh-rung-stop::before { content: none; }
+  .dh-rung-name,
+  .dh-rung-what { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+  .dh-rung-name { min-width: 0; color: var(--dh-stage-muted); font-size: 14.5px; font-weight: 550; letter-spacing: -.01em; }
+  .dh-rung-what { color: var(--dh-stage-muted); font-size: 12.5px; }
+  .dh-rung[data-on] .dh-rung-name { color: var(--dh-stage-ink); font-weight: 650; }
+  .dh-rung[data-on] .dh-rung-what { color: var(--dh-stage-ink); }
   .dh-stage { min-height: 470px; border-top: 0; }
   .dh-stage-top { top: 18px; right: 18px; }
   .dh-stage-foot { left: 8px; right: 22px; bottom: 22px; }
@@ -828,13 +877,46 @@
   .dh-proof-figure { max-width: none; margin: 0; }
   .dh-proof-equation { display: none; }
   .dh-proof-steps { display: grid; }
-  .dh-hero-copy { padding-left: 52px; }
+  .dh-hero-copy { padding-left: 48px; }
+  .dh-hero-level { padding-right: 44px; }
 }
 
 /* Narrow phones: keep every label on one line and every control a full target. */
 @container dh (max-width: 30rem) {
   .dh-pass { grid-template-columns: auto minmax(0, 1fr); align-items: start; }
   .dh-join { grid-column: 2; justify-self: start; }
+}
+
+/*
+ * On a phone a topic is a row: its mark, its name and what it covers, and the
+ * mastery at the end of the line. Four rows fit one screen, where four tall
+ * tiles took two. The four figures lose their small drawings for the same
+ * reason; the week's chart just below already draws the days.
+ */
+@container dh (max-width: 29.99rem) {
+  .dh-topic-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .dh-topic {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: 'mark name foot' 'mark desc foot';
+    align-items: center;
+    column-gap: 14px;
+    min-height: 0;
+    padding: 12px 16px 12px 12px;
+  }
+  .dh-topic-top { grid-area: mark; }
+  .dh-topic-arrow { display: none; }
+  .dh-medallion { width: 58px; height: 58px; }
+  .dh-topic-name { grid-area: name; align-self: end; margin: 0 0 2px; font-size: 16px; }
+  .dh-topic-desc { grid-area: desc; align-self: start; font-size: 12.5px; line-height: 1.4; }
+  .dh-topic-foot { grid-area: foot; display: grid; justify-items: end; gap: 0; margin: 0; padding: 0; font-size: 11.5px; text-align: right; white-space: nowrap; }
+  .dh-topic-foot strong { order: -1; }
+  .dh-instrument { min-height: 0; padding: 14px 14px 13px; }
+  .dh-instrument .dh-spark,
+  .dh-instrument .dh-dots,
+  .dh-instrument .dh-gauge,
+  .dh-instrument .dh-chain { display: none; }
+  .dh-figure { margin-top: 10px; }
 }
 
 @container dh (max-width: 24rem) {
@@ -847,6 +929,16 @@
 @container dh (max-width: 21rem) {
   .dh-topic-grid { grid-template-columns: minmax(0, 1fr); }
   .dh-topic { min-height: 0; }
+}
+
+/* Under a finger every link and button on the page is a full target. */
+@media (pointer: coarse) {
+  .dh-link,
+  .dh-join { min-height: 44px; }
+}
+/* A link that has dropped under its heading lines up with the heading, not with its own padding. */
+@container dh (max-width: 29.99rem) {
+  .dh-section-head .dh-link { margin-left: -12px; margin-right: 0; }
 }
 
 /* --------------------------------------------------------------------------

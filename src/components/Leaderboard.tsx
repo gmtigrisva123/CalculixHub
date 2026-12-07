@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight, Check, Flame, LocateFixed, RefreshCw, Search,
 import type { LeaderboardRow } from '../services/database.types';
 import { spring, staggerDelay } from '../lib/motion';
 import UserAvatar from './UserAvatar';
+import PageHead from './surface/PageHead';
 import '../styles/leaderboard.css';
 
 interface Props {
@@ -76,7 +77,7 @@ function Podium({ leaders, currentUserId }: { leaders: LeaderboardRow[]; current
     <div className="lb-plot" ref={plot} aria-hidden="true">
       {[1, 0.5, 0].map(at => <span key={at} className="lb-guide" style={{ '--at': at * HEADROOM } as Vars}><span>{Math.round(top * at).toLocaleString()}</span></span>)}
       {w > 0 && <svg className="lb-curve" viewBox={`0 0 ${w} ${h}`} width={w} height={h}>
-        <defs><linearGradient id="lb-area-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#e6bd73" stopOpacity=".3" /><stop offset="1" stopColor="#e6bd73" stopOpacity="0" /></linearGradient></defs>
+        <defs><linearGradient id="lb-area-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="currentColor" stopOpacity=".1" /><stop offset="1" stopColor="currentColor" stopOpacity="0" /></linearGradient></defs>
         <path className="lb-curve-area" d={`${line} L${w},${h} L0,${h} Z`} />
         <path className="lb-curve-line" d={line} pathLength={1} />
       </svg>}
@@ -85,32 +86,16 @@ function Podium({ leaders, currentUserId }: { leaders: LeaderboardRow[]; current
       const you = row.user_id === currentUserId;
       return <li key={row.user_id} className={`lb-column lb-${METALS[index]}${you ? ' is-you' : ''}`} style={{ '--share': heightOf(row), '--i': index, order: slots.indexOf(index) } as Vars}>
         <div className="lb-stage" aria-hidden="true">
-          {index === 0 && <span className="lb-rays" />}
           <span className="lb-bar" />
           <span className="lb-medallion"><Avatar row={row} className="lb-medallion-face" /><span className="lb-medal-rank">{index === 0 ? <Trophy size={12} strokeWidth={2.4} /> : row.rank}</span></span>
         </div>
         <div className="lb-caption">
           <span className="lb-place">{ordinalOf(row.rank)}</span>
-          <h3><span>{nameOf(row)}</span>{you && <small className="lb-you-tag">You</small>}</h3>
-          <p className="lb-handle">@{row.username}</p>
+          <p className="lb-caption-name"><span>{nameOf(row)}</span>{you && <small className="lb-you-tag">You</small>}</p>
           <p className="lb-caption-points"><strong>{row.points.toLocaleString()}</strong> pts</p>
-          <p className="lb-caption-meta">{row.problems_solved} solved<span className="lb-caption-level"> · {row.level}</span></p>
         </div>
       </li>;
     })}</ol>
-  </div>;
-}
-
-/* Three empty columns under a dashed curve: the shape of the board before anyone is on it. */
-function GhostPodium({ loading }: { loading: boolean }) {
-  const shares = [0.6, 0.86, 0.42].map(share => share * HEADROOM);
-  const line = curveThrough([[0, 100], ...shares.map((share, slot): [number, number] => [50 + slot * 100, 100 * (1 - share)]), [300, 100]], 100);
-  return <div className={`lb-podium lb-ghost${loading ? ' is-loading' : ''}`} style={{ '--n': 3 } as Vars} aria-hidden="true">
-    <div className="lb-plot"><svg className="lb-curve" viewBox="0 0 300 100" preserveAspectRatio="none"><path className="lb-ghost-line" d={line} vectorEffect="non-scaling-stroke" /></svg></div>
-    <ol className="lb-columns">{shares.map((share, slot) => <li key={slot} className="lb-column" style={{ '--share': share, '--i': slot } as Vars}>
-      <div className="lb-stage"><span className="lb-bar" /><span className="lb-medallion" /></div>
-      <div className="lb-caption"><span className="lb-ghost-text" /><span className="lb-ghost-text is-short" /></div>
-    </li>)}</ol>
   </div>;
 }
 
@@ -144,56 +129,60 @@ export default function Leaderboard({ rows, loading, error, onRefresh, currentUs
     if (me.rank > limit) setScope('fifty');
     requestAnimationFrame(() => requestAnimationFrame(() => {
       const row = ownRow.current;
-      row?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      row?.animate([{ boxShadow: '0 0 0 0 rgba(79,184,168,.55)' }, { boxShadow: '0 0 0 10px rgba(79,184,168,0)' }], { duration: 1100, delay: 350, iterations: 2, easing: 'ease-out' });
+      if (!row) return;
+      const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      row.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' });
+      // Restart the ring on the row each time it is asked for.
+      row.classList.remove('is-found');
+      void row.offsetWidth;
+      row.classList.add('is-found');
     }));
   };
 
   return <div className="leaderboard-page">
-    <header className="lb-hero">
-      <div className="lb-hero-copy">
-        <h1>Every solved problem raises <em>the curve.</em></h1>
-        <p className="lb-lede">Learners ranked by the points their saved practice earns. The board moves as new answers come in.</p>
-        {rows.length > 0 && <dl className="lb-ledger">
-          <div><dt>Learners ranked</dt><dd>{rows.length}</dd></div>
-          <div><dt>Points earned</dt><dd>{totals.points.toLocaleString()}</dd></div>
-          <div><dt>Problems solved</dt><dd>{totals.solved.toLocaleString()}</dd></div>
-        </dl>}
-      </div>
-      <div className="lb-hero-plot">{leaders.length ? <Podium leaders={leaders} currentUserId={currentUserId} /> : <GhostPodium loading={loading} />}</div>
-    </header>
+    <PageHead
+      title={<>Every solved problem raises <em>the curve.</em></>}
+      lede="Learners ranked by the points their saved practice earns. The board moves as new answers come in."
+      aside={rows.length > 0 ? <dl className="lb-ledger">
+        <div><dt>Learners ranked</dt><dd>{rows.length}</dd></div>
+        <div><dt>Points earned</dt><dd>{totals.points.toLocaleString()}</dd></div>
+        <div><dt>Problems solved</dt><dd>{totals.solved.toLocaleString()}</dd></div>
+      </dl> : undefined}
+    />
 
-    {error && <div className="lb-error" role="alert"><span>{error}</span><button onClick={() => void onRefresh()}>Try again <RefreshCw size={15} /></button></div>}
+    {error && <div className="lb-error" role="alert"><span>{error}</span><button onClick={() => void onRefresh()}>Try again <RefreshCw size={15} aria-hidden="true" /></button></div>}
 
     {loading && rows.length === 0 ? <div className="lb-loading" role="status">
       {Array.from({ length: 6 }, (_, index) => <span key={index} className="lb-skeleton" style={{ '--i': index } as Vars} />)}
       <p>Opening the standings…</p>
-    </div> : rows.length === 0 ? <section className="lb-empty">
-      <span className="lb-empty-mark" aria-hidden="true"><Trophy size={22} strokeWidth={1.6} /></span>
+    </div> : rows.length === 0 ? <section className="pg-empty lb-empty">
+      <span className="pg-empty-mark" aria-hidden="true"><Trophy size={22} strokeWidth={1.6} /></span>
       <h2>No one is ranked yet.</h2>
       <p>Standings appear after real learners submit practice answers. Placement alone does not earn points.</p>
-      <button onClick={onPractice}>{currentUserId ? 'Choose a question' : 'Sign in to begin'} <ArrowUpRight size={17} /></button>
+      <button className="pg-btn is-primary" onClick={onPractice}>{currentUserId ? 'Choose a question' : 'Sign in to begin'} <ArrowUpRight size={17} aria-hidden="true" /></button>
     </section> : <div className="lb-lower">
       <section className="lb-standings" aria-labelledby="lb-standings-title">
         <div className="lb-standings-head">
           <h2 id="lb-standings-title">Standings</h2>
           <button className="lb-refresh" onClick={() => void onRefresh()} disabled={loading} aria-label="Refresh leaderboard"><RefreshCw size={16} className={loading ? 'is-loading' : ''} /></button>
         </div>
+        {/* The top of the board, drawn: three columns to scale and the curve through them. */}
+        <div className="lb-top"><Podium leaders={leaders} currentUserId={currentUserId} /></div>
         <div className="lb-toolbar">
-          <div className="lb-scope" role="group" aria-label="Leaderboard range">
+          <div className="pg-segment lb-scope" role="group" aria-label="Leaderboard range">
             {(['ten', 'fifty'] as const).map(value => <button key={value} aria-pressed={scope === value} onClick={() => setScope(value)}>
-              {scope === value && <m.span layoutId="lb-scope-pill" className="lb-scope-pill" transition={spring.snappy} />}
+              {scope === value && <m.i layoutId="lb-scope-pill" transition={spring.snappy} />}
               <span>Top {value === 'ten' ? 10 : 50}</span>
             </button>)}
           </div>
-          <label className="lb-search"><Search size={16} aria-hidden="true" /><span className="lb-sr">Search learners in this range</span><input value={query} onChange={event => setQuery(event.target.value)} placeholder={`Search top ${limit}`} /></label>
+          <label className="pg-search lb-search"><Search size={16} aria-hidden="true" /><span className="lb-sr">Search learners in this range</span><input value={query} onChange={event => setQuery(event.target.value)} placeholder={`Search top ${limit}`} /></label>
         </div>
         <div className="lb-column-head"><span>Place</span><span>Learner</span><span>Solved</span><span>Points</span></div>
         {visible.length ? <ol className="lb-list">{visible.map((row, index) => {
           const you = row.user_id === currentUserId;
           const metal = row.rank <= 3 ? METALS[row.rank - 1] : null;
-          const delay = staggerDelay(index, 0.03, 0.45);
-          return <m.li ref={you ? ownRow : undefined} key={row.user_id} layout="position" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ ...spring.smooth, delay, layout: spring.smooth }} className={`lb-row${metal ? ` lb-${metal}` : ''}${you ? ' is-you' : ''}`} style={{ '--share': Math.min(row.points / top, 1) } as Vars}>
+          const delay = staggerDelay(index, 0.018, 0.18);
+          return <m.li ref={you ? ownRow : undefined} key={row.user_id} layout="position" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ ...spring.smooth, delay, layout: spring.smooth }} className={`lb-row${metal ? ` lb-${metal}` : ''}${you ? ' is-you' : ''}`} style={{ '--share': Math.min(row.points / top, 1) } as Vars}>
             <span className="lb-row-rank">{row.rank}</span>
             <span className="lb-row-person"><Avatar row={row} className="lb-row-avatar" /><span className="lb-row-identity"><strong><span>{nameOf(row)}</span>{you && <small className="lb-you-tag">You</small>}</strong><em>@{row.username} · {row.level}</em></span></span>
             <span className="lb-row-solved"><Check size={14} strokeWidth={2.4} aria-hidden="true" />{row.problems_solved}</span>
@@ -205,15 +194,15 @@ export default function Leaderboard({ rows, loading, error, onRefresh, currentUs
       </section>
 
       <aside className="lb-aside">
-        <section className="lb-you" ref={ownCard} aria-labelledby="lb-your-title">
-          <div className="lb-you-head"><p className="lb-kicker">Your place</p>{me && me.current_streak > 0 && <span className="lb-you-streak"><Flame size={14} aria-hidden="true" />{me.current_streak} {me.current_streak === 1 ? 'day' : 'days'} in a row</span>}</div>
-          <h2 id="lb-your-title" className={`lb-you-rank${currentUserId && myRank ? '' : ' is-text'}`}>{currentUserId ? (myRank ? <><span>#</span>{myRank}</> : 'Not ranked yet') : 'Join the board'}</h2>
+        <section className={`lb-you${currentUserId ? '' : ' is-guest'}`} ref={ownCard} aria-labelledby="lb-your-title">
+          <div className="lb-you-head"><h2 id="lb-your-title" className="lb-kicker">Your place</h2>{me && me.current_streak > 0 && <span className="lb-you-streak"><Flame size={14} aria-hidden="true" />{me.current_streak} {me.current_streak === 1 ? 'day' : 'days'} in a row</span>}</div>
+          <p className={`lb-you-rank${currentUserId && myRank ? '' : ' is-text'}`}>{currentUserId ? (myRank ? <><span>#</span>{myRank}</> : 'Not ranked yet') : 'Join the board'}</p>
           <p className="lb-you-note">{standing}</p>
-          <dl className="lb-you-numbers">
-            <div><dt>Points</dt><dd>{currentUserId ? myPoints.toLocaleString() : '—'}</dd></div>
-            <div><dt>Solved</dt><dd>{currentUserId ? mySolved : '—'}</dd></div>
+          {currentUserId && <dl className="lb-you-numbers">
+            <div><dt>Points</dt><dd>{myPoints.toLocaleString()}</dd></div>
+            <div><dt>Solved</dt><dd>{mySolved}</dd></div>
             <div><dt>Accuracy</dt><dd>{me?.accuracy_pct == null ? '—' : `${me.accuracy_pct}%`}</dd></div>
-          </dl>
+          </dl>}
           <figure className="lb-field">
             <figcaption><span>The field</span><span>Each dot is one learner in the top {rows.length}</span></figcaption>
             <div className="lb-field-track" aria-hidden="true">
@@ -222,10 +211,12 @@ export default function Leaderboard({ rows, loading, error, onRefresh, currentUs
             </div>
             <div className="lb-field-scale" aria-hidden="true"><span>0</span><span>{top.toLocaleString()} pts</span></div>
           </figure>
-          <button className="lb-you-cta" onClick={onPractice}><span>{currentUserId ? 'Back to practice' : 'Sign in or create account'}</span><ArrowRight size={17} /></button>
-          {currentUserId && <button className="lb-you-find" onClick={findMe} disabled={!me}><LocateFixed size={15} aria-hidden="true" /> Find my place</button>}
+          <div className="lb-you-actions">
+            <button className="lb-you-cta" onClick={onPractice}><span>{currentUserId ? 'Back to practice' : 'Sign in or create account'}</span><ArrowRight size={17} aria-hidden="true" /></button>
+            {currentUserId && <button className="lb-you-find" onClick={findMe} disabled={!me}><LocateFixed size={15} aria-hidden="true" /> Find my place</button>}
+          </div>
         </section>
-        <div className="lb-rule"><h3>How the order works</h3><p>Points come from practice answers saved to your account. A placement test adds none. Ties go to whoever has solved more problems.</p></div>
+        <div className="lb-rule"><h2>How the order works</h2><p>Points come from practice answers saved to your account. A placement test adds none. Ties go to whoever has solved more problems.</p></div>
       </aside>
     </div>}
   </div>;

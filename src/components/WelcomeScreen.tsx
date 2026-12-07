@@ -4,19 +4,13 @@
  */
 
 import React, { useState, useEffect, useRef } from 'react';
-import { AnimatePresence, m, useReducedMotion } from 'motion/react';
-import { Key, Mail, ArrowRight, ArrowLeft, CheckCircle2, AlertTriangle, Check, Facebook, Monitor } from 'lucide-react';
+import { AnimatePresence, m } from 'motion/react';
+import { Key, Mail, ArrowRight, ArrowLeft, CheckCircle2, AlertTriangle, Facebook, Monitor } from 'lucide-react';
 import { Level, Topic } from '../../shared/types';
-import MathText from './MathText';
 import BrandLogo from './BrandLogo';
-import { useRealtimeSubscription } from '../services/data/realtime';
-import { apiUrl } from '../services/apiBase';
-import InstallAppButton from './InstallAppButton';
 import LandingPage from './landing/LandingPage';
 import PlacementExperience from './PlacementExperience';
 import { duration, ease, spring, travel } from '../lib/motion';
-import { useAmbient } from '../hooks/useAmbient';
-import { AnimatedNumber, Reveal, SpringBar } from './motion';
 import {
   IRTItem,
   ResponseRecord,
@@ -29,22 +23,14 @@ import {
   tierForTheta,
   thetaToMastery,
   thetaToPercentile,
-  recommendedSource,
   probCorrect,
   itemInformation,
-
 } from '../domain/irt';
 import { ITEM_BANK } from '../domain/itemBank';
-import {
-  DomainBankProfile,
-  bankSummary,
-  domainBankProfiles,
-  formatDifficulty,
-} from '../domain/skillGraph';
 import { useAuth } from '../context/AuthContext';
 import { initialConfirmationElsewhere, initialEmailConfirmation, initialPasswordRecovery, initialSocialCallback } from '../services/socialAuth';
 // The paper-and-ink ground the sign-in, sign-up and placement screens stand on.
-import '../styles/landing-refresh.css';
+import '../styles/auth-ground.css';
 
 interface WelcomeScreenProps {
   onLoginSuccess: (name: string, level: Level) => void;
@@ -53,104 +39,6 @@ interface WelcomeScreenProps {
 }
 
 const DOMAINS: Domain[] = ['Algebra', 'Geometry', 'Combinatorics', 'Number Theory'];
-
-/** Counted from the real bank, so the figure on the panel cannot drift from it. */
-const BANK = bankSummary();
-
-/**
- * Geometry of the hero skill graph.
- *
- * Every node is drawn by one code path from these constants, because the
- * hand-placed version drifted in three ways that were visible on hover:
- *
- *   1. **The pulse rings scaled from the wrong point.** `animate-ping` is a
- *      CSS transform, and an SVG element's `transform-box` defaults to
- *      `view-box` — so all four rings expanded away from the viewBox's
- *      top-left corner, each in a different direction and by a distance
- *      proportional to how far from that corner it sat. `Number Theory`'s ring
- *      flew off-screen entirely. Every transformed node part now declares
- *      `transform-box: fill-box`, which puts the origin at the element's own
- *      centre.
- *   2. **The hover targets were different sizes.** The label lived inside the
- *      hit region, so `NUMBER THEORY` (79px) and `COMBINATORICS` (77px) had a
- *      target a third wider than `ALGEBRA` (42px) — and both overflowed the
- *      60px circle they were drawn inside. Labels now sit below the circle and
- *      a single invisible rect of identical size takes every pointer event.
- *   3. **The links ran centre to centre**, relying on the node and core fills
- *      painted on top to hide the overlap, which left the visible gap at each
- *      end depending on paint order rather than on a stated distance.
- */
-const GRAPH = {
-  cx: 225,
-  cy: 200,
-  coreRadius: 45,
-  coreRingRadius: 55,
-  nodeRadius: 34,
-  /** Link endpoints, as distances from the core centre and from the node centre. */
-  linkStart: 63,
-  linkEnd: 42,
-  /** One hover/focus target for all four nodes, whatever the label's width. */
-  hitWidth: 122,
-  hitHeight: 118,
-  hitTopOffset: -44,
-} as const;
-
-interface GraphNode {
-  domain: Domain;
-  x: number;
-  y: number;
-  /** Stroke for the node ring, its link and its travelling pulse. */
-  stroke: string;
-  /** Lighter tint of the same hue, for text on the dark panel. */
-  text: string;
-}
-
-/**
- * The four positions are mirror images of each other about the core at
- * (225, 200) — offset by exactly ±133 and ±102 — so all four links come out
- * the same length. Nudging one node's coordinate to "look right" is what
- * breaks that, and it is not visible in the markup unless the symmetry is
- * stated somewhere. It is stated here.
- */
-/*
- * These four have to be literals — they are SVG paint attributes, not classes —
- * but they are not free choices: they are the `-500`/`-400` steps of the same
- * four ramps `TOPIC_META` assigns in src/lib/topics.tsx. A learner who sees
- * Combinatorics in amber on the dashboard should not meet it in violet here.
- * Change one, change the other.
- */
-const GRAPH_NODES: readonly GraphNode[] = [
-  { domain: 'Algebra', x: 92, y: 98, stroke: '#7f5af0', text: '#9b83fb' },
-  { domain: 'Geometry', x: 358, y: 98, stroke: '#22c55e', text: '#4ade80' },
-  { domain: 'Combinatorics', x: 92, y: 302, stroke: '#f98807', text: '#ffa920' },
-  { domain: 'Number Theory', x: 358, y: 302, stroke: '#0ea2dc', text: '#3cbef2' },
-];
-
-/**
- * Where a node's link starts and stops.
- *
- * Trimmed along the centre-to-centre direction, so the gap at the core end and
- * the gap at the node end are the same stated distance for all four — no part
- * of the line is hidden under a fill.
- */
-function linkGeometry(node: GraphNode) {
-  const dx = node.x - GRAPH.cx;
-  const dy = node.y - GRAPH.cy;
-  const length = Math.hypot(dx, dy) || 1;
-  const ux = dx / length;
-  const uy = dy / length;
-
-  return {
-    x1: GRAPH.cx + ux * GRAPH.linkStart,
-    y1: GRAPH.cy + uy * GRAPH.linkStart,
-    x2: node.x - ux * GRAPH.linkEnd,
-    y2: node.y - uy * GRAPH.linkEnd,
-  };
-}
-
-/** Scale/rotate an SVG part about its own centre instead of the viewBox corner. */
-const SELF_ORIGIN: React.CSSProperties = { transformBox: 'fill-box', transformOrigin: 'center' };
-
 
 export default function WelcomeScreen({ onLoginSuccess, initialMode }: WelcomeScreenProps) {
   const { signIn, signUp, resendConfirmation, signInWithSocial, authError, requestPasswordReset, updatePassword, recoveringPassword, completeOnboarding, status: authStatus, hasOnboarded, confirmedElsewhere, dismissConfirmedElsewhere } = useAuth();
@@ -197,76 +85,6 @@ export default function WelcomeScreen({ onLoginSuccess, initialMode }: WelcomeSc
     if (!result.ok) setErrorMessage(result.error ?? 'Could not start sign-in.');
     setSubmitting(false); setSocialProvider(null);
   };
-
-  // --- REAL-TIME STATISTICS STATE & POLLING ---
-  /*
-   * Seeded at zero, which is the truth before the first response arrives.
-   *
-   * These used to open at 1,428 learners and 12,482 assessments — numbers with
-   * no source, shown to every visitor for the ~200ms before the fetch resolved
-   * and permanently to anyone whose fetch failed. A counter that starts at a
-   * flattering guess is not a counter.
-   *
-   * Only the three fields the server can actually source are held here. It also
-   * returns `activeContestsCount`, `improvementRate` and the three acquisition
-   * totals, all hard-coded to 0 with no measurement behind them; dropping them
-   * from this state is the client-side half of deleting them outright.
-   */
-  const [liveStats, setLiveStats] = useState({
-    registeredUsers: 0,
-    testsCompleted: 0,
-    problemsSolved: 0,
-  });
-  const [statsAvailable, setStatsAvailable] = useState(false);
-
-  const fetchLiveStats=async()=>{
-   try{const response=await fetch(apiUrl('/api/live-stats'));if(!response.ok){setStatsAvailable(false);return;}const data=await response.json();setLiveStats({registeredUsers:Number(data.registeredUsers),testsCompleted:Number(data.testsCompleted),problemsSolved:Number(data.problemsSolved)});setStatsAvailable(true);}catch{setStatsAvailable(false);}
-  };
-  useEffect(()=>{void fetchLiveStats();},[]);
-  useRealtimeSubscription({table:'realtime_signals',filter:'scope=eq.ranking',onReconnect:fetchLiveStats},()=>void fetchLiveStats());
-
-  // --- LANDING PAGE INTERACTIVE STATES ---
-  /*
-   * Ambient loops on the landing page.
-   *
-   * The hero badge sparkle, the "live system status" ping and the slowly
-   * rotating ring around the EduReach core all run forever. Each ref keeps the
-   * animation identical while visible and pauses it once it scrolls away or the
-   * tab is backgrounded — which matters most here, because this is the page
-   * people leave open in a tab.
-   */
-  const heroSparkleRef = useAmbient<SVGSVGElement>();
-  const livePingRef = useAmbient<HTMLSpanElement>();
-  const coreRingRef = useAmbient<SVGCircleElement>();
-  const telemetryPulseRef = useAmbient<SVGSVGElement>();
-
-  /*
-   * The skill graph, and the bank it reads from.
-   *
-   * `activeDomain` is keyed by domain rather than by a 1-4 index, so a node and
-   * its link, pulse, label and feed line cannot end up describing different
-   * domains. It is set by hover *and* by keyboard focus: the panel below is the
-   * only place this content exists, and hover alone would hide it from anyone
-   * not using a mouse.
-   *
-   * `bankProfiles` / `bank` are derived from `ITEM_BANK`, which is a module
-   * constant, so this is a pure re-derivation on render rather than state that
-   * could fall out of date.
-   */
-  const [activeDomain, setActiveDomain] = useState<Domain | null>(null);
-  const bankProfiles = domainBankProfiles();
-  const bank = bankSummary();
-  const activeProfile: DomainBankProfile | null =
-    bankProfiles.find((profile) => profile.domain === activeDomain) ?? null;
-  // SMIL keeps running regardless of the CSS reduced-motion rules, so the
-  // travelling pulse has to be withheld rather than styled away.
-  const prefersReducedMotion = useReducedMotion();
-
-  const [activeArchTab, setActiveArchTab] = useState<'engine' | 'ai' | 'compete' | 'analytics'>('engine');
-  const [isArchExpanded, setIsArchExpanded] = useState<boolean>(false);
-  const [communityDarkMode, setCommunityDarkMode] = useState<boolean>(true);
-
-  const [hoveredStep, setHoveredStep] = useState<number | null>(null);
 
   // Accounts live in Postgres. The browser holds only a signed session token,
   // which the server verifies on every request -- nothing here is a user store.
@@ -628,26 +446,18 @@ export default function WelcomeScreen({ onLoginSuccess, initialMode }: WelcomeSc
   };
 
 
-  // --- LANDING PAGE RENDERING FUNCTION ---
   /*
-   * The landing page lives in its own component.
-   *
-   * It used to be ~970 lines of JSX inside this function, sharing a scope with
-   * the auth state machine and the placement test for no reason other than
-   * history — the landing reads none of that state. Moving it out means the
-   * marketing surface can be redesigned without a diff that also touches the
-   * sign-in form, which is the part that must not break.
+   * The landing page is its own component and reads none of this screen's
+   * state. It is drawn from here only on the way back from a form ("Back to the
+   * landing page"); a first visit gets it from Welcome.tsx, without this file.
    */
-  const renderLandingPage = () => (
-    <LandingPage
-      liveStats={liveStats}
-      onSignIn={() => { setAuthMode('login'); setErrorMessage(''); }}
-      onRegister={() => { setAuthMode('register'); setErrorMessage(''); }}
-    />
-  );
-
   if (authMode === 'landing') {
-    return renderLandingPage();
+    return (
+      <LandingPage
+        onSignIn={() => { setAuthMode('login'); setErrorMessage(''); }}
+        onRegister={() => { setAuthMode('register'); setErrorMessage(''); }}
+      />
+    );
   }
 
   if (authMode === 'verify') {
@@ -729,13 +539,13 @@ export default function WelcomeScreen({ onLoginSuccess, initialMode }: WelcomeSc
    * These return before the shell below, which now only carries the placement
    * test.
    *
-   * The split is the design's: a standing dark panel that states what an
+   * The split is the design's: a standing slate panel that states what an
    * account is *for*, beside a form on paper. It is the same pairing the
    * landing page closes on, so pressing "Sign in" there lands somewhere that
-   * looks like where it came from — and it puts the form itself on the light
-   * ground, which is where a form belongs. The placement test that follows
-   * keeps the same treatment on purpose: it runs for ten minutes, and reading
-   * dense mathematical notation on near-black for that long is worse.
+   * looks like where it came from. The paper follows the theme the visitor
+   * arrived with (styles/auth-refresh.css), and so does the placement test
+   * that comes next (styles/placement.css): the way in is one surface, from
+   * the landing page to the workspace.
    */
   // Placement requires a verified Supabase session, including after session expiry.
   const requiresRegistration = authMode === 'placement' && authStatus !== 'authenticated';

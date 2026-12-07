@@ -9,7 +9,7 @@ never drift, and rasterised with Pillow, so no SVG renderer is required.
 Usage:
     python3 scripts/generate-icons.py
 
-Requires Pillow, and numpy for the link-preview card. Outputs:
+Requires Pillow. Outputs:
 
 - public/icons/        the PWA and apple-touch icons, in two families:
   - "any" icons: the mark on its paper field, edge to edge. Used by desktop and
@@ -20,8 +20,8 @@ Requires Pillow, and numpy for the link-preview card. Outputs:
 - public/favicon.ico   16/32/48 px, for crawlers and browsers that ask for
   /favicon.ico before (or instead of) reading the page's <link rel="icon">.
 - public/og-image.png  the 1200x630 card chat apps, social networks and search
-  show when the site's link is shared: the landing page's opening picture in
-  miniature (the first frame under public/desk/hero) with its headline.
+  show when the site's link is shared: the landing page's opening in
+  miniature (its headline, and the ladder of four levels beside it).
   Crawlers cache it by URL, so bump the ?v= in index.html when it changes.
 - ios/ assets          the app icon and launch image, when ios/ exists.
 """
@@ -269,25 +269,34 @@ def write_favicon_ico(root: pathlib.Path) -> None:
     print(f"  {path.relative_to(root)}  16, 32, 48")
 
 
-# Link-preview card: the landing page's opening picture, in miniature. The desk at night, the one
-# sentence the page says about it, and the name -- so a shared link looks like the page it opens.
-# The picture is the first frame of the page's opening move, and the faces are the page's own, both
-# read from the repository, so the card needs nothing installed on the machine. Colours are the
-# landing page's tokens (--lp-night, --lp-chalk, --lp-mist, --lp-lamp in src/styles/landing.css), as sRGB.
-CARD_PHOTO = "public/desk/hero/l/000.webp"
-CARD_DISPLAY = "src/assets/fonts/latin-modern/lmroman17-regular.woff2"
+# Link-preview card: the landing page's opening, in miniature. Its name, the one sentence it leads
+# with, and the ladder of four levels from the demo under that sentence -- so a shared link looks
+# like the page it opens. The face is the page's own, read from the repository, so the card needs
+# nothing installed on the machine. Colours are the landing page's tokens (the .lx block in
+# tokens.css) as sRGB; the words are the page's (Hero.tsx, engine/belief.ts).
 CARD_SANS = "node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2"
-NIGHT = (5, 13, 21)
-CHALK = "#efe9df"
-MIST = "#a4b3c2"
-LAMP = "#eab866"
+CARD_PAPER = "#f7f5ef"        # --color-paper
+CARD_INK = "#11222a"          # --color-ink
+CARD_BODY = "#2f424a"         # --color-body
+CARD_MUTED = "#4e5e64"        # --color-muted
+CARD_ACCENT = "#305f70"       # --color-accent
+CARD_SLATE = "#112028"        # --color-slate
+CARD_SLATE_LIT = "#22323a"    # the lit level: slate with 8% of its ink
+CARD_SLATE_INK = "#f3f0e8"    # --color-slate-ink
+CARD_SLATE_MUTED = "#9babae"  # --color-slate-muted
+CARD_SLATE_RULE = "#273841"   # --color-slate-rule
+CARD_SLATE_RAIL = "#415660"   # --color-slate-rule-strong
+CARD_SIGNAL = "#eab866"       # --color-slate-signal
+CARD_HEADLINE = ("Train at the edge", "of your ability.")
+CARD_LEDE = ("Find your level in contest maths, then", "practise real past papers, AMC 12 to the IMO.")
+CARD_LEVELS = (("Olympiad", "USAMO and IMO level"), ("Advanced", "AIME level"), ("Intermediate", "AMC 10 level"), ("Foundation", "AMC 8 level"))
+CARD_LIT = 1  # the level the page's own example ends on
 FONT_DIRS = [
     "/usr/share/fonts/opentype/inter", "/usr/share/fonts/truetype/inter", "/usr/share/fonts/truetype/crosextra",
     "/usr/share/fonts/truetype/freefont", "/usr/share/fonts/truetype/liberation", "/usr/share/fonts/truetype/dejavu",
     "/Library/Fonts", "/System/Library/Fonts/Supplemental", "/System/Library/Fonts",
 ]
-# What stands in for the page's faces where this machine's FreeType cannot read them.
-SERIF_FALLBACK = ["Georgia.ttf", "LiberationSerif-Regular.ttf", "DejaVuSerif.ttf"]
+# What stands in for the page's face where this machine's FreeType cannot read it.
 SANS_FALLBACK = {
     400: ["Inter-Regular.otf", "Inter-Regular.ttf", "Arial.ttf", "DejaVuSans.ttf"],
     600: ["Inter-SemiBold.otf", "Inter-SemiBold.ttf", "Arial Bold.ttf", "DejaVuSans-Bold.ttf"],
@@ -305,16 +314,15 @@ def load_font(names: list[str], size: int):
     return ImageFont.load_default(size)
 
 
-def archive_figures(root: pathlib.Path) -> dict[str, int]:
-    """The landing page's own figures, read from the file that holds them, so the card cannot disagree with the page."""
-    text = (root / "src" / "components" / "landing" / "archiveFigures.ts").read_text()
-    figures = {}
-    for key in ("problems", "papers", "firstYear", "lastYear"):
-        match = re.search(rf"^\s{{2}}{key}:\s*(\d+),", text, re.M)
-        if not match:
-            sys.exit(f"archiveFigures.ts no longer states {key}; update scripts/generate-icons.py.")
-        figures[key] = int(match.group(1))
-    return figures
+def check_card_words(root: pathlib.Path) -> None:
+    """Fail loudly if the card would say something the page no longer says."""
+    hero = (root / "src" / "components" / "landing" / "Hero.tsx").read_text()
+    if " ".join(CARD_HEADLINE) not in hero:
+        sys.exit("The landing page's headline has changed; update CARD_HEADLINE in scripts/generate-icons.py.")
+    levels = (root / "src" / "components" / "landing" / "engine" / "belief.ts").read_text()
+    for tier, contests in CARD_LEVELS:
+        if f"tier: '{tier}'" not in levels or f"contests: '{contests}'" not in levels:
+            sys.exit(f"The landing page's {tier} level has changed; update CARD_LEVELS in scripts/generate-icons.py.")
 
 
 def draw_tracked(draw, xy, text, font, fill, tracking=0.0):
@@ -325,78 +333,76 @@ def draw_tracked(draw, xy, text, font, fill, tracking=0.0):
     return x + draw.textlength(text, font=font) + tracking * len(text)
 
 
-def card_face(root: pathlib.Path, source: str, size: int, fallback: list[str], weight: int | None = None):
-    """One of the page's own faces at `size`; a variable face is set to `weight`."""
+def card_face(root: pathlib.Path, size: int, weight: int):
+    """The page's own face at `size` and `weight`."""
     from PIL import ImageFont
 
     try:
-        face = ImageFont.truetype(str(root / source), size)
-        if weight is not None:
-            face.set_variation_by_axes([weight])
+        face = ImageFont.truetype(str(root / CARD_SANS), size)
+        face.set_variation_by_axes([weight])
         return face
     except (OSError, ValueError):
-        print(f"  note: could not read {source}; using a system face for the card instead")
-        return load_font(fallback, size)
+        print(f"  note: could not read {CARD_SANS}; using a system face for the card instead")
+        return load_font(SANS_FALLBACK[600 if weight >= 500 else 400], size)
 
 
-def render_og_card(root: pathlib.Path, width: int = 1200, height: int = 630, photo: pathlib.Path | None = None) -> Image.Image:
-    import numpy as np
-
+def render_og_card(root: pathlib.Path, width: int = 1200, height: int = 630) -> Image.Image:
     ss = 2
     w, h = width * ss, height * ss
-    source = photo or root / CARD_PHOTO
-    if not source.exists():
-        sys.exit(f"{source} is missing: render and encode the desk first (docs/landing-studio.md).")
-
-    # --- The desk ----------------------------------------------------------------
-    # Scaled to the card's width and cut to its height from near the top, so the wall above the desk
-    # is there for the headline and the lamp keeps its head.
-    desk = Image.open(source).convert("RGB")
-    scaled = desk.resize((w, round(desk.height * w / desk.width)), Image.LANCZOS)
-    top = round((scaled.height - h) * 0.08)
-    stage = np.asarray(scaled.crop((0, top, w, top + h)), dtype=np.float32)
-
-    # The dark the words are read against: the room's own, deepest at the left where they are set.
-    # It lies over the wall, top left, and is gone before the lamp and before the desk.
-    xs = np.linspace(0, 1, w, dtype=np.float32)[None, :, None]
-    ys = np.linspace(0, 1, h, dtype=np.float32)[:, None, None]
-    shade = np.clip(1 - xs / 0.6, 0, 1) * np.clip(1 - ys / 0.62, 0, 1) * 0.72
-    stage = stage * (1 - shade) + np.array(NIGHT, np.float32) * shade
-    img = Image.fromarray(np.clip(stage, 0, 255).astype("uint8"), "RGB").convert("RGBA")
+    img = Image.new("RGB", (w, h), CARD_PAPER)
     draw = ImageDraw.Draw(img)
+    left = 76 * ss
 
-    # --- The words -----------------------------------------------------------------
-    left = 72 * ss
-    # The name: the e, in the lamp's colour as the page has it, and the word.
-    draw_mark(img, (left - 3 * ss, 50 * ss, left + 39 * ss, 92 * ss), LAMP, LAMP)
-    name_x = left + 52 * ss
-    end = draw_tracked(draw, (name_x, 55 * ss), "calculix", card_face(root, CARD_SANS, 30 * ss, SANS_FALLBACK[600], 600), CHALK, -0.5 * ss)
-    draw_tracked(draw, (end, 55 * ss), "hub", card_face(root, CARD_SANS, 30 * ss, SANS_FALLBACK[400], 400), MIST, -0.5 * ss)
+    # --- The name: the e in the page's accent, and the word as the page sets it. ---
+    draw_mark(img, (left - 3 * ss, 66 * ss, left + 41 * ss, 110 * ss), CARD_PAPER, CARD_ACCENT)
+    name = card_face(root, 32 * ss, 620)
+    end = draw_tracked(draw, (left + 54 * ss, 69 * ss), "Calculix", name, CARD_INK, -0.8 * ss)
+    draw_tracked(draw, (end, 69 * ss), "Hub", name, CARD_MUTED, -0.8 * ss)
 
-    # The headline: the page's own, in the face contest papers are printed in.
-    lines = ("Everything on this", "desk is a problem.")
-    size = 76 * ss
-    head = card_face(root, CARD_DISPLAY, size, SERIF_FALLBACK)
-    track = -0.018 * size
-    first_y = 104 * ss
-    leading = round(size * 1.04)
-    draw_tracked(draw, (left, first_y), lines[0], head, CHALK, track)
-    second_y = first_y + leading
-    word_x = draw_tracked(draw, (left, second_y), "desk is a ", head, CHALK, track)
-    word_end = draw_tracked(draw, (word_x, second_y), "problem.", head, CHALK, track)
-    # The last word underlined as a pencil would: one stroke, a little uneven, in the lamp's colour.
-    baseline = second_y + head.getmetrics()[0]
-    under_y = baseline + 0.2 * size
-    stroke = [(word_x - 4 * ss + t / 60 * (word_end - word_x + 6 * ss), under_y + (3.2 * np.sin(t / 60 * np.pi * 2.2) - 4.0 * t / 60) * ss) for t in range(61)]
-    thick = round(3.2 * ss)
-    draw.line(stroke, fill=LAMP, width=thick, joint="curve")
-    for x, y in (stroke[0], stroke[-1]):
-        draw.ellipse([x - thick / 2, y - thick / 2, x + thick / 2, y + thick / 2], fill=LAMP)
+    # --- The headline, then what it means in a line. ---
+    size = 78 * ss
+    head = card_face(root, size, 600)
+    y = 214 * ss
+    for line in CARD_HEADLINE:
+        draw_tracked(draw, (left - 0.04 * size, y), line, head, CARD_INK, -0.042 * size)
+        y += round(size * 1.02)
+    lede = card_face(root, 27 * ss, 420)
+    y += 30 * ss
+    for line in CARD_LEDE:
+        draw_tracked(draw, (left, y), line, lede, CARD_BODY, -0.2 * ss)
+        y += 39 * ss
 
-    return img.convert("RGB").resize((width, height), Image.LANCZOS)
+    # --- The ladder: four levels, the rail down their side, the marker on the lit one. ---
+    box = (742 * ss, 84 * ss, 1124 * ss, 546 * ss)
+    draw.rounded_rectangle(box, radius=30 * ss, fill=CARD_SLATE)
+    inner_left, inner_right = box[0] + 30 * ss, box[2] - 30 * ss
+    top, bottom = box[1] + 38 * ss, box[3] - 38 * ss
+    rung = (bottom - top) / len(CARD_LEVELS)
+    draw.rounded_rectangle((inner_left, top + CARD_LIT * rung, inner_right, top + (CARD_LIT + 1) * rung), radius=10 * ss, fill=CARD_SLATE_LIT)
+    for index in range(len(CARD_LEVELS) + 1):
+        if index in (CARD_LIT, CARD_LIT + 1):
+            continue
+        line_y = round(top + index * rung)
+        draw.line([(inner_left, line_y), (inner_right, line_y)], fill=CARD_SLATE_RULE, width=ss)
+    rail_x = inner_left + 26 * ss
+    draw.line([(rail_x, top), (rail_x, bottom)], fill=CARD_SLATE_RAIL, width=2 * ss)
+    title = card_face(root, 25 * ss, 580)
+    small = card_face(root, 17 * ss, 420)
+    for index, (tier, contests) in enumerate(CARD_LEVELS):
+        lit = index == CARD_LIT
+        text_y = top + index * rung + rung / 2 - 29 * ss
+        draw_tracked(draw, (rail_x + 34 * ss, text_y), tier, title, CARD_SLATE_INK if lit else "#c4d1d2", -0.5 * ss)
+        draw.text((rail_x + 34 * ss, text_y + 34 * ss), contests, font=small, fill=CARD_SLATE_MUTED)
+    # The marker, two thirds of the way up the lit level, with its ring and halo.
+    dot_y = top + (CARD_LIT + 0.36) * rung
+    for radius, fill in ((17 * ss, "#3a3f38"), (11 * ss, CARD_SLATE_LIT), (8 * ss, CARD_SIGNAL)):
+        draw.ellipse([rail_x - radius, dot_y - radius, rail_x + radius, dot_y + radius], fill=fill)
+
+    return img.resize((width, height), Image.LANCZOS)
 
 
 def write_og_image(root: pathlib.Path) -> None:
+    check_card_words(root)
     path = root / "public" / "og-image.png"
     render_og_card(root).save(path, "PNG", optimize=True)
     print(f"  {path.relative_to(root)}  1200x630")

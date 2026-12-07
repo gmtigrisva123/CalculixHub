@@ -320,7 +320,7 @@
     border-radius: 999px;
   }
 
-  ::-webkit-scrollbar-thumb:hover {
+  @media (hover: hover) and (pointer: fine) { ::-webkit-scrollbar-thumb:hover {
     background-color: var(--ct-subtle);
-  }
+  } }
 }

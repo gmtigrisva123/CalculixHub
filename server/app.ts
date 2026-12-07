@@ -21,7 +21,6 @@ import { createModelClient, type ModelClient } from './gemini';
 import { createApp, type RouteDefinition } from './pipeline';
 import { createChatHandler, createEvaluateHandler, createRecommendHandler } from './routes/ai';
 import { problemsHandler, statisticsSeedHandler } from './routes/content';
-import { liveStatsEventHandler, liveStatsHandler } from './routes/liveStats';
 import { adminRoutes } from './routes/admin';
 import { arenaRoutes } from './routes/arena';
 import { emailRoutes } from './routes/email';
@@ -53,8 +52,6 @@ export function buildApp(options: BuildAppOptions = {}) {
     // Local data only.
     { method: 'GET', path: '/api/problems', routeClass: 'read', handler: problemsHandler },
     { method: 'GET', path: '/api/statistics-seed', routeClass: 'read', handler: statisticsSeedHandler },
-    { method: 'GET', path: '/api/live-stats', routeClass: 'read', handler: liveStatsHandler },
-    { method: 'POST', path: '/api/live-stats/event', routeClass: 'read', handler: liveStatsEventHandler },
   ];
 
   return createApp({ config, store, routes });

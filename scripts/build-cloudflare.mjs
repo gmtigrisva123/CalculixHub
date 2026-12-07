@@ -20,9 +20,6 @@ const rules = {
   '/*': securityHeaders('document', { isProduction: true }),
   '/sw.js': { 'cache-control': 'no-cache, no-store, must-revalidate' },
   '/assets/*': { 'cache-control': 'public, max-age=31536000, immutable' },
-  // The landing page's photographs. Every address the page asks for carries ?v= and a digest of all of
-  // them (DESK_VERSION), so a new render is a new address and an old one can be kept for good.
-  '/desk/*': { 'cache-control': 'public, max-age=31536000, immutable' },
 };
 
 const file = Object.entries(rules)

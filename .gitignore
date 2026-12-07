@@ -54,6 +54,6 @@ supabase/.temp/
 # graphify local cache
 graphify-out/cache/
 
-# Python bytecode (scripts/studio)
+# Python bytecode (scripts/generate-icons.py)
 __pycache__/
 *.pyc

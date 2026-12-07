@@ -8,7 +8,7 @@
 .sc-dialog h2 { font: 560 22px/1.2 'Geist', system-ui, sans-serif; letter-spacing: -.03em; }
 .sc-dialog header p { margin-top: 6px; max-width: 52ch; font-size: 14px; line-height: 1.5; color: var(--ct-muted); }
 .sc-close { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 11px; color: var(--ct-muted); cursor: pointer; }
-.sc-close:hover { background: var(--sf-sunken); color: var(--ct); }
+@media (hover: hover) and (pointer: fine) { .sc-close:hover { background: var(--sf-sunken); color: var(--ct); } }
 .sc-canvas { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; border-radius: 16px; box-shadow: 0 0 0 1px var(--ln), 0 24px 44px -28px #0b161b80; }
 
 .sc-designs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
@@ -24,10 +24,10 @@
 .sc-dialog footer { display: flex; align-items: center; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
 .sc-dialog footer p { margin-right: auto; font-size: 13.5px; color: var(--ct-muted); }
 .sc-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 1px solid var(--ln); border-radius: 12px; background: var(--sf-raised); color: var(--ct); font: 600 14px/1 inherit; cursor: pointer; transition: transform .16s, background .2s, filter .2s; }
-.sc-btn:hover { background: var(--sf-sunken); }
+@media (hover: hover) and (pointer: fine) { .sc-btn:hover { background: var(--sf-sunken); } }
 .sc-btn:active { transform: scale(.97); }
 .sc-btn.is-solid { border-color: transparent; background: var(--ct); color: var(--sf); }
-.sc-btn.is-solid:hover { background: var(--ct); filter: brightness(1.18); }
+@media (hover: hover) and (pointer: fine) { .sc-btn.is-solid:hover { background: var(--ct); filter: brightness(1.18); } }
 .sc-dialog :is(button):focus-visible { outline: 2px solid var(--ac); outline-offset: 3px; }
 
 @media (max-width: 560px) {
