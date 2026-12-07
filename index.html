@@ -29,21 +29,25 @@
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="CalculixHub, with its lowercase e logo: Train at the edge of your ability. Beside it, a ladder of four levels, from Foundation to Olympiad, with a marker on Advanced." />
+    <meta property="og:image:alt" content="CalculixHub, with its logo (an open C with two steps and an amber point): Train at the edge of your ability. Beside it, a ladder of four levels, from Foundation to Olympiad, with a marker on Advanced." />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="CalculixHub — A place to think" />
     <meta name="twitter:description" content="Stay with the question. Contest math from AMC to IMO, with problems picked to fit your level and talked through one step at a time." />
     <meta name="twitter:image" content="https://calculixhub.com/og-image.png?v=5" />
-    <meta name="twitter:image:alt" content="CalculixHub, with its lowercase e logo: Train at the edge of your ability. Beside it, a ladder of four levels, from Foundation to Olympiad, with a marker on Advanced." />
+    <meta name="twitter:image:alt" content="CalculixHub, with its logo (an open C with two steps and an amber point): Train at the edge of your ability. Beside it, a ladder of four levels, from Foundation to Olympiad, with a marker on Advanced." />
 
-    <!-- One logo, the "e", in every size: see src/components/brand.ts. -->
-    <link rel="icon" href="/favicon.ico" sizes="48x48" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" sizes="any" />
+    <!--
+      One logo, the open C with two steps, in every size: see src/components/brand.ts.
+      Browsers cache favicons by URL for a long time, so when the mark changes,
+      bump the ?v= number here, in public/manifest.webmanifest and in public/sw.js.
+    -->
+    <link rel="icon" href="/favicon.ico?v=2" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" sizes="any" />
     <!-- PNG fallbacks: Google Search and some browsers ignore SVG favicons. -->
-    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
-    <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=2" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png?v=2" />
 
     <!--
       Webfonts.
@@ -198,7 +202,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="CalculixHub" />
-    <link rel="apple-touch-icon" href="/icons/icon-180.png" />
+    <link rel="apple-touch-icon" href="/icons/icon-180.png?v=2" />
   </head>
   <body>
     <!-- The first frame: see the inline styles above and src/boot/boot.ts. The mark is src/components/brand.ts. -->
