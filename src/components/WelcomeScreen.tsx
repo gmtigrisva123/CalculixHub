@@ -539,13 +539,13 @@ export default function WelcomeScreen({ onLoginSuccess, initialMode }: WelcomeSc
    * These return before the shell below, which now only carries the placement
    * test.
    *
-   * The split is the design's: a standing dark panel that states what an
+   * The split is the design's: a standing slate panel that states what an
    * account is *for*, beside a form on paper. It is the same pairing the
    * landing page closes on, so pressing "Sign in" there lands somewhere that
-   * looks like where it came from — and it puts the form itself on the light
-   * ground, which is where a form belongs. The placement test that follows
-   * keeps the same treatment on purpose: it runs for ten minutes, and reading
-   * dense mathematical notation on near-black for that long is worse.
+   * looks like where it came from. The paper follows the theme the visitor
+   * arrived with (styles/auth-refresh.css), and so does the placement test
+   * that comes next (styles/placement.css): the way in is one surface, from
+   * the landing page to the workspace.
    */
   // Placement requires a verified Supabase session, including after session expiry.
   const requiresRegistration = authMode === 'placement' && authStatus !== 'authenticated';

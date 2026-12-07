@@ -11,7 +11,18 @@ export default function Hero({ onRegister }: { onRegister: () => void }) {
     <section className="lx-hero" aria-labelledby="lx-hero-title">
       <div className="lx-wrap">
         <div className="lx-hero-head">
-          <h1 id="lx-hero-title" className="lx-display">Train at the edge of your ability.</h1>
+          {/* Two lines that rise one after the other; then the rule under "edge" draws itself and the marker rides it to its end. */}
+          <h1 id="lx-hero-title" className="lx-display lx-hero-title">
+            <span className="lx-line">
+              Train at the{' '}
+              <span className="lx-under">
+                edge
+                <span className="lx-under-rule" aria-hidden="true" />
+                <span className="lx-under-carrier" aria-hidden="true"><span className="lx-under-dot" /></span>
+              </span>
+            </span>{' '}
+            <span className="lx-line">of your ability.</span>
+          </h1>
           <div className="lx-hero-side">
             <p className="lx-lede">
               Answer a few contest problems and CalculixHub finds your level. Then practise from there,

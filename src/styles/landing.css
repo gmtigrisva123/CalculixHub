@@ -3,6 +3,12 @@
  * display: Geist · body: Geist · axes: light / grotesque-sans / muted-slate-blue
  * genre: modern-minimal · tone: plain, candid, written for a student · nav: N5 floating pill · footer: Ft5 statement
  * studied: no · context: inferred · pre-emit critique: P5 H4 E4 S5 R4 V5
+ * signature: one amber marker, "you, right now". It stands on the ladder, ends the rule under the headline, follows the
+ *   visitor down the nav and the three steps, and closes the page. The placement test and the workspace carry it on.
+ * motion: richer than Hallmark's default on purpose, at the owner's request. Transform, opacity and clip-path only (colour
+ *   transitions aside), every easing and duration a token, hover behind (hover: hover) and (pointer: fine). The only
+ *   loops mark work in progress (a busy button, the demo while it replays) and end with it. Under reduced motion every
+ *   animation is off and the page stands in its finished state.
  * contrast: pass (40–41) · slop: pass (42–45) · honest: pass (46) · chrome: pass (47) · tokens: pass (48)
  * responsive: pass (49) · icons: pass (30) · mobile: pass (34, 49, 50–57)
  */
@@ -88,6 +94,23 @@ html.lx-root {
 
 .lx-num {
   font-variant-numeric: tabular-nums;
+}
+
+/* A counted figure: the value holds the space, and the running count is laid over it. */
+.lx-count {
+  position: relative;
+  display: inline-block;
+}
+
+.lx-count-space {
+  visibility: hidden;
+}
+
+.lx-count-now {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  white-space: nowrap;
 }
 
 .lx-icon {
@@ -258,6 +281,10 @@ html.lx-root {
   background: color-mix(in oklch, currentColor 15%, transparent);
 }
 
+.lx-btn-tip .lx-icon {
+  transition: transform var(--dur-short) var(--ease-out);
+}
+
 .lx-btn[aria-busy='true'] .lx-btn-tip .lx-icon {
   animation: lx-beat var(--dur-beat) var(--ease-in-out) infinite alternate;
 }
@@ -370,9 +397,13 @@ html.lx-root {
   color: var(--color-ink);
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .lx-btn-ink:hover:not(:disabled) {
     --btn-ground: color-mix(in oklch, var(--color-ink) 84%, var(--color-paper));
+  }
+
+  .lx-btn:hover:not(:disabled) .lx-btn-tip .lx-icon {
+    transform: translateX(0.125rem);
   }
 
   .lx-btn-line:hover:not(:disabled) {
@@ -424,6 +455,7 @@ html.lx-root {
   backdrop-filter: blur(18px) saturate(170%);
   pointer-events: auto;
   transition: border-color var(--dur-short) var(--ease-out);
+  animation: lx-drop var(--dur-reveal) var(--ease-out) 120ms both;
 }
 
 /* The pill's shadow is a layer of its own, so lifting it off the page only fades that layer in. */
@@ -480,7 +512,33 @@ html.lx-root {
 }
 
 .lx-nav-places {
+  position: relative;
   display: none;
+}
+
+.lx-nav-places ul {
+  display: flex;
+  gap: var(--space-half);
+}
+
+/* The marker: under the place being read, and gliding to the next. Its start edge is half its width back, so a move puts its centre on the mark. */
+.lx-nav-spot {
+  position: absolute;
+  inset-block-end: 0.125rem;
+  inset-inline-start: -0.15625rem;
+  inline-size: 0.3125rem;
+  block-size: 0.3125rem;
+  border-radius: var(--radius-round);
+  background: var(--color-signal);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform var(--dur-glide) var(--ease-in-out),
+    opacity var(--dur-short) var(--ease-out);
+}
+
+.lx-nav-spot[data-on] {
+  opacity: 1;
 }
 
 .lx-nav-ways {
@@ -506,8 +564,8 @@ html.lx-root {
     color var(--dur-short) var(--ease-out);
 }
 
+/* The place being read: said in ink, and the marker is under it. */
 .lx-nav-link[aria-current='true'] {
-  background: color-mix(in oklch, var(--color-ink) 8%, transparent);
   color: var(--color-ink);
 }
 
@@ -516,7 +574,7 @@ html.lx-root {
   color: var(--color-ink);
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .lx-brand:hover {
     opacity: 0.75;
   }
@@ -539,8 +597,7 @@ html.lx-root {
 
 @media (min-width: 60rem) {
   .lx-nav-places {
-    display: flex;
-    gap: var(--space-half);
+    display: block;
     margin-inline: var(--space-4);
   }
 
@@ -574,26 +631,113 @@ html.lx-root {
   gap: var(--space-4) var(--space-6);
 }
 
-/* The page's one entrance: the sentence, then what stands beside it, then the instrument. */
-.lx-display,
-.lx-hero-side,
-.lx-stage {
-  animation: lx-rise var(--dur-reveal) var(--ease-out) both;
+/* The sentence, at poster size: it is the widest thing on the page. */
+.lx-hero-title {
+  font-size: var(--text-poster);
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+/*
+ * The page's one entrance, in the order it is read: the sentence rises a line
+ * at a time out of its own floor, the rule under "edge" draws itself with the
+ * marker riding its tip, and what stands beside the sentence and the
+ * instrument follow. Each step is a keyframe that only says where it starts,
+ * so with animation off everything is simply in place.
+ */
+.lx-line {
+  display: block;
+  animation: lx-line var(--dur-line) var(--ease-out) both;
+}
+
+.lx-line + .lx-line {
+  animation-delay: 90ms;
 }
 
 .lx-hero-side {
-  animation-delay: 70ms;
+  animation: lx-rise var(--dur-reveal) var(--ease-out) 260ms both;
 }
 
 .lx-stage {
-  animation-delay: 140ms;
+  animation: lx-rise var(--dur-line) var(--ease-out) 380ms both;
+}
+
+/*
+ * A word standing on a rule, with the marker at the rule's end: the page's
+ * one amber device. The rule grows from its start and the marker's carrier, as
+ * wide as the word, slides in step with it, so the marker stays on the tip.
+ */
+.lx-under {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+}
+
+.lx-under-rule,
+.lx-under-carrier {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0.07em;
+  block-size: max(0.1875rem, 0.05em);
+}
+
+.lx-under-rule {
+  z-index: -1;
+  border-radius: var(--radius-pill);
+  background: var(--color-signal);
+  transform-origin: 0 50%;
+  animation: lx-draw var(--dur-rule) var(--ease-out) var(--under-wait, 620ms) both;
+}
+
+.lx-under-carrier {
+  animation: lx-ride var(--dur-rule) var(--ease-out) var(--under-wait, 620ms) both;
+}
+
+.lx-under-dot {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: 0;
+  inline-size: max(0.625rem, 0.19em);
+  block-size: max(0.625rem, 0.19em);
+  border-radius: var(--radius-round);
+  background: var(--color-signal);
+  box-shadow:
+    0 0 0 max(2px, 0.03em) var(--color-paper),
+    0 0 0 max(0.3125rem, 0.085em) color-mix(in oklch, var(--color-signal) 24%, transparent);
+  transform: translate(50%, -50%);
+}
+
+/* One ring leaves the marker as it arrives, and is gone. */
+.lx-under-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 1.5px var(--color-signal);
+  opacity: 0;
+  animation: lx-ping 900ms var(--ease-out) calc(var(--under-wait, 620ms) + var(--dur-rule) - 140ms) forwards;
 }
 
 @media (min-width: 60rem) {
   .lx-hero-head {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--space-10);
+  }
+
+  /* Under the sentence: what it means on the left, the way in on the right. */
+  .lx-hero-side {
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: end;
-    gap: var(--space-16);
+    column-gap: var(--space-16);
+    row-gap: var(--space-3);
+  }
+
+  .lx-hero-side .lx-lede {
+    grid-row: 1 / span 2;
+  }
+
+  .lx-hero-ways,
+  .lx-hero-side .lx-fine {
+    grid-column: 2;
   }
 }
 
@@ -738,7 +882,7 @@ html.lx-root {
   transform: none;
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .lx-answer:hover:not(:disabled) {
     border-color: var(--color-ink);
     background: var(--color-paper);
@@ -1081,6 +1225,28 @@ html.lx-root {
   border-radius: var(--radius-slab);
 }
 
+/*
+ * A slab of the page (the archive, the plans, the closing line) settles into
+ * its full size as it comes on screen, once. Nothing in it is hidden while it
+ * waits: it is only a little smaller and a little lower.
+ */
+.lx-slab {
+  transition: transform var(--dur-line) var(--ease-out);
+}
+
+.lx-slab:not([data-seen]) {
+  transform: translateY(1.75rem) scale(0.955);
+}
+
+/* A section's heading rises out of its floor the first time it is read, as the headline's lines do. */
+.lx-unveil {
+  animation: lx-unveil var(--dur-line) var(--ease-out) both paused;
+}
+
+.lx-unveil[data-seen] {
+  animation-play-state: running;
+}
+
 /* --------------------------------------------------------------------- how */
 
 .lx-how-grid {
@@ -1090,7 +1256,47 @@ html.lx-root {
 
 /* Three steps, a row each: the number, what you do, what happens. */
 .lx-steps {
+  position: relative;
   border-block-start: var(--rule-hair) solid var(--color-rule-strong);
+}
+
+/*
+ * The marker, at the size of a number: it stands behind the number of the step
+ * that is across the middle of the window, and glides to the next as the page
+ * is read. One element, placed by a transform from the corner of the list.
+ */
+.lx-step-disc {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  pointer-events: none;
+}
+
+.lx-step-disc span {
+  position: absolute;
+  inset-block-start: -1.125rem;
+  inset-inline-start: -1.125rem;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  transition: transform var(--dur-glide) var(--ease-in-out);
+}
+
+.lx-step-disc span::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-round);
+  background: var(--color-signal);
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity var(--dur-short) var(--ease-out),
+    transform var(--dur-short) var(--ease-out);
+}
+
+.lx-step-disc span[data-on]::before {
+  opacity: 1;
+  transform: none;
 }
 
 .lx-step {
@@ -1103,11 +1309,21 @@ html.lx-root {
 }
 
 .lx-step-n {
+  position: relative;
+  justify-self: start;
+  min-inline-size: 1ch;
   color: var(--color-accent);
   font-size: var(--text-title);
   font-weight: 580;
   line-height: 1.15;
   letter-spacing: -0.028em;
+  text-align: center;
+  transition: color var(--dur-short) var(--ease-out);
+}
+
+/* The number the marker is behind is read off the marker. */
+.lx-step[data-on] .lx-step-n {
+  color: var(--color-paper);
 }
 
 .lx-step-title {
@@ -1329,9 +1545,11 @@ html.lx-root {
   gap: var(--space-4) var(--space-8);
 }
 
+/* Tabs of one width each, so the chosen one can be shown by a cover that slides. */
 .lx-tabs {
-  display: flex;
-  gap: var(--space-half);
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--tabs), minmax(0, 1fr));
   inline-size: 100%;
   padding: var(--space-1);
   border: var(--rule-hair) solid var(--color-rule-strong);
@@ -1339,7 +1557,6 @@ html.lx-root {
 }
 
 .lx-tab {
-  flex: 1 1 auto;
   min-block-size: 2.25rem;
   padding-inline: var(--space-2);
   border-radius: var(--radius-pill);
@@ -1353,9 +1570,31 @@ html.lx-root {
     color var(--dur-short) var(--ease-out);
 }
 
-.lx-tab[aria-selected='true'] {
+/*
+ * The chosen tab: a second copy of the row in ink, lying over the first and
+ * cut down to one tab's width. Choosing another tab slides the cut, so the
+ * words change colour exactly where the ink is and never before or after it.
+ */
+.lx-tabs-on {
+  position: absolute;
+  inset: var(--space-1);
+  display: grid;
+  grid-template-columns: repeat(var(--tabs), minmax(0, 1fr));
+  border-radius: var(--radius-pill);
   background: var(--color-ink);
   color: var(--color-paper);
+  font-size: var(--text-small);
+  font-weight: 520;
+  white-space: nowrap;
+  pointer-events: none;
+  clip-path: inset(0 calc((var(--tabs) - 1 - var(--tab)) * 100% / var(--tabs)) 0 calc(var(--tab) * 100% / var(--tabs)) round var(--radius-pill));
+  transition: clip-path var(--dur-glide) var(--ease-in-out);
+}
+
+.lx-tabs-on span {
+  display: grid;
+  place-items: center;
+  padding-inline: var(--space-2);
 }
 
 .lx-tab:active:not([aria-selected='true']) {
@@ -1363,7 +1602,7 @@ html.lx-root {
   color: var(--color-ink);
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .lx-tab:hover:not([aria-selected='true']) {
     background: color-mix(in oklch, var(--color-ink) 10%, transparent);
     color: var(--color-ink);
@@ -1523,6 +1762,7 @@ html.lx-root {
 /* Each row leads somewhere: the link's hit area is stretched over the whole of it. */
 .lx-row {
   position: relative;
+  isolation: isolate;
   display: grid;
   gap: var(--space-3);
   padding-block: var(--space-row);
@@ -1570,6 +1810,27 @@ html.lx-root {
     color var(--dur-short) var(--ease-out);
 }
 
+.lx-row-link .lx-icon {
+  transition: transform var(--dur-short) var(--ease-out);
+}
+
+/* A wash behind the row being pointed at: it rises from the rule the row stands on. */
+.lx-row::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline: calc(var(--space-gutter) * -0.5);
+  z-index: -1;
+  border-radius: var(--radius-control);
+  background: var(--color-paper-shade);
+  opacity: 0;
+  transform: scaleY(0.6);
+  transform-origin: 50% 100%;
+  transition:
+    opacity var(--dur-short) var(--ease-out),
+    transform var(--dur-short) var(--ease-out);
+}
+
 .lx-row-link:focus-visible {
   outline: none;
 }
@@ -1586,11 +1847,20 @@ html.lx-root {
   color: var(--color-paper);
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .lx-row:hover .lx-btn-tip {
     border-color: var(--color-ink);
     background: var(--color-ink);
     color: var(--color-paper);
+  }
+
+  .lx-row:hover::before {
+    opacity: 1;
+    transform: none;
+  }
+
+  .lx-row:hover .lx-row-link .lx-icon {
+    transform: translateX(0.125rem);
   }
 }
 
@@ -1665,6 +1935,12 @@ html.lx-root {
 .lx-plan-price span {
   font-size: var(--text-small);
   color: var(--color-muted);
+}
+
+/* A new figure comes in from below when the billing period changes. */
+.lx-plan-figure {
+  display: block;
+  animation: lx-roll var(--dur-open) var(--ease-out) both;
 }
 
 .lx-plan-for {
@@ -1886,7 +2162,30 @@ html.lx-root {
   animation: lx-fade var(--dur-reveal) var(--ease-out) both;
 }
 
-@media (hover: hover) {
+/*
+ * Where the browser can size a closed answer to nothing and an open one to its
+ * words, the answer opens and closes rather than appearing. Elsewhere it
+ * appears, as a plain disclosure does.
+ */
+@supports selector(::details-content) {
+  .lx-faq {
+    interpolate-size: allow-keywords;
+  }
+
+  .lx-faq-item::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size var(--dur-open) var(--ease-in-out),
+      content-visibility var(--dur-open) allow-discrete;
+  }
+
+  .lx-faq-item[open]::details-content {
+    block-size: auto;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
   .lx-faq-item:not([open]) summary:hover .lx-faq-sign {
     border-color: var(--color-ink);
   }
@@ -1924,6 +2223,17 @@ html.lx-root {
   font-weight: 560;
   line-height: 0.98;
   letter-spacing: -0.048em;
+}
+
+/* The rule under the last word waits until the line is on screen, then draws as the headline's did. */
+.lx-foot-line .lx-under {
+  --under-wait: 160ms;
+}
+
+.lx-foot-line:not([data-seen]) .lx-under-rule,
+.lx-foot-line:not([data-seen]) .lx-under-carrier,
+.lx-foot-line:not([data-seen]) .lx-under-dot::after {
+  animation-play-state: paused;
 }
 
 .lx-foot-ways {
@@ -1989,6 +2299,67 @@ html.lx-root {
   from {
     opacity: 0;
     transform: translateY(0.875rem);
+  }
+}
+
+/* A line rises out of a floor that stays where the line will rest: it travels its own height while its cover is drawn back by the same amount. */
+@keyframes lx-line {
+  from {
+    transform: translateY(100%);
+    clip-path: inset(0 0 100% 0);
+  }
+
+  to {
+    transform: none;
+    clip-path: inset(-0.5em);
+  }
+}
+
+@keyframes lx-unveil {
+  from {
+    transform: translateY(45%);
+    clip-path: inset(0 0 100% 0);
+  }
+
+  to {
+    transform: none;
+    clip-path: inset(-0.5em);
+  }
+}
+
+@keyframes lx-draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes lx-ride {
+  from {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+
+  12% {
+    opacity: 1;
+  }
+}
+
+@keyframes lx-roll {
+  from {
+    opacity: 0;
+    transform: translateY(35%);
+  }
+}
+
+@keyframes lx-ping {
+  from {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(2.8);
   }
 }
 

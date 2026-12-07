@@ -14,6 +14,7 @@ import TutorConnect from './tutor/TutorConnect';
 import { useAuth } from '../context/AuthContext';
 import MathText from './MathText';
 import UserAvatar from './UserAvatar';
+import PageHead from './surface/PageHead';
 import { clearLocalData, deleteMyAccount, downloadJson, exportMyData, resetMyProgress, signOutEverywhere, updateProfile, type AccountResult } from '../services/data/account';
 import '../styles/settings.css';
 import '../styles/settings-account.css';
@@ -115,7 +116,6 @@ const SAMPLE_REPLY: Record<string, string> = {
   solve: '**1.** Work modulo $100$: $7^2 = 49$ and $7^4 = 2401 \\equiv 1$.\n**2.** Since $2024 = 4 \\cdot 506$, we get $7^{2024} = (7^4)^{506} \\equiv 1$.\n**3.** The last two digits are $01$.',
 };
 
-const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 const minutesOf = (pace: string) => PACES.find(p => p.value === pace)?.minutes ?? (Number(pace.match(/\d+/)?.[0]) || 30);
 const duration = (minutes: number) => {
   const hours = Math.floor(minutes / 60), rest = minutes % 60;
@@ -334,7 +334,6 @@ export default function Settings({
     appearance: THEMES.find(theme => theme.value === preference)?.label ?? '',
     tutor: keyState === 'verified' ? 'On' : 'Off',
   };
-  const today = (new Date().getDay() + 6) % 7;
   const litKeys = SHORTCUTS.find(shortcut => shortcut.id === lit)?.keys ?? [];
   const jump = (id: string) => { setActive(id); document.getElementById(`se-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
   const chooseTheme = (value: ThemePreference) => (event: React.MouseEvent<HTMLButtonElement>) => {
@@ -344,25 +343,12 @@ export default function Settings({
 
   return (
     <div className="settings-page">
-      <header className="se-hero">
-        <div className="se-hero-copy">
-          <h1>Set your goal, pace <em>and reminders.</em></h1>
-          <p className="se-summary">
-            Aiming for <b>{goal?.short ?? customGoal}</b>, <b>{minutes} minutes</b> a day{studyReminders ? <>, with a reminder at <b>{reminderTime}</b></> : <>, no reminders</>}.
-          </p>
-        </div>
-        <figure className="se-rhythm" aria-label={`${duration(minutes * 7)} of practice a week`}>
-          <div className="se-rhythm-bars" aria-hidden="true">
-            {DAYS.map((day, index) => (
-              <div key={day} className={`se-beat${index === today ? ' is-today' : ''}`} style={{ '--fill': minutes / 60, '--i': index } as Vars}>
-                <span className="se-beat-track"><span className="se-beat-fill" />{studyReminders && <i className="se-beat-bell" />}</span>
-                <small>{day}</small>
-              </div>
-            ))}
-          </div>
-          <figcaption><strong>{duration(minutes * 7)}</strong><span>of practice a week</span></figcaption>
-        </figure>
-      </header>
+      {/* The plan read back in one sentence, and what it adds up to in a week. */}
+      <PageHead
+        title={<>Set your goal, pace <em>and reminders.</em></>}
+        lede={<>Aiming for <b>{goal?.short ?? customGoal}</b>, <b>{minutes} minutes</b> a day{studyReminders ? <>, with a reminder at <b>{reminderTime}</b></> : <>, no reminders</>}.</>}
+        aside={<p className="se-week"><strong>{duration(minutes * 7)}</strong><span>of practice a week</span></p>}
+      />
 
       <div className="se-body">
         <nav className="se-index" aria-label="Settings sections">

@@ -6,6 +6,7 @@
 
 import { PLANS, dollars } from '../../../../shared/plans';
 import { PLACEMENT } from '../figures';
+import { Heading } from '../ui';
 
 const QUESTIONS: [string, string][] = [
   ['What is CalculixHub?', 'A place to train for maths contests. It finds your level, gives you real past problems to work on, and walks you through full solutions.'],
@@ -24,7 +25,7 @@ export default function Questions() {
     <section className="lx-section lx-questions" id="questions" aria-labelledby="lx-questions-title">
       <div className="lx-wrap lx-questions-grid">
         <header className="lx-head">
-          <h2 id="lx-questions-title" className="lx-h2">Before you sign up.</h2>
+          <Heading id="lx-questions-title">Before you sign up.</Heading>
           <p className="lx-lede">
             Something else? <a className="lx-link" href="/?auth=signup&tab=community">Ask in the community</a>
           </p>

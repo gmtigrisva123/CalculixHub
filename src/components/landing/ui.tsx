@@ -3,7 +3,7 @@
  * icons, and two small hooks.
  */
 
-import { useEffect, useState, type RefObject } from 'react';
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { useMediaQuery } from '../../hooks/useBreakpoint';
 import { MARK_DOT, MARK_PATH, MARK_STROKE, MARK_VIEWBOX } from '../brand';
 
@@ -57,4 +57,84 @@ export function useOnScreen(ref: RefObject<Element | null>, { margin = '0px', on
     return () => observer.disconnect();
   }, [ref, margin, once]);
   return on;
+}
+
+/**
+ * Which of a list's items lies across the middle of the window: its index, -1
+ * before the list has reached the middle, and the last index once it has gone
+ * past. Read from an IntersectionObserver whose root is squeezed to that one
+ * line, so nothing listens to the scroll.
+ */
+export function useMidline(list: RefObject<HTMLElement | null>, selector: string): number {
+  const [at, setAt] = useState(-1);
+  useEffect(() => {
+    const root = list.current;
+    if (!root || typeof IntersectionObserver !== 'function') return;
+    const items = Array.from(root.querySelectorAll(selector));
+    const across = new Set<Element>();
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) across.add(entry.target);
+        else across.delete(entry.target);
+      }
+      const index = items.findIndex(item => across.has(item));
+      if (index >= 0) { setAt(index); return; }
+      // Between two items, or outside the list: above the middle means it has all been read.
+      const box = root.getBoundingClientRect();
+      const middle = window.innerHeight / 2;
+      if (box.bottom <= middle) setAt(items.length - 1);
+      else if (box.top >= middle) setAt(-1);
+    }, { rootMargin: '-50% 0px -50% 0px' });
+    for (const item of items) observer.observe(item);
+    observer.observe(root);
+    return () => observer.disconnect();
+  }, [list, selector]);
+  return at;
+}
+
+/**
+ * A figure that counts up to its value the first time it comes on screen. The
+ * value itself holds the space from the start, so nothing shifts while the
+ * count runs, and a screen reader is given the value and never the count.
+ */
+export function Count({ to, format }: { to: number; format: (value: number) => string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const seen = useOnScreen(ref, { margin: '-8% 0px', once: true });
+  const reduce = useReducedMotion();
+  const [shown, setShown] = useState(0);
+  useEffect(() => {
+    if (!seen) return;
+    if (reduce) { setShown(to); return; }
+    const length = 1300;
+    const start = performance.now();
+    let frame = requestAnimationFrame(function tick(now: number) {
+      const part = Math.min(1, (now - start) / length);
+      // Fast off the mark and slow into the value, as the page's entrances are.
+      setShown(Math.round(to * (1 - (1 - part) ** 4)));
+      if (part < 1) frame = requestAnimationFrame(tick);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [seen, reduce, to]);
+  return (
+    <span className="lx-count" ref={ref}>
+      <span className="lx-count-space" aria-hidden="true">{format(to)}</span>
+      <span className="lx-count-now" aria-hidden="true">{format(seen || reduce ? shown : 0)}</span>
+      <span className="lx-sr">{format(to)}</span>
+    </span>
+  );
+}
+
+/**
+ * A section's heading. The first time it is read it rises out of its own
+ * floor, as the headline's lines do; after that it is simply there.
+ */
+export function Heading({ id, children }: { id: string; children: ReactNode }) {
+  const ref = useRef<HTMLHeadingElement>(null);
+  const seen = useOnScreen(ref, { margin: '-8% 0px', once: true });
+  return <h2 id={id} ref={ref} className="lx-h2 lx-unveil" data-seen={seen || undefined}>{children}</h2>;
+}
+
+/** Whether a slab of the page has come on screen yet: it settles into its full size when it does. */
+export function useArrival(ref: RefObject<Element | null>): true | undefined {
+  return useOnScreen(ref, { margin: '0px 0px -12% 0px', once: true }) || undefined;
 }

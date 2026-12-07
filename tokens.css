@@ -37,8 +37,14 @@
  * is kept for one thing: the marker that shows where the placement puts a
  * learner. The night theme follows the resolved theme on <html>, as the rest
  * of the product does.
+ *
+ * The placement test (.lv) and the sign-in screens (.cq-auth) stand on the same
+ * tokens: the same paper and the same instrument, on the way from the landing
+ * page into the workspace.
  */
-.lx {
+.lx,
+.lv,
+.cq-auth {
   --color-paper: oklch(97% 0.008 91);
   --color-paper-raised: oklch(99% 0.006 97);
   --color-paper-shade: oklch(94.3% 0.009 97);
@@ -112,9 +118,26 @@
   --shadow-float: 0 12px 32px -12px var(--color-shadow);
   --shadow-card: 0 24px 60px -32px var(--color-shadow);
   --layer-nav: 40; --layer-skip: 50;
+
+  /* Added with the motion pass: the poster headline, and the lengths of the marker's moves. */
+  --text-poster: clamp(2.625rem, 0.6rem + 7.4vw, 7.25rem);
+  --dur-line: 900ms;
+  --dur-rule: 720ms;
+  --dur-glide: 480ms;
+  --dur-open: 320ms;
+
+  /* Added with the placement test: a question's own size, a row a choice sits in, and the colour of a mistake to put right. */
+  --text-question: clamp(1.1875rem, 1.06rem + 0.7vw, 1.5rem);
+  --radius-row: 0.875rem;
+  --color-alert: oklch(46% 0.14 30);
+
+  /* Added with the sign-in screens: the colour of a thing that went through. */
+  --color-confirm: oklch(43% 0.085 160);
 }
 
-:root[data-theme='dark'] .lx {
+:root[data-theme='dark'] .lx,
+:root[data-theme='dark'] .lv,
+:root[data-theme='dark'] .cq-auth {
   --color-paper: oklch(26.4% 0.02 230);
   --color-paper-raised: oklch(30% 0.025 229);
   --color-paper-shade: oklch(23.8% 0.019 232);
@@ -135,4 +158,7 @@
   --color-slate-rule: oklch(30.5% 0.022 229);
   --color-slate-rule-strong: oklch(41% 0.028 227);
   --color-slate-accent-soft: oklch(30% 0.03 224);
+
+  --color-alert: oklch(80% 0.1 32);
+  --color-confirm: oklch(81% 0.09 160);
 }

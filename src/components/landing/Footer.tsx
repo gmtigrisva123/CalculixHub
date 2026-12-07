@@ -3,10 +3,10 @@
  * the theme switch in it.
  */
 
-import type { ChangeEvent } from 'react';
+import { useRef, type ChangeEvent } from 'react';
 import { useTheme } from '../../context/ThemeContext';
 import type { ThemePreference } from '../../lib/theme';
-import { Icon, Mark, Wordmark } from './ui';
+import { Icon, Mark, Wordmark, useArrival, useOnScreen } from './ui';
 
 const THEMES: [ThemePreference, string][] = [['system', 'Auto'], ['light', 'Light'], ['dark', 'Dark']];
 
@@ -18,11 +18,25 @@ export default function Footer({ onSignIn, onRegister }: { onSignIn: () => void;
     setPreference(next, { x: box.left + box.width / 2, y: box.top + box.height / 2 });
   };
 
+  // The rule under "stand" draws itself when the line is first read, and the marker riding it comes to rest where the full stop goes.
+  const line = useRef<HTMLParagraphElement>(null);
+  const seen = useOnScreen(line, { margin: '-18% 0px', once: true });
+  const slab = useRef<HTMLDivElement>(null);
+  const arrived = useArrival(slab);
+
   return (
     <footer className="lx-foot">
       <div className="lx-wrap">
-        <div className="lx-foot-close">
-          <p className="lx-foot-line">Find out where you stand.</p>
+        <div className="lx-foot-close lx-slab" ref={slab} data-seen={arrived}>
+          <p className="lx-foot-line" ref={line} data-seen={seen || undefined}>
+            Find out where you{' '}
+            <span className="lx-under">
+              stand
+              <span className="lx-under-rule" aria-hidden="true" />
+              <span className="lx-under-carrier" aria-hidden="true"><span className="lx-under-dot" /></span>
+            </span>
+            <span className="lx-sr">.</span>
+          </p>
           <div className="lx-foot-ways">
             <button type="button" className="lx-btn lx-btn-ink" onClick={onRegister}>
               <span>Find your level</span>

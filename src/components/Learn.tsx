@@ -120,6 +120,22 @@ export default function Learn({
     if (initialFilters) setView({ ...INITIAL_VIEW, topic: initialFilters.topic ?? 'All', level: initialFilters.level ?? 'All' });
   }, [initialFilters]);
 
+  // Which answers have been judged while this question is open, so a spent choice shows as spent.
+  // It is for the eye only: nothing here is stored or sent, and it is gone when the question closes.
+  const [judged, setJudged] = useState<Record<string, boolean>>({});
+  useEffect(() => { setJudged({}); }, [activeProblem?.id]);
+  useEffect(() => {
+    if (smartFeedback && answerInput) setJudged(previous => ({ ...previous, [answerInput]: smartFeedback.correct }));
+  }, [smartFeedback]);
+
+  // A verdict lands beside the button that asked for it. On a small screen the page moves just far enough to show it.
+  const verdictRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!smartFeedback && !saveError) return;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    verdictRef.current?.scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' });
+  }, [smartFeedback, saveError]);
+
   // Where the list was scrolled to when a question was opened, so "back" returns to the same card.
   const listScroll = useRef(0);
 
@@ -305,6 +321,30 @@ export default function Learn({
     if(user&&savedAttempts?.[activeProblem.id]?.finished){setShowFullSolution(!live.proOnly);setRevealedWithoutScore(Boolean(savedAttempts[activeProblem.id].forfeited));}
   },[problems,savedAttempts,user?.id]);
 
+  /* Save failure: not a verdict on the answer, so it is styled and worded apart from one. */
+  const verdicts = (saveError || smartFeedback) && (
+    <div ref={verdictRef} className="ls-verdicts">
+      {saveError && (
+        <div role="alert" className="ls-verdict is-unsaved">
+          <strong><RefreshCw size={17} aria-hidden="true" /> {saveError.title}</strong>
+          <p>{saveError.detail}</p>
+        </div>
+      )}
+
+      {smartFeedback && (
+        <div role="status" className={`ls-verdict ${smartFeedback.correct ? 'is-right' : 'is-wrong'}`}>
+          <strong>
+            {smartFeedback.correct
+              ? <><CheckCircle size={17} aria-hidden="true" /> Correct</>
+              : <><AlertCircle size={17} aria-hidden="true" /> Incorrect</>}
+          </strong>
+          <MathText as="p" text={smartFeedback.explanation} />
+          {smartFeedback.guidance && <MathText as="p" className="ls-verdict-note" text={smartFeedback.guidance} />}
+        </div>
+      )}
+    </div>
+  );
+
   return (
     <div className="space-y-6">
       <AnimatePresence mode="wait" initial={false}>
@@ -348,7 +388,7 @@ export default function Learn({
               <div className="ls-main">
                 {/* The question, set at reading size on its own sheet. */}
                 <article className="ls-sheet">
-                  <h2 className="ls-title">{activeProblem.title}</h2>
+                  <h1 className="ls-title">{activeProblem.title}</h1>
                   <div className="ls-statement">
                     <MathText text={activeProblem.question} />
                   </div>
@@ -370,7 +410,7 @@ export default function Learn({
 
                 {solutionOpen && activeProblem.solution && (
                   <article className="ls-sheet ls-solution">
-                    <h3><BookOpenCheck size={16} aria-hidden="true" /> Worked solution</h3>
+                    <h2><BookOpenCheck size={16} aria-hidden="true" /> Worked solution</h2>
                     <div className="ls-statement">
                       <MathText text={activeProblem.solution} />
                     </div>
@@ -381,12 +421,12 @@ export default function Learn({
               {/* Answering: stays beside the question while a long statement or solution scrolls. */}
               <div className="ls-side">
                 {activeProblem.proOnly ? <section className="ls-panel">
-                  <h3>Proof practice · Pro</h3>
+                  <h2>Proof practice · Pro</h2>
                   <p className="ls-count">Written proofs and detailed grading are coming with Pro. This problem is currently locked.</p>
                   <button disabled className="ls-submit">Pro coming soon</button>
-                </section> : <form onSubmit={handleSubmitAnswer} className="ls-panel">
+                </section> : <form onSubmit={handleSubmitAnswer} className="ls-panel" aria-busy={evaluating}>
                   <div className="ls-panel-head">
-                    <h3>{solved ? 'Solved' : attempt?.finished ? 'Answers closed' : 'Submit your answer'}</h3>
+                    <h2>{solved ? 'Solved' : attempt?.finished ? 'Answers closed' : 'Submit your answer'}</h2>
                     {solved ? (
                       <p className="ls-count">You answered this correctly.{solutionOpen && activeProblem.solution ? ' The worked solution is open.' : ''}</p>
                     ) : (
@@ -402,8 +442,10 @@ export default function Learn({
                       digits={activeProblem.answerDigits} value={answerInput} onChange={setAnswerInput} disabled={evaluating || locked}
                     /> : activeProblem.options?.length ? <div className="space-y-2 ls-options">{activeProblem.options.map((option, index) => <button
                       type="button" key={option} disabled={evaluating || locked} aria-pressed={answerInput === option}
+                      data-judged={judged[option] === undefined ? undefined : judged[option] ? 'right' : 'wrong'}
                       onClick={() => setAnswerInput(option)}>
                       <span className="ls-letter">{String.fromCharCode(65 + index)}</span><MathText text={option}/>
+                      {judged[option] !== undefined && <span className="ls-mark">{judged[option] ? 'Correct' : 'Incorrect'}</span>}
                     </button>)}</div> : <input
                       type="text"
                       value={answerInput}
@@ -413,6 +455,8 @@ export default function Learn({
                       className="ls-input"
                     />}
                   </div>
+
+                  {verdicts}
 
                   {/* A solved or closed question takes no more answers, so it is not offered a button that cannot be pressed. */}
                   {!locked && (
@@ -433,25 +477,8 @@ export default function Learn({
                   )}
                 </form>}
 
-                {/* Save failure: not a verdict on the answer, so it is styled and worded apart from one. */}
-                {saveError && (
-                  <div role="alert" className="ls-verdict is-unsaved">
-                    <strong><RefreshCw size={17} aria-hidden="true" /> {saveError.title}</strong>
-                    <p>{saveError.detail}</p>
-                  </div>
-                )}
-
-                {smartFeedback && (
-                  <div className={`ls-verdict ${smartFeedback.correct ? 'is-right' : 'is-wrong'}`}>
-                    <strong>
-                      {smartFeedback.correct
-                        ? <><CheckCircle size={17} aria-hidden="true" /> Correct</>
-                        : <><AlertCircle size={17} aria-hidden="true" /> Incorrect</>}
-                    </strong>
-                    <MathText as="p" text={smartFeedback.explanation} />
-                    {smartFeedback.guidance && <MathText as="p" className="ls-verdict-note" text={smartFeedback.guidance} />}
-                  </div>
-                )}
+                {/* A locked proof has no form to hold a verdict; should one ever arrive, it is still shown. */}
+                {activeProblem.proOnly && verdicts}
 
                 <div className="ls-help">
                   <m.button type="button" onClick={() => onOpenTutor()} whileTap={{ scale: 0.97 }} className="ls-help-item">

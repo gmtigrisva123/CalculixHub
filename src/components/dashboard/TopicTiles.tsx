@@ -5,12 +5,15 @@
  * The four domains, each a door into Learn.
  *
  * A tile is a medallion -- a ring that fills to the learner's mastery, around a
- * small proof that keeps working -- then the name, a line about the subject and
+ * small drawing of the subject -- then the name, a line about the subject and
  * the mastery figure itself. The ring is drawn from the same number the text
  * states, so the two can never disagree.
+ *
+ * The drawing rests on its clearest frame and runs only while its tile is
+ * pointed at or focused, so nothing on the page moves unless it is asked to.
  */
 
-import { useCallback, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { m, useInView } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 import type { Level, Topic } from '../../../shared/types';
@@ -34,11 +37,10 @@ const RING = 46;
 interface TopicTilesProps {
   skills: Record<Topic, number>;
   still: boolean;
-  paused: boolean;
   navigate: (tab: string, arg?: { topic?: Topic; level?: Level }) => void;
 }
 
-export default function TopicTiles({ skills, still, paused, navigate }: TopicTilesProps) {
+export default function TopicTiles({ skills, still, navigate }: TopicTilesProps) {
   const gridRef = useRef<HTMLDivElement>(null);
   const inView = useInView(gridRef, { once: true, amount: 0.25 });
   const shown = still || inView;
@@ -64,7 +66,6 @@ export default function TopicTiles({ skills, still, paused, navigate }: TopicTil
             mastery={clampPercent(skills[topic] || 0)}
             shown={shown}
             still={still}
-            paused={paused}
             onOpen={() => navigate('learn', { topic })}
           />
         ))}
@@ -79,15 +80,23 @@ interface TopicTileProps {
   mastery: number;
   shown: boolean;
   still: boolean;
-  paused: boolean;
   onOpen: () => void;
 }
 
-function TopicTile({ topic, index, mastery, shown, still, paused, onOpen }: TopicTileProps) {
+function TopicTile({ topic, index, mastery, shown, still, onOpen }: TopicTileProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  // The drawing keeps its own unhurried pace: nothing here speeds it up.
   const boost = useRef(0);
+  const [awake, setAwake] = useState(false);
   const create = useCallback(() => createGlyph(topic, still, boost), [topic, still]);
-  useCanvasScene(canvasRef, create, { still, paused, fps: 30 });
+  const { controls, sceneRef } = useCanvasScene(canvasRef, create, { still, paused: !awake, fps: 30 });
+  // It opens on the frame that reads best, and stays there until someone points at it.
+  useEffect(() => {
+    sceneRef.current?.rest?.();
+    controls.current.redraw();
+  }, [controls, sceneRef, create]);
+  const wake = () => setAwake(true);
+  const settle = () => setAwake(false);
 
   const sweep = (mastery / 100) * Math.PI * 2;
   const cap = { x: 50 + Math.cos(sweep) * RING, y: 50 + Math.sin(sweep) * RING };
@@ -99,10 +108,10 @@ function TopicTile({ topic, index, mastery, shown, still, paused, onOpen }: Topi
       className="dh-card dh-topic"
       data-topic={TOPIC_KEY[topic]}
       onClick={onOpen}
-      onPointerEnter={() => (boost.current = 1)}
-      onPointerLeave={() => (boost.current = 0)}
-      onFocus={() => (boost.current = 1)}
-      onBlur={() => (boost.current = 0)}
+      onPointerEnter={(event) => { if (event.pointerType !== 'touch') wake(); }}
+      onPointerLeave={settle}
+      onFocus={wake}
+      onBlur={settle}
       initial={still ? false : { opacity: 0, y: 16 }}
       animate={shown ? { opacity: 1, y: 0 } : undefined}
       whileHover={{ y: -4 }}

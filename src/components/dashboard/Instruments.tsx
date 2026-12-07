@@ -44,45 +44,53 @@ export default function Instruments({ points, weekPoints, curve, solved, accurac
   const answered = solved > 0;
   const activeCount = week.filter((day) => day.active).length;
   return (
-    <section className="dh-instruments" aria-label="Where you stand">
-      <Instrument index={0} kind="points" label="Points" icon={Trophy} still={still}>
-        <p className="dh-figure">
-          <AnimatedNumber value={points} format={(value) => Math.round(value).toLocaleString()} />
-        </p>
-        <p className="dh-note">{weekPoints > 0 ? <span className="dh-delta">+{weekPoints.toLocaleString()} this week</span> : 'None yet this week'}</p>
-        <Sparkline values={curve} still={still} />
-      </Instrument>
+    <section className="dh-standing" aria-labelledby="dh-standing-title">
+      <div className="dh-section-head">
+        <div>
+          <h2 id="dh-standing-title">Where you stand</h2>
+          <p>Counted from your own answers.</p>
+        </div>
+      </div>
+      <div className="dh-instruments">
+        <Instrument index={0} kind="points" label="Points" icon={Trophy} still={still}>
+          <p className="dh-figure">
+            <AnimatedNumber value={points} format={(value) => Math.round(value).toLocaleString()} />
+          </p>
+          <p className="dh-note">{weekPoints > 0 ? <span className="dh-delta">+{weekPoints.toLocaleString()} this week</span> : 'None yet this week'}</p>
+          <Sparkline values={curve} still={still} />
+        </Instrument>
 
-      <Instrument index={1} kind="solved" label="Problems solved" icon={CheckCircle2} still={still}>
-        <p className="dh-figure">
-          <AnimatedNumber value={solved} />
-        </p>
-        <p className="dh-note">{solved > 0 ? 'One dot for each' : 'A dot for each one you solve'}</p>
-        <DotMatrix count={solved} />
-      </Instrument>
+        <Instrument index={1} kind="solved" label="Problems solved" icon={CheckCircle2} still={still}>
+          <p className="dh-figure">
+            <AnimatedNumber value={solved} />
+          </p>
+          <p className="dh-note">{solved > 0 ? 'One dot for each' : 'A dot for each one you solve'}</p>
+          <DotMatrix count={solved} />
+        </Instrument>
 
-      <Instrument index={2} kind="accuracy" label="Accuracy" icon={Target} still={still}>
-        <p className="dh-figure">
-          {answered ? (
-            <>
-              <AnimatedNumber value={accuracy} format={(value) => formatLike(value, accuracy)} />%
-            </>
-          ) : (
-            '—'
-          )}
-        </p>
-        <p className="dh-note">{answered ? 'Of every answer you have submitted' : 'No answers yet'}</p>
-        <Gauge value={answered ? accuracy : 0} still={still} />
-      </Instrument>
+        <Instrument index={2} kind="accuracy" label="Accuracy" icon={Target} still={still}>
+          <p className="dh-figure">
+            {answered ? (
+              <>
+                <AnimatedNumber value={accuracy} format={(value) => formatLike(value, accuracy)} />%
+              </>
+            ) : (
+              '—'
+            )}
+          </p>
+          <p className="dh-note">{answered ? 'Of every answer you have submitted' : 'No answers yet'}</p>
+          <Gauge value={answered ? accuracy : 0} still={still} />
+        </Instrument>
 
-      <Instrument index={3} kind="streak" label="Streak" icon={Flame} still={still} lit={streak > 0}>
-        <p className="dh-figure">
-          <AnimatedNumber value={streak} />
-          <span className="dh-figure-unit"> {streak === 1 ? 'day' : 'days'}</span>
-        </p>
-        <p className="dh-note">Practised on {activeCount} of the last 7 days</p>
-        <StreakChain week={week} />
-      </Instrument>
+        <Instrument index={3} kind="streak" label="Streak" icon={Flame} still={still} lit={streak > 0}>
+          <p className="dh-figure">
+            <AnimatedNumber value={streak} />
+            <span className="dh-figure-unit"> {streak === 1 ? 'day' : 'days'}</span>
+          </p>
+          <p className="dh-note">Practised on {activeCount} of the last 7 days</p>
+          <StreakChain week={week} />
+        </Instrument>
+      </div>
     </section>
   );
 }

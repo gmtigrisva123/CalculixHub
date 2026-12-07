@@ -22,7 +22,7 @@
   font-weight: 600;
   white-space: nowrap;
 }
-.cc-start:hover { text-decoration: underline; text-underline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .cc-start:hover { text-decoration: underline; text-underline-offset: 3px; } }
 
 .cc-list { margin: 0 -6px; padding: 0; list-style: none; }
 .cc-row {
@@ -36,7 +36,7 @@
   text-align: left;
   transition: background-color .16s;
 }
-.cc-row:hover { background: var(--cm-hover); }
+@media (hover: hover) and (pointer: fine) { .cc-row:hover { background: var(--cm-hover); } }
 .cc-row[aria-pressed='true'] { background: var(--ac-muted); }
 .cc-row[aria-pressed='true'] .cc-ring-line { stroke: var(--ac-text); }
 .cc-row-name { display: flex; flex: 1; flex-direction: column; min-width: 0; }
@@ -91,7 +91,7 @@
 
 /* On a post: the circle it was made in. */
 .cm-circle-tag { display: inline-flex; align-items: center; gap: 5px; max-width: 100%; color: var(--ct-muted); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.cm-circle-tag:hover { color: var(--ct); text-decoration: underline; text-underline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .cm-circle-tag:hover { color: var(--ct); text-decoration: underline; text-underline-offset: 3px; } }
 
 @media (max-width: 520px) {
   .cc-header { grid-template-columns: minmax(0, 1fr); }

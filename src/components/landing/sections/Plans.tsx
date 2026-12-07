@@ -8,10 +8,10 @@
  * "in the works". Until checkout is switched on, the Pro column says so.
  */
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { PLANS, PLAN_ORDER, TEAM_MIN_SEATS, dollars, monthlyEquivalent, yearlySaving, type BillingCycle, type Plan } from '../../../../shared/plans';
 import { billingConfig } from '../../../services/data/plan';
-import { Icon } from '../ui';
+import { Heading, Icon, useArrival } from '../ui';
 
 const PROMISES: [string, string][] = [
   ['Free is not a trial.', 'Placement, practice, the archive and the Arena do not expire.'],
@@ -29,13 +29,15 @@ export default function Plans({ onRegister }: { onRegister: () => void }) {
     return () => { live = false; };
   }, []);
   const saving = yearlySaving(PLANS.pro);
+  const slab = useRef<HTMLElement>(null);
+  const arrived = useArrival(slab);
 
   return (
-    <section className="lx-section lx-plans" id="plans" aria-labelledby="lx-plans-title">
+    <section className="lx-section lx-plans lx-slab" id="plans" aria-labelledby="lx-plans-title" ref={slab} data-seen={arrived}>
       <div className="lx-wrap">
         <div className="lx-plans-top">
           <header className="lx-head">
-            <h2 id="lx-plans-title" className="lx-h2">Free, and it stays free.</h2>
+            <Heading id="lx-plans-title">Free, and it stays free.</Heading>
             <p className="lx-lede">Placement, practice, the whole archive and the Arena cost nothing. Pro adds the planning around them.</p>
           </header>
           <fieldset className="lx-cycle">
@@ -111,7 +113,8 @@ function Price({ plan, cycle }: { plan: Plan; cycle: BillingCycle }) {
   const cents = cycle === 'yearly' ? monthlyEquivalent(plan) : plan.price.monthly;
   return (
     <p className="lx-plan-price">
-      <strong className="lx-num">{dollars(cents)}</strong>
+      {/* Keyed by the period, so a change of period brings the new figure in from below. */}
+      <strong key={cycle} className="lx-num lx-plan-figure">{dollars(cents)}</strong>
       <span>{plan.unit ? `${plan.unit}, ` : ''}a month{cycle === 'yearly' ? `, billed ${dollars(plan.price.yearly)} a year` : ''}</span>
     </p>
   );

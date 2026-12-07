@@ -8,13 +8,15 @@
  * The actions arrive as children, so every handler and every disabled rule
  * stays in Arena.tsx beside the match logic it belongs to. This file only
  * decides how a match looks.
+ *
+ * A ticket is a row of a working list, so it does not animate in and nothing
+ * on it follows the pointer. The one movement it has is the ring that marks it
+ * when "Find it on the board" lands on it (see arena-lobby.css, `is-found`).
  */
 
-import { useMemo, type CSSProperties, type PointerEvent, type ReactNode } from 'react';
-import { m, useReducedMotion } from 'motion/react';
-import { Hash, Timer } from 'lucide-react';
+import { useMemo, type CSSProperties, type ReactNode } from 'react';
+import { CalendarClock, Hash, Timer, WifiOff } from 'lucide-react';
 import type { Arena } from '../../../shared/arena';
-import { spring } from '../../lib/motion';
 import { crestFor, formatCountdown, ticketId, windowProgress, type MatchStatus } from './lobbyModel';
 
 interface MatchTicketProps {
@@ -26,16 +28,7 @@ interface MatchTicketProps {
 
 const STATUS_CLASS: Record<MatchStatus, string> = { 'Live now': 'is-live', Upcoming: 'is-upcoming', Finished: 'is-finished' };
 
-/** Lets the ticket's spotlight follow a mouse. Touch has no hover, so it is left alone. */
-function follow(event: PointerEvent<HTMLElement>) {
-  if (event.pointerType !== 'mouse') return;
-  const rect = event.currentTarget.getBoundingClientRect();
-  event.currentTarget.style.setProperty('--al-mx', `${event.clientX - rect.left}px`);
-  event.currentTarget.style.setProperty('--al-my', `${event.clientY - rect.top}px`);
-}
-
 export default function MatchTicket({ arena, status, clock, children }: MatchTicketProps) {
-  const reduce = useReducedMotion();
   const crest = useMemo(() => crestFor(arena.id), [arena.id]);
   const start = new Date(arena.starts_at);
   const live = status === 'Live now';
@@ -46,16 +39,11 @@ export default function MatchTicket({ arena, status, clock, children }: MatchTic
   const year = start.getFullYear() === new Date(clock).getFullYear() ? '' : `${start.getFullYear()} · `;
 
   return (
-    <m.article
+    <article
       id={ticketId(arena.id)}
       tabIndex={-1}
       className={`arena-match al-ticket ${STATUS_CLASS[status]}`}
       style={{ '--al-hue': `var(--al-${crest.hue})` } as CSSProperties}
-      initial={reduce ? false : { opacity: 0, y: 14 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={spring.smooth}
-      onPointerMove={follow}
     >
       <div className="al-ticket-stub">
         <span className="sr-only">Starts {start.toLocaleString(undefined, { dateStyle: 'full', timeStyle: 'short' })}</span>
@@ -92,7 +80,7 @@ export default function MatchTicket({ arena, status, clock, children }: MatchTic
           <span style={{ transform: `scaleX(${windowProgress(arena, clock)})` }} />
         </span>
       )}
-    </m.article>
+    </article>
   );
 }
 
@@ -116,22 +104,11 @@ export function TicketSkeleton() {
   );
 }
 
-/** An empty bowl with its lights on: nothing scheduled, or the board is out of reach. */
+/** Nothing scheduled, or the board is out of reach: the workspace's shared empty state, with the lobby's words. */
 export function BoardEmpty({ catalogError }: { catalogError: boolean }) {
   return (
-    <div className={'al-empty' + (catalogError ? ' is-offline' : '')}>
-      <svg className="al-empty-art" viewBox="0 0 180 100" aria-hidden="true">
-        <ellipse className="al-empty-rim" cx="90" cy="56" rx="84" ry="40" />
-        <ellipse className="al-empty-rim" cx="90" cy="56" rx="64" ry="29" />
-        <g transform="translate(90 56) scale(1 .44)">
-          <circle className="al-empty-field" r="46" />
-        </g>
-        {Array.from({ length: 18 }, (_, i) => {
-          const angle = (i / 18) * Math.PI * 2;
-          return <circle key={i} className="al-empty-seat" cx={90 + Math.cos(angle) * 74} cy={56 + Math.sin(angle) * 34.5} r="2.6" style={{ '--i': i } as CSSProperties} />;
-        })}
-        <path className="al-empty-flag" d="M90 55 V27 M90 28 L105 33 L90 38" />
-      </svg>
+    <div className={'al-empty pg-empty' + (catalogError ? ' is-offline' : '')}>
+      <span className="pg-empty-mark" aria-hidden="true">{catalogError ? <WifiOff size={22} strokeWidth={1.8} /> : <CalendarClock size={22} strokeWidth={1.8} />}</span>
       <h3>{catalogError ? 'The board is unavailable.' : 'No matches are scheduled.'}</h3>
       <p>{catalogError ? 'Use Refresh to reconnect after setup is complete.' : 'The next match will appear here when an administrator publishes it.'}</p>
     </div>

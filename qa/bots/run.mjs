@@ -188,7 +188,7 @@ async function runBot(person, browser) {
         for (let i = 0; i < 40; i += 1) {
           const begin = page.getByRole('button', { name: /Begin learning/ });
           if (await visible(begin)) { await begin.click(); break; }
-          const choices = page.locator('.placement-choice');
+          const choices = page.locator('.lv-choice');
           const count = await choices.count();
           if (count === 0) { await sleep(800); continue; }
           if (random() < 0.12) await page.getByRole('button', { name: /not sure yet/ }).click();

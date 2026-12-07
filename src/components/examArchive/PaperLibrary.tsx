@@ -10,6 +10,8 @@ type LibraryProps = {
   progress: ArchiveProgressMap;
   family: ArchiveFamily | 'All';
   onFamily: (family: ArchiveFamily | 'All') => void;
+  /** An exam's chip is under the pointer or has focus (null when none is): the sky shows which ring it is. */
+  onPeek: (family: ArchiveFamily | null) => void;
   status: StatusFilter;
   onStatus: (status: StatusFilter) => void;
   query: string;
@@ -41,7 +43,7 @@ const SHELF_SLACK = 4;
  * press away, so the page is a list of decades rather than three hundred cards.
  */
 const PaperLibrary = forwardRef<HTMLHeadingElement, LibraryProps>(function PaperLibrary(props, headingRef) {
-  const { papers, progress, family, onFamily, status, onStatus, query, onQuery, sort, onSort, saveLabel, onOpen, onToggleSave, onPrefetch, reduce } = props;
+  const { papers, progress, family, onFamily, onPeek, status, onStatus, query, onQuery, sort, onSort, saveLabel, onOpen, onToggleSave, onPrefetch, reduce } = props;
   const visible = useMemo(() => filterPapers(papers, { family, status, query, progress }), [papers, family, status, query, progress]);
   const groups = useMemo(() => groupByDecade(visible, sort), [visible, sort]);
   const resume = useMemo(() => papersInProgress(papers, progress), [papers, progress]);
@@ -85,7 +87,7 @@ const PaperLibrary = forwardRef<HTMLHeadingElement, LibraryProps>(function Paper
   };
 
   return <section className="xa-library" aria-labelledby="xa-library-title">
-    <header className="xa-library-head">
+    <header className="pg-section-head xa-library-head">
       <div>
         <h2 id="xa-library-title" ref={headingRef} tabIndex={-1}>The papers</h2>
         <p className="xa-library-count" aria-live="polite">
@@ -95,19 +97,18 @@ const PaperLibrary = forwardRef<HTMLHeadingElement, LibraryProps>(function Paper
       <p className="xa-save" role="status">{saveLabel}</p>
     </header>
 
-    {resume.length > 0 && !filtered && <section className="xa-resume" aria-labelledby="xa-resume-title">
-      <h3 id="xa-resume-title">Pick up where you left off</h3>
-      <ol className="xa-plates is-resume">
-        {resume.map(paper => <PaperPlate key={paper.id} wide paper={paper} progress={progress[paper.id]} onOpen={onOpen} onToggleSave={onToggleSave} onPrefetch={onPrefetch} />)}
-      </ol>
-    </section>}
-
     <div className="xa-toolbar" ref={toolbarRef}>
+      {/* The exam chips are also the sky's legend: pointing at one brings its ring forward. */}
       <div className="xa-seg" role="group" aria-label="Exam">
-        {(['All', ...ARCHIVE_FAMILIES] as const).map(name => <button key={name} type="button" aria-pressed={family === name}
-          data-family={name === 'All' ? undefined : FAMILY_SLUG[name]} onClick={() => onFamily(name)}>
-          {name}<span>{name === 'All' ? papers.length : familyCounts[name]}</span>
-        </button>)}
+        {(['All', ...ARCHIVE_FAMILIES] as const).map(name => {
+          const peek = name === 'All' ? undefined : () => onPeek(name);
+          const rest = name === 'All' ? undefined : () => onPeek(null);
+          return <button key={name} type="button" aria-pressed={family === name}
+            data-family={name === 'All' ? undefined : FAMILY_SLUG[name]} onClick={() => onFamily(name)}
+            onPointerEnter={peek} onPointerLeave={rest} onFocus={peek} onBlur={rest}>
+            {name}<span>{name === 'All' ? papers.length : familyCounts[name]}</span>
+          </button>;
+        })}
       </div>
       <div className="xa-tools">
         <label className="xa-search">
@@ -126,6 +127,13 @@ const PaperLibrary = forwardRef<HTMLHeadingElement, LibraryProps>(function Paper
         </button>
       </div>
     </div>
+
+    {resume.length > 0 && !filtered && <section className="xa-resume" aria-labelledby="xa-resume-title">
+      <h3 id="xa-resume-title">Pick up where you left off</h3>
+      <ol className="xa-plates is-resume">
+        {resume.map(paper => <PaperPlate key={paper.id} wide paper={paper} progress={progress[paper.id]} onOpen={onOpen} onToggleSave={onToggleSave} onPrefetch={onPrefetch} />)}
+      </ol>
+    </section>}
 
     {groups.length > 1 && <nav className="xa-ruler" aria-label="Jump to a decade">
       <ol>{groups.map(group => <li key={group.key}>

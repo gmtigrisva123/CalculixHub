@@ -29,6 +29,8 @@ export default function ExamArchive({ userId }: { userId: string | null }) {
   const [status, setStatus] = useState<StatusFilter>('all');
   const [query, setQuery] = useState('');
   const [sort, setSort] = useState<SortOrder>('newest');
+  // The exam whose chip is under the pointer or has focus: the sky brings that ring forward.
+  const [peek, setPeek] = useState<ArchiveFamily | null>(null);
   const [paper, setPaper] = useState<{ id: string; questions: ArchiveQuestion[] } | null>(null);
   const [loadError, setLoadError] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -158,11 +160,6 @@ export default function ExamArchive({ userId }: { userId: string | null }) {
     update(target.id, previous => ({ ...previous, saved: !saved }));
   };
 
-  const browse = () => {
-    libraryHeading.current?.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
-    libraryHeading.current?.focus({ preventScroll: true });
-  };
-
   const retry = () => {
     if (!active) return;
     const snapshot = progressRef.current[active.id];
@@ -192,10 +189,10 @@ export default function ExamArchive({ userId }: { userId: string | null }) {
 
   return <section className="xa" ref={rootRef} aria-label="Exam archive">
     <div className="xa-home" hidden={Boolean(active)}>
-      <ArchiveHero papers={ARCHIVE_PAPERS} progress={progress} family={family} onFamily={setFamily}
-        onBrowse={browse} onOpenAt={onOpenAt} resume={resume} still={reduce} />
+      <ArchiveHero papers={ARCHIVE_PAPERS} progress={progress} family={family} peek={peek}
+        onOpenAt={onOpenAt} resume={resume} still={reduce} />
       <PaperLibrary ref={libraryHeading} papers={ARCHIVE_PAPERS} progress={progress}
-        family={family} onFamily={setFamily} status={status} onStatus={setStatus} query={query} onQuery={setQuery}
+        family={family} onFamily={setFamily} onPeek={setPeek} status={status} onStatus={setStatus} query={query} onQuery={setQuery}
         sort={sort} onSort={setSort} saveLabel={saveLabel} onOpen={onOpen} onToggleSave={onToggleSave} onPrefetch={onPrefetch} reduce={reduce} />
     </div>
 

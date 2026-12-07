@@ -1,34 +1,404 @@
-/* Authentication shares the landing's paper, ink and editorial type. */
-.cq-auth{min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--color-paper);color:var(--color-ink);font-family:var(--font-body);padding:32px;gap:24px}
-.cq-auth-story{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:65px;padding:45px clamp(28px,5vw,78px);border-radius:22px;overflow:hidden;background:var(--color-accent-soft);border:1px solid var(--color-rule-faint)}
-.cq-auth-wash{position:absolute;right:-190px;bottom:60px;width:480px;height:480px;border:1px solid color-mix(in oklch,var(--color-accent) 18%,transparent);border-radius:50%;pointer-events:none}
-.cq-auth-wash:before,.cq-auth-wash:after{content:'';position:absolute;inset:55px;border:1px solid color-mix(in oklch,var(--color-accent) 15%,transparent);border-radius:50%}.cq-auth-wash:after{inset:110px}
-.cq-auth-brand .cq-symbol{width:35px;height:40px;margin-right:0}
-.cq-auth-brand span.font-serif{font-family:var(--font-display);font-size:23px;letter-spacing:-.045em;font-weight:600;color:var(--color-ink)}
-.quiet-calculix .cq-auth-story h2{font-family:var(--font-display);font-size:clamp(38px,4vw,58px);font-weight:560;letter-spacing:-.05em;line-height:1.05;color:var(--color-ink);text-wrap:balance}
-.cq-auth-story-copy .type-lead{font-family:var(--font-body);font-size:18px;line-height:1.8;color:var(--color-body);margin-top:26px}
-.cq-auth-form-wrap{display:flex;align-items:center;justify-content:center;padding:32px clamp(20px,4vw,65px)}
-.cq-auth-form{max-width:450px}
-.quiet-calculix .cq-auth-form h1{font-family:var(--font-display);font-size:clamp(34px,3.2vw,44px);font-weight:560;letter-spacing:-.045em;line-height:1.1}
-.cq-auth-form .type-body{font-family:var(--font-body);font-size:16px;line-height:1.75;color:var(--color-body)}
-.cq-auth-form .cx-label{font-family:var(--font-body);font-size:15px;font-weight:500;letter-spacing:0;color:var(--color-ink);text-transform:none;margin-bottom:9px}
-.cq-auth-form .cx-input{min-height:52px;padding:13px 16px;background:var(--color-paper-raised);border:1px solid var(--color-rule);border-radius:9px;color:var(--color-ink);font-family:var(--font-body);font-size:16px;box-shadow:none}
-.cq-auth-form .cx-input::placeholder{color:var(--color-muted);opacity:.85}
-.cq-auth-form .cx-input:autofill{box-shadow:0 0 0 100px var(--color-paper-raised) inset;-webkit-text-fill-color:var(--color-ink);caret-color:var(--color-ink)}
-.cq-auth-form .cx-input:focus{border-color:var(--color-accent);outline:3px solid color-mix(in oklch,var(--color-accent) 17%,transparent);outline-offset:1px}
-.cq-auth-form .cx-btn{min-height:52px;border-radius:9px;font-family:var(--font-body);font-size:16px;letter-spacing:-.015em;transition:background 160ms ease,transform 160ms ease,border-color 160ms ease}
-.cq-auth-form .cx-btn-secondary{background:var(--color-paper-raised);border:1px solid var(--color-rule);color:var(--color-ink);box-shadow:none}
-.cq-auth-form .cx-btn-fill{background:var(--color-accent);border-color:var(--color-accent);color:var(--color-paper-raised);box-shadow:none}
-.cq-auth-form .cx-btn-inert{background:var(--color-paper-shade);border:1px solid var(--color-rule);color:var(--color-body)}
-.cq-auth-form .text-xs{font-size:14px;line-height:1.6;color:var(--color-body)}
-.cq-auth-form .bg-line{background:var(--color-rule)}
-.cq-auth-form button.text-accent-text,.cq-auth-form button.text-accent{color:var(--color-accent);font-family:var(--font-body);font-size:15px}
-.cq-auth-form>button:last-child{font-size:14px;color:var(--color-body);min-height:44px}
-.cq-auth-form [role=alert],.cq-auth-form [role=status]{font-size:15px;line-height:1.65}
-.cq-auth-form [role=alert]{color:#964830}.cq-auth-form [role=status]{color:#35694f}
-.cq-auth-form button:focus-visible{outline:3px solid var(--color-pencil);outline-offset:4px}
-@media(hover:hover){.cq-auth-form .cx-btn-secondary:hover:not(:disabled){background:var(--color-paper-shade);border-color:var(--color-accent)}.cq-auth-form .cx-btn-fill:hover:not(:disabled){background:var(--color-ink)}}
-.cq-auth-form .cx-btn:active:not(:disabled){transform:scale(.99)}
-@media(max-width:900px){.cq-auth{padding:20px;gap:10px;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}.cq-auth-story{padding:30px 25px}.cq-auth-form-wrap{padding:25px 20px}.quiet-calculix .cq-auth-story h2{font-size:43px}}
-@media(max-width:700px){.cq-auth{display:block;padding:16px}.cq-auth-story{gap:28px;padding:25px;border-radius:16px}.quiet-calculix .cq-auth-story h2{font-size:36px;max-width:440px;text-wrap:pretty}.cq-auth-story-copy .type-lead{font-size:16px;line-height:1.65;margin-top:15px}.cq-auth-story>p{font-size:17px}.cq-auth-wash{width:300px;height:300px;right:-170px;bottom:-80px}.cq-auth-form-wrap{padding:35px 10px 25px}.quiet-calculix .cq-auth-form h1{font-size:44px}.cq-auth-form{max-width:450px}}
-@media(prefers-reduced-motion:reduce){.cq-auth-form .cx-btn{transition:none}.cq-auth-form .cx-btn:active:not(:disabled){transform:none}}
+/* Hallmark · app page: sign in, sign up and the screens about confirming an email · system: design.md (paper, ink, slate, one amber marker)
+ * theme: the landing page's tokens (.cq-auth shares the .lx block in tokens.css) · display: Geist · body: Geist
+ * genre: modern-minimal · tone: plain, candid · enrichment: none
+ * states: default · hover · focus · active · disabled · error · success
+ * pre-emit critique: P4 H4 E4 S4 R5 V4
+ * contrast: pass (40–41) · honest: pass (46) · chrome: pass (47) · tokens: pass (48) · mobile: pass (34, 49–53)
+ */
+
+/*
+ * Sign in, sign up, and the screens about confirming an email (.cq-auth).
+ *
+ * A standing slate panel that says what an account is for, beside a form on
+ * paper: the pairing the landing page closes on, so pressing "Sign in" there
+ * lands somewhere that looks like where it came from. The colours and type are
+ * the landing page's tokens, so the form follows the theme the visitor arrived
+ * with instead of turning the lights on at night.
+ *
+ * The markup carries workspace utility classes (text-content-subtle,
+ * border-line and so on); the rules below re-point each one that is used at a
+ * token, so nothing on these screens reads a colour from anywhere else.
+ */
+
+.cq-auth {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-6);
+  min-block-size: 100dvh;
+  padding: var(--space-8);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+
+/* ------------------------------------------------------------------- story */
+
+/* Slate, dark in both themes, as the instrument and the closing line are on the landing page. */
+.cq-auth-story {
+  --color-paper: var(--color-slate);
+  --color-paper-raised: var(--color-slate-raised);
+  --color-paper-shade: var(--color-slate-shade);
+  --color-ink: var(--color-slate-ink);
+  --color-body: var(--color-slate-body);
+  --color-muted: var(--color-slate-muted);
+  --color-rule: var(--color-slate-rule);
+  --color-rule-strong: var(--color-slate-rule-strong);
+  --color-accent: var(--color-slate-accent);
+  --color-accent-soft: var(--color-slate-accent-soft);
+  --color-signal: var(--color-slate-signal);
+  --color-focus: var(--color-slate-focus);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-16);
+  padding: var(--space-12) clamp(1.75rem, 5vw, 4.75rem);
+  border-radius: var(--radius-slab);
+  overflow: hidden;
+  background: var(--color-paper);
+  color: var(--color-body);
+  box-shadow: inset 0 0 0 var(--rule-hair) var(--color-rule);
+}
+
+/*
+ * Three rings around the marker: the page's one amber dot, here standing for
+ * the learner an account keeps a place for. The dot is the centre of the
+ * element's own background, so no markup is needed for it.
+ */
+.cq-auth-wash {
+  position: absolute;
+  inset-inline-end: -11.875rem;
+  inset-block-end: 3.75rem;
+  inline-size: 30rem;
+  block-size: 30rem;
+  border: var(--rule-hair) solid var(--color-rule-strong);
+  border-radius: var(--radius-round);
+  background: radial-gradient(
+    circle,
+    var(--color-signal) 0 0.4375rem,
+    var(--color-paper) 0.5rem 0.625rem,
+    color-mix(in oklch, var(--color-signal) 26%, transparent) 0.6875rem 0.9375rem,
+    transparent 1rem
+  );
+  pointer-events: none;
+}
+
+.cq-auth-wash::before,
+.cq-auth-wash::after {
+  content: '';
+  position: absolute;
+  inset: 3.4375rem;
+  border: var(--rule-hair) solid var(--color-rule-strong);
+  border-radius: var(--radius-round);
+}
+
+.cq-auth-wash::after {
+  inset: 6.875rem;
+}
+
+.cq-auth-brand .cq-symbol {
+  inline-size: 1.75rem;
+  block-size: 2rem;
+  margin-inline-end: 0;
+  color: var(--color-accent);
+}
+
+.cq-auth-brand span.font-serif {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 620;
+  letter-spacing: -0.025em;
+}
+
+.quiet-calculix .cq-auth-story h2 {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4vw, 3.5rem);
+  font-weight: 560;
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.cq-auth-story-copy .type-lead {
+  margin-block-start: var(--space-5);
+  color: var(--color-body);
+  font-family: var(--font-body);
+  font-size: var(--text-lede);
+  line-height: 1.55;
+}
+
+/* -------------------------------------------------------------------- form */
+
+.cq-auth-form-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8) clamp(1.25rem, 4vw, 4rem);
+}
+
+.cq-auth-form {
+  max-inline-size: 28rem;
+}
+
+.quiet-calculix .cq-auth-form h1 {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  font-weight: 560;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+
+.cq-auth-form .type-body {
+  color: var(--color-body);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.cq-auth-form .cx-label {
+  margin-block-end: 0.5625rem;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 520;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.cq-auth-form .cx-input {
+  min-block-size: 3.25rem;
+  padding: 0.8125rem var(--space-4);
+  border: var(--rule-hair) solid var(--color-rule-strong);
+  border-radius: var(--radius-control);
+  background: var(--color-paper-raised);
+  box-shadow: none;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  transition: border-color var(--dur-quick) var(--ease-out);
+}
+
+.cq-auth-form .cx-input::placeholder {
+  color: var(--color-muted);
+  opacity: 0.85;
+}
+
+.cq-auth-form .cx-input:autofill {
+  box-shadow: 0 0 0 100px var(--color-paper-raised) inset;
+  -webkit-text-fill-color: var(--color-ink);
+  caret-color: var(--color-ink);
+}
+
+.cq-auth-form .cx-input:focus {
+  border-color: var(--color-ink);
+  outline: 2px solid var(--color-focus);
+  outline-offset: 1px;
+}
+
+.cq-auth-form .cx-btn {
+  min-block-size: 3.25rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 550;
+  letter-spacing: -0.01em;
+  transition:
+    background-color var(--dur-short) var(--ease-out),
+    border-color var(--dur-short) var(--ease-out),
+    color var(--dur-short) var(--ease-out),
+    transform var(--dur-quick) var(--ease-out);
+}
+
+.cq-auth-form .cx-btn-secondary {
+  border: var(--rule-hair) solid var(--color-rule-strong);
+  background: var(--color-paper-raised);
+  box-shadow: none;
+  color: var(--color-ink);
+}
+
+.cq-auth-form .cx-btn-fill {
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  box-shadow: none;
+  color: var(--color-paper);
+}
+
+/* Not ready to send yet: the button is there in pencil, and goes to ink when the form can be sent. */
+.cq-auth-form .cx-btn-inert {
+  border: var(--rule-hair) solid transparent;
+  background: color-mix(in oklch, var(--color-ink) 9%, transparent);
+  color: var(--color-muted);
+}
+
+.cq-auth-form .cx-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.cq-auth-form .text-xs {
+  color: var(--color-body);
+  font-size: var(--text-small);
+  line-height: 1.6;
+}
+
+.cq-auth-form .text-content {
+  color: var(--color-ink);
+}
+
+.cq-auth-form .text-content-subtle {
+  color: var(--color-body);
+}
+
+.cq-auth-form .text-accent-text,
+.cq-auth-form .text-accent {
+  color: var(--color-accent);
+}
+
+.cq-auth-form .text-proof {
+  color: var(--color-confirm);
+}
+
+.cq-auth-form .bg-line {
+  background: var(--color-rule);
+}
+
+.cq-auth-form .border-line {
+  border-color: var(--color-rule);
+}
+
+.cq-auth-form button.text-accent-text,
+.cq-auth-form button.text-accent {
+  /* A small link in a line of text, with a full-height place to press it. */
+  margin-block: -0.75rem;
+  padding-block: 0.75rem;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+}
+
+.cq-auth-form > button:last-child {
+  min-block-size: 2.75rem;
+  color: var(--color-body);
+  font-size: var(--text-small);
+}
+
+.cq-auth-form [role='alert'],
+.cq-auth-form [role='status'] {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.cq-auth-form [role='alert'] {
+  color: var(--color-alert);
+}
+
+.cq-auth-form [role='status'] {
+  color: var(--color-confirm);
+}
+
+.cq-auth :focus-visible,
+.cq-auth-form button:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cq-auth-form .cx-btn-secondary:hover:not(:disabled) {
+    border-color: var(--color-ink);
+    background: var(--color-paper-shade);
+  }
+
+  .cq-auth-form .cx-btn-fill:hover:not(:disabled) {
+    background: color-mix(in oklch, var(--color-ink) 86%, var(--color-paper));
+  }
+
+  .cq-auth-form > button:last-child:hover {
+    color: var(--color-ink);
+  }
+}
+
+/* ----------------------------------------------------------- narrower views */
+
+@media (max-width: 56.25rem) {
+  .cq-auth {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: var(--space-3);
+    padding: var(--space-5);
+  }
+
+  .cq-auth-story {
+    padding: var(--space-8) var(--space-6);
+  }
+
+  .cq-auth-form-wrap {
+    padding: var(--space-6) var(--space-5);
+  }
+
+  .quiet-calculix .cq-auth-story h2 {
+    font-size: 2.5rem;
+  }
+}
+
+/* One column: the panel is a short band that names the screen, and the form is on the first screen with it. */
+@media (max-width: 43.75rem) {
+  .cq-auth {
+    display: block;
+    padding: var(--space-4);
+  }
+
+  .cq-auth-story {
+    gap: var(--space-6);
+    padding: var(--space-5) var(--space-5) var(--space-6);
+    border-radius: var(--radius-card);
+  }
+
+  .cq-auth-story-copy {
+    max-inline-size: calc(100% - 3.5rem);
+  }
+
+  .quiet-calculix .cq-auth-story h2 {
+    font-size: 1.75rem;
+    line-height: 1.1;
+    text-wrap: pretty;
+  }
+
+  .cq-auth-story-copy .type-lead {
+    display: none;
+  }
+
+  /* The marker moves up beside the name, with two rings instead of three, clear of the sentence below. */
+  .cq-auth-wash {
+    inset-inline-end: -0.75rem;
+    inset-block: -1.25rem auto;
+    inline-size: 7rem;
+    block-size: 7rem;
+  }
+
+  .cq-auth-wash::before {
+    inset: 1.25rem;
+  }
+
+  .cq-auth-wash::after {
+    content: none;
+  }
+
+  .cq-auth-form-wrap {
+    padding: var(--space-8) var(--space-2) var(--space-6);
+  }
+
+  .quiet-calculix .cq-auth-form h1 {
+    font-size: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cq-auth-form .cx-btn,
+  .cq-auth-form .cx-input {
+    transition: none;
+  }
+
+  .cq-auth-form .cx-btn:active:not(:disabled) {
+    transform: none;
+  }
+}

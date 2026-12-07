@@ -5,20 +5,19 @@
  * tokens and assumes nothing about its parent beyond the app's semantic colours.
  */
 .tk {
-  --tk-brass: #a8742a;
+  --tk-brass: var(--ws-brass, #a8742a);
   --tk-good: var(--pf, #2d7858);
-  --tk-bad: #b13a26;
-  --tk-ease: cubic-bezier(.22, 1, .36, 1);
+  --tk-bad: var(--ws-bad, #b13a26);
+  --tk-ease: var(--ws-ease, cubic-bezier(.22, 1, .36, 1));
   display: grid;
   gap: 16px;
   min-width: 0;
   color: var(--ct);
   font-family: 'Geist', system-ui, sans-serif;
 }
-:root[data-theme='dark'] .tk { --tk-brass: #e6bd73; --tk-bad: #f0957c; }
 .tk p { margin: 0; }
 .tk code { padding: 1px 5px; border-radius: 5px; background: color-mix(in srgb, var(--ct) 7%, transparent); font: 500 .92em/1.4 'Geist Mono', ui-monospace, monospace; }
-.tk :is(a, button, input, summary):focus-visible { outline: 2px solid var(--tk-brass); outline-offset: 2px; }
+.tk :is(a, button, input, summary):focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; }
 
 /* Steps: a numbered rail, the line between the numbers drawn by the list itself. */
 .tk-steps { display: grid; margin: 0; padding: 0; list-style: none; counter-reset: tk; }
@@ -33,30 +32,31 @@
 
 /* Buttons */
 .tk-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 38px; padding: 0 14px; border: 1px solid var(--ln); border-radius: 11px; background: var(--sf-raised); color: var(--ct); font: 600 13.5px/1 'Geist', system-ui, sans-serif; text-decoration: none; white-space: nowrap; cursor: pointer; transition: border-color .16s, background-color .16s, transform .16s var(--tk-ease); }
-.tk-btn:hover:not(:disabled) { border-color: var(--ln-strong); background: color-mix(in srgb, var(--ct) 4%, var(--sf-raised)); }
+@media (hover: hover) and (pointer: fine) { .tk-btn:hover:not(:disabled) { border-color: var(--ln-strong); background: color-mix(in srgb, var(--ct) 4%, var(--sf-raised)); } }
 .tk-btn:active:not(:disabled) { transform: scale(.97); }
 .tk-btn:disabled { opacity: .5; cursor: default; }
 .tk-btn.is-open { margin-top: 10px; }
 .tk-btn.is-open svg { color: var(--ct-subtle); transition: translate .2s var(--tk-ease); }
-.tk-btn.is-open:hover svg { translate: 1px -1px; }
-.tk-btn.is-primary { min-height: 44px; padding: 0 20px; border-color: transparent; background: #14262e; color: #f4f1e8; }
-.tk-btn.is-primary:hover:not(:disabled) { background: #1e3640; border-color: transparent; }
-:root[data-theme='dark'] .tk-btn.is-primary { background: #e6bd73; color: #17130b; }
-:root[data-theme='dark'] .tk-btn.is-primary:hover:not(:disabled) { background: #efcb8a; }
+@media (hover: hover) and (pointer: fine) { .tk-btn.is-open:hover svg { translate: 1px -1px; } }
+/* The one committing action: ink on paper, in either theme, like every page's primary (styles/page.css). */
+.tk-btn.is-primary { min-height: 44px; padding: 0 20px; border-color: transparent; background: var(--ct); color: var(--sf); }
+@media (hover: hover) and (pointer: fine) { .tk-btn.is-primary:hover:not(:disabled) { background: color-mix(in srgb, var(--ct) 88%, var(--ac)); border-color: transparent; } }
 .tk-btn.is-quiet { border-color: transparent; background: none; color: var(--ct-muted); }
-.tk-btn.is-quiet:hover:not(:disabled) { border-color: transparent; color: var(--tk-bad); background: color-mix(in srgb, var(--tk-bad) 8%, transparent); }
+@media (hover: hover) and (pointer: fine) { .tk-btn.is-quiet:hover:not(:disabled) { border-color: transparent; color: var(--tk-bad); background: color-mix(in srgb, var(--tk-bad) 8%, transparent); } }
 .tk-link { padding: 0; border: 0; background: none; color: var(--ct-muted); font: 500 13px/1.4 'Geist', system-ui, sans-serif; text-decoration: underline; text-decoration-color: var(--ln-strong); text-underline-offset: 3px; cursor: pointer; }
-.tk-link:hover { color: var(--ct); }
+@media (hover: hover) and (pointer: fine) { .tk-link:hover { color: var(--ct); } }
 
 /* The field */
 .tk-form { display: flex; gap: 8px; margin-top: 10px; }
 .tk-field { display: flex; align-items: center; flex: 1; min-width: 0; height: 44px; padding: 0 4px 0 14px; border: 1px solid var(--ln); border-radius: 12px; background: var(--sf); transition: border-color .16s, box-shadow .16s; }
-.tk-field:focus-within { border-color: var(--tk-brass); box-shadow: 0 0 0 3px color-mix(in srgb, var(--tk-brass) 18%, transparent); }
+.tk-field:focus-within { border-color: var(--ac); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ac) 18%, transparent); }
+/* The field shows focus on its own edge, so the input inside draws no ring of its own, whichever page hosts the panel. */
+.tk .tk-field input:focus-visible { outline: none; }
 .tk-field.is-bad { border-color: var(--tk-bad); }
 .tk .tk-field input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: none; color: var(--ct); font: 500 14px/1 'Geist Mono', ui-monospace, monospace; letter-spacing: .01em; }
 .tk-field input::placeholder { color: var(--ct-subtle); }
 .tk-field button { display: inline-flex; align-items: center; gap: 6px; flex: none; height: 34px; min-width: 34px; justify-content: center; padding: 0 8px; border: 0; border-radius: 9px; background: none; color: var(--ct-subtle); font: 600 13px/1 'Geist', system-ui, sans-serif; cursor: pointer; }
-.tk-field button:hover { background: color-mix(in srgb, var(--ct) 6%, transparent); color: var(--ct); }
+@media (hover: hover) and (pointer: fine) { .tk-field button:hover { background: color-mix(in srgb, var(--ct) 6%, transparent); color: var(--ct); } }
 .tk-field button.has-label { padding: 0 10px; color: var(--ct-muted); }
 
 .tk-steps .tk-hint { margin-top: 9px; font-size: 13px; color: var(--ct-muted); }
@@ -98,6 +98,12 @@
 @media (max-width: 520px) {
   .tk-form { flex-direction: column; }
   .tk-live-actions { width: 100%; }
+}
+/* Under a finger every button is a full target; the two inside the key field keep their size and answer a tap across the field's height. */
+@media (pointer: coarse) {
+  .tk-btn, .tk-live .tk-btn { min-height: 44px; }
+  .tk-field button { position: relative; }
+  .tk-field button::after { content: ''; position: absolute; inset: -5px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .tk-spin { animation-duration: 2.4s; }

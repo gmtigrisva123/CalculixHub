@@ -53,17 +53,17 @@
 .ib-panel { border: 1px solid var(--ln); border-radius: 16px; background: var(--ib-panel); box-shadow: 0 1px 0 #ffffff80 inset, 0 12px 32px -20px #1e1b4b33; overflow: hidden; }
 :root[data-theme='dark'] .ib-panel { box-shadow: 0 16px 40px -24px #000; }
 .ib-btn { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 13px; border: 1px solid var(--ln); border-radius: 9px; background: var(--sf); font-size: 13px; font-weight: 550; color: var(--ct); cursor: pointer; transition: background .15s, border-color .15s; white-space: nowrap; }
-.ib-btn:hover:not(:disabled) { border-color: var(--ln-strong); background: var(--ib-hover); }
+@media (hover: hover) and (pointer: fine) { .ib-btn:hover:not(:disabled) { border-color: var(--ln-strong); background: var(--ib-hover); } }
 .ib-btn:disabled { opacity: .45; cursor: not-allowed; }
 .ib-icon-btn { display: inline-grid; place-items: center; width: 30px; height: 30px; flex: none; border-radius: 8px; color: var(--ct-muted); cursor: pointer; transition: background .15s, color .15s; }
-.ib-icon-btn:hover { background: var(--ib-hover); color: var(--ct); }
+@media (hover: hover) and (pointer: fine) { .ib-icon-btn:hover { background: var(--ib-hover); color: var(--ct); } }
 
 /* Notifications */
 .ib-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-bottom: 1px solid var(--ib-line); }
 .ib-filters { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
 .ib-filters::-webkit-scrollbar { display: none; }
 .ib-filters button { display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 11px; border: 1px solid transparent; border-radius: 8px; font-size: 13px; font-weight: 500; color: var(--ct-muted); white-space: nowrap; cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
-.ib-filters button:hover { background: var(--ib-hover); color: var(--ct); }
+@media (hover: hover) and (pointer: fine) { .ib-filters button:hover { background: var(--ib-hover); color: var(--ct); } }
 .ib-filters button[aria-pressed='true'] { border-color: var(--ln); background: var(--sf); color: var(--ct); box-shadow: 0 1px 2px #0000000d; }
 .ib-filters small { font: 500 11px/1 var(--ib-mono); color: var(--ct-subtle); }
 
@@ -71,9 +71,9 @@
 .ib-group-label { margin: 0; padding: 14px 18px 6px; font: 600 11px/1 var(--ib-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ct-subtle); }
 .ib-group ul { margin: 0; padding: 0 6px 8px; list-style: none; }
 .ib-note { position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 14px; align-items: start; padding: 12px 12px; border-radius: 12px; transition: background .15s; animation: ib-rise .35s var(--ib-ease) both; }
-.ib-note:hover { background: var(--ib-hover); }
+@media (hover: hover) and (pointer: fine) { .ib-note:hover { background: var(--ib-hover); } }
 .ib-note.is-unread { background: color-mix(in srgb, var(--ac) 4.5%, transparent); }
-.ib-note.is-unread:hover { background: color-mix(in srgb, var(--ac) 8%, transparent); }
+@media (hover: hover) and (pointer: fine) { .ib-note.is-unread:hover { background: color-mix(in srgb, var(--ac) 8%, transparent); } }
 .ib-note-icon { position: relative; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; color: var(--ib-tone); background: color-mix(in srgb, var(--ib-tone) 13%, var(--ib-panel)); }
 .ib-note-face { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; }
 .ib-note-face + svg { position: absolute; right: -4px; bottom: -4px; width: 20px; height: 20px; padding: 4px; border-radius: 50%; color: #fff; background: var(--ib-tone); box-shadow: 0 0 0 2px var(--ib-panel); }
@@ -85,7 +85,7 @@
 :root[data-theme='dark'] .is-slate { --ib-tone: #94a3b8; }
 .ib-note-main { min-width: 0; padding-top: 2px; }
 .ib-note-main > a, .ib-note-main > p:first-child { display: block; margin: 0; font-size: 14.5px; line-height: 1.45; color: var(--ct); text-decoration: none; overflow-wrap: anywhere; }
-.ib-note-main > a:hover { text-decoration: underline; text-decoration-color: var(--ln-strong); text-underline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .ib-note-main > a:hover { text-decoration: underline; text-decoration-color: var(--ln-strong); text-underline-offset: 3px; } }
 .ib-note-main b { font-weight: 650; }
 .ib-note-main blockquote { margin: 6px 0 0; padding: 7px 11px; border-left: 2px solid var(--ln-strong); border-radius: 0 8px 8px 0; background: var(--sf); font-size: 13.5px; line-height: 1.5; color: var(--ct-muted); overflow-wrap: anywhere; }
 .ib-note-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 7px 0 0; font: 500 11.5px/1 var(--ib-mono); color: var(--ct-subtle); }
@@ -105,7 +105,7 @@
 .ib-list-empty { margin: 4px 10px; font-size: 13px; line-height: 1.5; color: var(--ct-muted); }
 .ib-results { padding-bottom: 6px; border-bottom: 1px dashed var(--ln); }
 .ib-convo { position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 11px; width: 100%; padding: 9px 10px; border-radius: 11px; text-align: left; color: var(--ct); cursor: pointer; transition: background .15s; }
-.ib-convo:hover { background: var(--ib-hover); }
+@media (hover: hover) and (pointer: fine) { .ib-convo:hover { background: var(--ib-hover); } }
 .ib-convo[aria-current='true'] { background: var(--ib-select); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ac) 22%, transparent); }
 .ib-convo-text { min-width: 0; }
 .ib-convo-text strong { display: block; overflow: hidden; font-size: 14px; font-weight: 550; text-overflow: ellipsis; white-space: nowrap; }
@@ -153,7 +153,7 @@
 .ib-chars { margin-left: auto; font: 500 11px/1 var(--ib-mono); color: var(--ct-subtle); }
 .ib-chars.is-near { color: var(--st-caution); }
 .ib-send { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px; border-radius: 10px; background: var(--ac); color: var(--ac-contrast); font-size: 13.5px; font-weight: 600; cursor: pointer; transition: background .15s, transform .15s, opacity .15s; }
-.ib-send:hover:not(:disabled) { background: var(--ac-hover); }
+@media (hover: hover) and (pointer: fine) { .ib-send:hover:not(:disabled) { background: var(--ac-hover); } }
 .ib-send:active:not(:disabled) { transform: scale(.97); }
 .ib-send:disabled { opacity: .4; cursor: not-allowed; }
 

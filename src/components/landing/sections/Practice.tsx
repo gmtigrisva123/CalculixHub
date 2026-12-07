@@ -4,7 +4,7 @@
  */
 
 import { ARCHIVE } from '../figures';
-import { Icon } from '../ui';
+import { Heading, Icon } from '../ui';
 
 const ROWS: { title: string; body: string; action: string; href: string }[] = [
   { title: 'Practise at your level', body: 'Problems sorted by level and topic, so you can work right where you are. Take a hint when you are stuck, then read the full solution.', action: 'Start practising', href: '/?auth=signup&tab=learn' },
@@ -18,7 +18,7 @@ export default function Practice() {
     <section className="lx-section lx-practice" id="practice" aria-labelledby="lx-practice-title">
       <div className="lx-wrap">
         <header className="lx-head">
-          <h2 id="lx-practice-title" className="lx-h2">A level is only where you start.</h2>
+          <Heading id="lx-practice-title">A level is only where you start.</Heading>
           <p className="lx-lede">This is what you do with it.</p>
         </header>
         <ul className="lx-rows" role="list">

@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  *
  * The dashboard's opening: the one thing to do next, said from the learner's
- * own numbers, and the drawing machine beside it.
+ * own numbers, and beside it the level they stand on.
  *
  * With some practice behind them, a learner is pointed at the topic they have
  * done least of, with the figures that say so. Before any, there is nothing to
@@ -16,20 +16,20 @@ import { ArrowUpRight } from 'lucide-react';
 import type { Topic } from '../../../shared/types';
 import { ease, spring } from '../../lib/motion';
 import { formatLike, type Focus } from './dashboardModel';
-import EpicycleStage from './EpicycleStage';
+import LevelLadder from './LevelLadder';
 
 interface DashboardHeroProps {
   still: boolean;
-  paused: boolean;
   /** Where to practise next, or null before any practice. */
   focus: Focus | null;
-  onTogglePause: () => void;
+  /** The learner's saved level, absent until they are placed. */
+  level?: string;
   onBegin: (topic?: Topic) => void;
 }
 
 const percent = (value: number) => `${formatLike(value, value)}%`;
 
-export default function DashboardHero({ still, paused, focus, onTogglePause, onBegin }: DashboardHeroProps) {
+export default function DashboardHero({ still, focus, level, onBegin }: DashboardHeroProps) {
   const lead = !focus
     ? 'Your first answers set your level in each of the four topics, so what comes after is neither too easy nor out of reach.'
     : focus.ahead
@@ -86,7 +86,14 @@ export default function DashboardHero({ still, paused, focus, onTogglePause, onB
           </m.button>
         </m.div>
       </div>
-      <EpicycleStage still={still} paused={paused} onTogglePause={onTogglePause} />
+      <m.div
+        className="dh-hero-level"
+        initial={still ? false : { opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ ...spring.smooth, delay: 0.3 }}
+      >
+        <LevelLadder level={level} />
+      </m.div>
     </m.section>
   );
 }

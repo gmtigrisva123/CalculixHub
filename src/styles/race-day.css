@@ -31,7 +31,7 @@
 .rd-head h2 { margin-top: 6px; font: 600 clamp(20px, 2vw, 24px)/1.2 var(--dh-display, 'Geist', sans-serif); letter-spacing: -.03em; color: var(--dh-ink); }
 .rd-head h2 span { font-weight: 450; color: var(--dh-ink-2); }
 .rd-icon { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 10px; color: var(--dh-ink-2); transition: background .2s, color .2s; }
-.rd-icon:hover { background: var(--dh-accent-wash); color: var(--dh-ink); }
+@media (hover: hover) and (pointer: fine) { .rd-icon:hover { background: var(--dh-accent-wash); color: var(--dh-ink); } }
 
 /* Every week to the contest, each as wide as the days it holds. */
 .rd-track { display: flex; gap: 4px; height: 12px; }
@@ -55,11 +55,11 @@
 .rd-week .rd-note { margin-top: 4px; }
 
 .rd-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; flex: none; min-height: 42px; padding: 0 16px; border: 1px solid var(--dh-rule); border-radius: 12px; background: var(--dh-card); color: var(--dh-ink); font: 600 13.5px/1 var(--dh-body, inherit); cursor: pointer; white-space: nowrap; transition: transform .16s, background .2s, filter .2s; }
-.rd-btn:hover:not(:disabled) { background: var(--dh-accent-wash); }
+@media (hover: hover) and (pointer: fine) { .rd-btn:hover:not(:disabled) { background: var(--dh-accent-wash); } }
 .rd-btn:active:not(:disabled) { transform: scale(.97); }
 .rd-btn:disabled { opacity: .5; cursor: not-allowed; }
 .rd-btn.is-solid { border-color: transparent; background: var(--dh-ink); color: var(--sf-raised); }
-.rd-btn.is-solid:hover:not(:disabled) { background: var(--dh-ink); filter: brightness(1.18); }
+@media (hover: hover) and (pointer: fine) { .rd-btn.is-solid:hover:not(:disabled) { background: var(--dh-ink); filter: brightness(1.18); } }
 
 .rd-toggle { justify-self: start; display: inline-flex; align-items: center; gap: 6px; padding: 6px 2px; font-size: 13.5px; font-weight: 600; color: var(--dh-accent-text); cursor: pointer; }
 .rd-toggle svg { transition: rotate .3s var(--dh-ease-out, ease-out); }
@@ -104,4 +104,10 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .rd-track li { animation: none; }
+}
+/* Under a finger the card's controls are full targets. */
+@media (pointer: coarse) {
+  .rd-btn,
+  .rd .rd-form :is(select, input) { min-height: 44px; }
+  .rd-icon { width: 44px; height: 44px; }
 }

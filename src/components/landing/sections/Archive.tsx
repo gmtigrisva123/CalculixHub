@@ -9,7 +9,7 @@
 import { useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import { ARCHIVE, SPECIMENS, grouped, type ShelfFigure } from '../figures';
 import Maths from '../Maths';
-import { Icon, useOnScreen } from '../ui';
+import { Count, Heading, Icon, useArrival, useOnScreen } from '../ui';
 
 const SPAN = ARCHIVE.lastYear - ARCHIVE.firstYear + 1;
 /** Where a year begins across the chart, as a share of its width. */
@@ -20,19 +20,21 @@ const LETTERS = ['A', 'B', 'C', 'D', 'E'];
 const yearsInWords = (shelf: ShelfFigure): string => shelf.years.map(([from, to]) => `${from} to ${to}`).join(' and ');
 
 export default function Archive() {
+  const slab = useRef<HTMLElement>(null);
+  const arrived = useArrival(slab);
   return (
-    <section className="lx-section lx-archive" id="archive" aria-labelledby="lx-archive-title">
+    <section className="lx-section lx-archive lx-slab" id="archive" aria-labelledby="lx-archive-title" ref={slab} data-seen={arrived}>
       <div className="lx-wrap">
         <header className="lx-head">
-          <h2 id="lx-archive-title" className="lx-h2">Real papers, back to {ARCHIVE.firstYear}.</h2>
+          <Heading id="lx-archive-title">Real papers, back to {ARCHIVE.firstYear}.</Heading>
           <p className="lx-lede">
             Work through a whole paper, or pull one problem out of the middle. Short answers are checked for you; proofs come with reference solutions to mark your own against.
           </p>
         </header>
         <dl className="lx-stats">
-          <div><dt>problems</dt><dd className="lx-num">{grouped(ARCHIVE.problems)}</dd></div>
-          <div><dt>past papers</dt><dd className="lx-num">{grouped(ARCHIVE.papers)}</dd></div>
-          <div><dt>to be proved</dt><dd className="lx-num">{grouped(ARCHIVE.proofs)}</dd></div>
+          <div><dt>problems</dt><dd className="lx-num"><Count to={ARCHIVE.problems} format={grouped} /></dd></div>
+          <div><dt>past papers</dt><dd className="lx-num"><Count to={ARCHIVE.papers} format={grouped} /></dd></div>
+          <div><dt>to be proved</dt><dd className="lx-num"><Count to={ARCHIVE.proofs} format={grouped} /></dd></div>
         </dl>
         <Coverage />
         <Specimens />
@@ -100,7 +102,8 @@ function Specimens() {
     <div className="lx-specimens">
       <div className="lx-specimens-head">
         <h3 className="lx-h3">One from each shelf.</h3>
-        <div className="lx-tabs" role="tablist" aria-label="A problem from each shelf" onKeyDown={onKey}>
+        {/* The chosen tab is a second, inked copy of the row, cut down to one tab; choosing another slides the cut. */}
+        <div className="lx-tabs" role="tablist" aria-label="A problem from each shelf" onKeyDown={onKey} style={{ '--tab': index, '--tabs': SPECIMENS.length } as CSSProperties}>
           {SPECIMENS.map((entry, at) => (
             <button
               key={entry.id}
@@ -117,6 +120,9 @@ function Specimens() {
               {entry.shelf}
             </button>
           ))}
+          <span className="lx-tabs-on" aria-hidden="true">
+            {SPECIMENS.map(entry => <span key={entry.id}>{entry.shelf}</span>)}
+          </span>
         </div>
       </div>
       <div className="lx-specimen" role="tabpanel" id="lx-specimen" aria-labelledby={`lx-tab-${index}`} tabIndex={0}>

@@ -2,14 +2,14 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * The three house rules, each with a small drawing that acts it out: two
- * misses and a hit, a clock the server keeps, and a podium only finished
- * matches climb. The drawings loop in CSS; at rest -- reduced motion, or the
- * lobby paused -- each one shows its finished state.
+ * How a match works, in one panel at the foot of the lobby: the four steps of
+ * a match as a slim numbered strip, then the three house rules.
+ *
+ * Each rule keeps its small drawing -- two misses and a hit, a clock the
+ * server keeps, a podium only finished matches climb -- but the drawings no
+ * longer loop: they are still pictures, in the state they used to come to rest
+ * in. Nothing on this panel moves.
  */
-
-import { m, useReducedMotion } from 'motion/react';
-import { spring } from '../../lib/motion';
 
 function AttemptsArt() {
   return (
@@ -59,35 +59,34 @@ function PodiumArt() {
   );
 }
 
+const STEPS = ['Register', 'Enter', 'Think', 'Finish'] as const;
+
 const RULES = [
   { title: 'Three attempts.', copy: 'A correct answer earns the question’s points. Three misses close it.', Art: AttemptsArt },
   { title: 'The server keeps time.', copy: 'The timer is enforced on the server. IRT uses your first response only.', Art: ClockArt },
   { title: 'Only finished matches rank.', copy: 'Rankings contain finished, saved matches.', Art: PodiumArt },
 ];
 
-/** One strip, three segments: each rule's drawing sits beside its words. */
 export default function ArenaRules() {
-  const reduce = useReducedMotion();
   return (
-    <footer className="al-rules">
-      <div className="al-rules-strip">
-        {RULES.map(({ title, copy, Art }, index) => (
-          <m.article
-            key={title}
-            className="al-rule"
-            initial={reduce ? false : { opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ ...spring.smooth, delay: index * 0.07 }}
-          >
-            <div className="al-rule-art" aria-hidden="true"><Art /></div>
-            <div>
-              <h3>{title}</h3>
-              <p>{copy}</p>
-            </div>
-          </m.article>
-        ))}
+    <section className="al-rules" aria-labelledby="arena-rules-title">
+      <h2 id="arena-rules-title" className="al-rules-title">How a match works</h2>
+      <div className="al-rules-panel">
+        <ol className="al-journey" aria-label="The steps of a match">
+          {STEPS.map((label) => <li key={label}><span>{label}</span></li>)}
+        </ol>
+        <div className="al-rules-strip">
+          {RULES.map(({ title, copy, Art }) => (
+            <article key={title} className="al-rule">
+              <div className="al-rule-art" aria-hidden="true"><Art /></div>
+              <div>
+                <h3>{title}</h3>
+                <p>{copy}</p>
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
-    </footer>
+    </section>
   );
 }

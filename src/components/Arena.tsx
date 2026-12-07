@@ -1,7 +1,7 @@
 /* Hallmark · pre-emit critique: P5 H4 E4 S5 R3 V5 */
 import { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'motion/react';
-import { ArrowUpRight, Clock, Flag, RefreshCw, Swords, Trophy } from 'lucide-react';
+import { ArrowUpRight, Clock, Flag, Info, RefreshCw, Swords, TriangleAlert, Trophy } from 'lucide-react';
 import type { Arena as ArenaInfo, ArenaView } from '../../shared/arena';
 import { apiFetch } from '../services/apiBase';
 import { useAuth } from '../context/AuthContext';
@@ -10,7 +10,8 @@ import NumericAnswerGrid from './NumericAnswerGrid';
 import GeometryDiagram from './GeometryDiagram';
 import '../styles/arena-admin.css';
 import '../styles/arena-lobby.css';
-import ArenaHero from './arena/ArenaHero';
+import PageHead from './surface/PageHead';
+import NextMatch from './arena/ArenaHero';
 import ArenaRules from './arena/ArenaRules';
 import MatchTicket, { BoardEmpty, TicketSkeleton } from './arena/MatchTicket';
 import { matchStatus } from './arena/lobbyModel';
@@ -74,11 +75,13 @@ export default function Arena() {
  const closed=finished || Boolean(state?.finished) || remaining===0;
  const viewEnded=Boolean(view&&(clock>=Date.parse(view.arena.ends_at)||arenas.some(a=>a.id===view.arena.id&&a.status==='closed')));
  const choose=(index:number)=>{setSelected(index);setAnswer('');setError('');};
- return <section className="arena-space" aria-busy={busy}>
+ /* The lobby opens the way every workspace page does: the shared head, then what is on, then the board. `is-lobby` scopes the lobby's layout so a running match keeps its own. */
+ return <section className={view?'arena-space':'arena-space is-lobby'} aria-busy={busy}>
   {view?<header className="arena-heading"><div><h1>{view.arena.title}</h1><p>{view.arena.description}</p></div><button className="arena-quiet" onClick={()=>{setView(null);void catalog();}} disabled={busy}><RefreshCw size={16}/>All arenas</button></header>
-   :<ArenaHero arenas={arenas} clock={clock} loaded={loaded} catalogError={catalogError} still={Boolean(reduce)}/>}
-  {error && <div className="arena-notice" role="alert">{error}</div>}
-  {!user && <div className="arena-note">You can browse the schedule. <a href="/?auth=signup">Sign in or create an account</a> to register and save your match.</div>}
+   :<><PageHead title={<>Timed matches, <em>ranked by points.</em></>} lede="Register for a scheduled match and enter when it opens. Your clock starts when you enter, and the server keeps the time."/>
+    <NextMatch arenas={arenas} clock={clock} loaded={loaded} catalogError={catalogError} still={Boolean(reduce)}/></>}
+  {error && <div className="arena-notice" role="alert">{!view&&<TriangleAlert size={16} aria-hidden="true"/>}{error}</div>}
+  {!user && <div className="arena-note">{!view&&<Info size={16} aria-hidden="true"/>}You can browse the schedule. <a href="/?auth=signup">Sign in or create an account</a> to register and save your match.</div>}
   {!view ? <>
    <section className="al-board" aria-labelledby="arena-board-title">
     <div className="al-board-head"><div><h2 id="arena-board-title">The match board</h2><p className="al-board-count">{!loaded?'Checking the schedule…':catalogError?'Connection unavailable':arenas.length+' scheduled'}</p></div><button className="arena-quiet al-refresh" onClick={()=>{setView(null);void catalog();}} disabled={busy}><RefreshCw size={16}/>Refresh</button></div>

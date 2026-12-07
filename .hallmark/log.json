@@ -1,10 +1,55 @@
 [
   {
+    "date": "2026-12-07",
+    "scope": "app",
+    "verb": "redesign",
+    "design_system": "design.md",
+    "macrostructure": "landing: Workbench (kept); sign-in and placement: one task on paper beside the instrument on slate; workspace: desk, sheet and cards, each page opening with one heading and at most one slate instrument",
+    "theme": "custom",
+    "vibe": "paper for pages, slate for the one instrument, a single amber mark for 'you are here'",
+    "theme_axes": {
+      "paper": "light",
+      "display": "grotesque-sans",
+      "accent": "muted-slate-blue"
+    },
+    "nav": "landing: N5 floating pill (kept); workspace: a sidebar on the desk, a drawer and a bar at the foot of the window on phones",
+    "footer": "landing: Ft5 statement (kept); workspace: none",
+    "enrichment": "landing only, code-drawn: the ladder of four levels running, the archive's coverage by year. App pages carry none: their one instrument draws the learner's own or live data",
+    "deviations": [
+      "The landing page moves more than Hallmark's default, at the owner's request: the headline's lines, the rule drawn under it, the amber marker that follows the visitor down the page, sections that rise as they are reached. Transform, opacity and clip-path only; every duration and easing is a token; loops only mark work in progress; reduced motion leaves the page in its finished state.",
+      "Two named exceptions to the shared slate, recorded in design.md: Home's three-stop stage and the Exam Archive's night-blue sky."
+    ],
+    "pages": [
+      "landing",
+      "sign in and sign up",
+      "placement test",
+      "workspace shell",
+      "Home",
+      "Learn and the solve view",
+      "Exam Archive",
+      "Progress",
+      "Arena",
+      "Leaderboard",
+      "Community",
+      "Inbox",
+      "Profile",
+      "Plan",
+      "Settings",
+      "Tutor",
+      "Scratch paper"
+    ],
+    "brief": "Make the landing page more distinctive, make the workspace as easy to use as possible, redo the placement test, and bring everything onto one system, without touching user data"
+  },
+  {
     "date": "2026-12-06",
     "macrostructure": "Workbench",
     "theme": "custom",
     "vibe": "paper, ink and one live instrument",
-    "theme_axes": { "paper": "light", "display": "grotesque-sans", "accent": "muted-slate-blue" },
+    "theme_axes": {
+      "paper": "light",
+      "display": "grotesque-sans",
+      "accent": "muted-slate-blue"
+    },
     "nav": "N5 floating pill",
     "footer": "Ft5 statement",
     "enrichment": "code-drawn: the placement running on a ladder of four levels, and a chart of the archive's coverage by year",
@@ -15,7 +60,11 @@
     "macrostructure": "bespoke: one desk the page crosses; every section is a thing on it",
     "theme": "custom",
     "vibe": "a desk at night, every object a cited problem",
-    "theme_axes": { "paper": "dark", "display": "classical-serif", "accent": "warm-amber" },
+    "theme_axes": {
+      "paper": "dark",
+      "display": "classical-serif",
+      "accent": "warm-amber"
+    },
     "nav": "mark, two ways in, a contents sheet",
     "footer": "a colophon",
     "enrichment": "path-traced photographs of one scene; a camera move the scroll plays; pencil drawings laid over photographed paper",
