@@ -1341,10 +1341,6 @@ var recommendRequestSchema = z2.object({
     return complete;
   })
 });
-var LIVE_EVENTS = ["test-completed", "problem-solved", "user-joined"];
-var liveStatsEventSchema = z2.object({
-  event: z2.enum(LIVE_EVENTS)
-});
 
 // server/routes/ai.ts
 async function parseBody(context, schema) {
@@ -1626,16 +1622,6 @@ var statisticsSeedHandler = async (ctx) => {
   );
 };
 
-// server/routes/liveStats.ts
-import { createClient as createClient5 } from "@supabase/supabase-js";
-var liveStatsHandler = async (ctx) => {
-  if (!ctx.config.supabaseUrl || !ctx.config.supabaseAnonKey) return json({ error: "Platform statistics are unavailable." }, { status: 503 });
-  const client = createClient5(ctx.config.supabaseUrl, ctx.config.supabaseAnonKey, { auth: { persistSession: false } });
-  const { data, error } = await client.rpc("platform_stats");
-  return error ? json({ error: "Apply the realtime database setup to enable platform statistics." }, { status: 503 }) : json(data);
-};
-var liveStatsEventHandler = () => json({ error: "Activity is recorded from authenticated database actions." }, { status: 410 });
-
 // server/routes/admin.ts
 import { z as z3 } from "zod";
 
@@ -1808,14 +1794,14 @@ function adminRoutes() {
 }
 
 // server/routes/arena.ts
-import { createClient as createClient6 } from "@supabase/supabase-js";
+import { createClient as createClient5 } from "@supabase/supabase-js";
 import { z as z4 } from "zod";
 function arenaRoutes() {
   return [
     { method: "GET", path: "/api/arenas", routeClass: "read", handler: async (ctx) => {
       if (!ctx.config.supabaseUrl || !ctx.config.supabaseAnonKey) return json({ error: "Database is not configured." }, { status: 503 });
       const authorization = ctx.request.headers.get("authorization");
-      const catalog = (headers) => createClient6(ctx.config.supabaseUrl, ctx.config.supabaseAnonKey, { auth: { persistSession: false }, ...headers ? { global: { headers } } : {} }).rpc("arena_catalog");
+      const catalog = (headers) => createClient5(ctx.config.supabaseUrl, ctx.config.supabaseAnonKey, { auth: { persistSession: false }, ...headers ? { global: { headers } } : {} }).rpc("arena_catalog");
       let { data, error } = await catalog(authorization ? { Authorization: authorization } : void 0);
       if (error && authorization) ({ data, error } = await catalog());
       return error ? json({ error: "Arena database setup is required. Apply the Admin/Arena migration." }, { status: 503 }) : json(data);
@@ -1827,7 +1813,7 @@ function arenaRoutes() {
       if (!body.ok) return body.response;
       const input = z4.object({ arenaId: z4.string().uuid(), action: z4.enum(["register", "start", "view", "submit", "forfeit", "finish"]), problemId: z4.string().max(64).optional(), answer: z4.string().max(256).optional() }).safeParse(body.value);
       if (!input.success) return json({ error: "Invalid arena action." }, { status: 400 });
-      const client = createClient6(ctx.config.supabaseUrl, ctx.config.supabaseAnonKey, { auth: { persistSession: false }, global: { headers: { Authorization: authorization } } });
+      const client = createClient5(ctx.config.supabaseUrl, ctx.config.supabaseAnonKey, { auth: { persistSession: false }, global: { headers: { Authorization: authorization } } });
       const { data, error } = await client.rpc("arena_action", { p_arena: input.data.arenaId, p_action: input.data.action, p_problem: input.data.problemId ?? null, p_answer: input.data.answer ?? null });
       return error ? json({ error: error.code === "P0001" ? error.message : "Arena database is unavailable." }, { status: 409 }) : json(data);
     } }
@@ -2385,9 +2371,7 @@ function buildApp(options = {}) {
     { method: "POST", path: "/api/recommend", routeClass: "ai", handler: createRecommendHandler({ model }) },
     // Local data only.
     { method: "GET", path: "/api/problems", routeClass: "read", handler: problemsHandler },
-    { method: "GET", path: "/api/statistics-seed", routeClass: "read", handler: statisticsSeedHandler },
-    { method: "GET", path: "/api/live-stats", routeClass: "read", handler: liveStatsHandler },
-    { method: "POST", path: "/api/live-stats/event", routeClass: "read", handler: liveStatsEventHandler }
+    { method: "GET", path: "/api/statistics-seed", routeClass: "read", handler: statisticsSeedHandler }
   ];
   return createApp({ config: config3, store, routes });
 }

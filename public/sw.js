@@ -124,8 +124,6 @@ async function handleAsset(request) {
  * silently serve one learner's data to another.
  *
  * Deliberately excluded:
- *   /api/live-stats  -- real-time counters; a cached value would misreport the
- *                       platform as busier or quieter than it is.
  *   /api/chat, /api/evaluate, /api/recommend -- POST and Gemini-backed.
  */
 // Database-backed content must fail visibly offline rather than reuse stale rows.

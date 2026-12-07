@@ -150,12 +150,3 @@ export const recommendRequestSchema = z.object({
 });
 
 export type RecommendRequest = z.infer<typeof recommendRequestSchema>;
-
-/** Activity events the landing page reports. A closed set, not free text. */
-export const LIVE_EVENTS = ['test-completed', 'problem-solved', 'user-joined'] as const;
-
-export const liveStatsEventSchema = z.object({
-  event: z.enum(LIVE_EVENTS),
-});
-
-export type LiveStatsEvent = z.infer<typeof liveStatsEventSchema>;

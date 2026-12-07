@@ -7,7 +7,6 @@ const entries = [
   // Vercel's root-level dynamic function does not match nested API paths.
   // Give each nested route a concrete function path.
   'api/arena/action.mjs',
-  'api/live-stats/event.mjs',
   'api/email/dispatch.mjs',
 ];
 

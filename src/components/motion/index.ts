@@ -14,7 +14,6 @@
  */
 
 export { default as MotionProvider } from './MotionProvider';
-export { default as Reveal } from './Reveal';
 export { StaggerItem } from './Stagger';
 export { default as AnimatedNumber } from './AnimatedNumber';
 export { default as SpringBar } from './SpringBar';
