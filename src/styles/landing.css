@@ -500,6 +500,7 @@ html.lx-root {
   inline-size: 1.5rem;
   block-size: 1.5rem;
   color: var(--color-accent);
+  --brand-dot: var(--color-signal);
 }
 
 /* Under 23rem the mark stands for the name; the link still says it to a screen reader. */
