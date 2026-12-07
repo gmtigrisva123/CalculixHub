@@ -64,7 +64,7 @@
 
 /* The display wakes as the lid lifts: the mark, a bar that fills, then the app. */
 .mb-boot { position: absolute; inset: 0; z-index: 5; display: grid; place-content: center; justify-items: center; gap: 54px; background: #000; color: #f1f4f3; transition: opacity .8s var(--ease) 1.75s, visibility 0s linear 2.6s; }
-.mb-boot svg { width: 170px; height: 170px; }
+.mb-boot svg { width: 170px; height: 170px; --brand-dot: #e6bd73; }
 .mb-boot i { width: 300px; height: 6px; border-radius: 99px; background: #ffffff26; overflow: hidden; }
 .mb-boot b { display: block; height: 100%; border-radius: inherit; background: #f1f4f3; transform: scaleX(0); transform-origin: 0 50%; }
 .macbook-presentation:not([data-phase='shut']) .mb-boot { opacity: 0; visibility: hidden; }

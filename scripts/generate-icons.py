@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Generate every raster of the CalculixHub mark from its one definition.
 
-The mark is the lowercase "e" in public/favicon.svg and src/components/brand.ts:
-one teal stroke with a round terminal dot. Its path is written once below
-(MARK_PATH), checked against both of those files on every run so the three can
-never drift, and rasterised with Pillow, so no SVG renderer is required.
+The mark is the open "C" with two steps and an amber point in public/favicon.svg
+and src/components/brand.ts: teal strokes with round ends and joins, and the
+point in amber. Its path is written once below (MARK_PATH), checked against both
+of those files on every run so the three can never drift, and rasterised with
+Pillow, so no SVG renderer is required.
 
 Usage:
     python3 scripts/generate-icons.py
@@ -38,28 +39,45 @@ except ImportError:  # pragma: no cover - dependency guidance only
     sys.exit("Pillow is required: python3 -m pip install Pillow")
 
 # Brand tokens. TEAL is oklch(48% .059 227), as sRGB; it is written as a hex in
-# favicon.svg too, because crawlers and some browsers cannot read oklch().
+# favicon.svg too, because crawlers and some browsers cannot read oklch(). AMBER
+# is --ws-brass, the amber that marks "you are here" on paper.
 PAPER = "#f7f9f5"
 TEAL = "#366478"
+AMBER = "#a8742a"
 
 # The mark, in a 40x40 viewBox. Keep identical to src/components/brand.ts and
 # public/favicon.svg -- check_sources() below fails loudly if they differ.
-MARK_PATH = "M30 9C11 2 2 27 18 32c7 3 15-3 15-10M7 23 32 12"
-STROKE_WIDTH = 2.5
-DOT_CENTRE, DOT_RADIUS = (31.0, 12.0), 3.0
+MARK_PATH = "M29.4 9.6C23.8 4.5 15.2 4.8 9.9 10.3C4.7 15.7 4.7 24.3 9.9 29.7C15.2 35.2 23.8 35.5 29.4 30.4M13 27L19.5 27 19.5 20.5 26 20.5"
+STROKE_WIDTH = 3
+DOT_CENTRE, DOT_RADIUS = (31.0, 15.5), 3.3
+DOT_SVG = 'cx="31" cy="15.5" r="3.3"'
+
+
+def bezier(p0, c1, c2, p1, steps: int = 80):
+    pts = []
+    for i in range(steps + 1):
+        t = i / steps
+        u = 1 - t
+        pts.append(
+            (
+                u**3 * p0[0] + 3 * u * u * t * c1[0] + 3 * u * t * t * c2[0] + t**3 * p1[0],
+                u**3 * p0[1] + 3 * u * u * t * c1[1] + 3 * u * t * t * c2[1] + t**3 * p1[1],
+            )
+        )
+    return pts
 
 
 def parse_path(d: str):
-    """Turn the mark's path into polylines' control data: a list of cubic
-    segments and straight lines. Only the commands the mark uses are handled:
-    M/m, C/c and a bare coordinate pair after M (an implicit line).
+    """Turn the mark's path into one polyline per subpath, curves flattened.
+
+    Only the commands the mark uses are handled: M/m, L/l, C/c, and bare
+    coordinate pairs after M (implicit lines) or after L/C (repeats).
     """
     tokens = re.findall(r"[MmCcLl]|-?\d*\.?\d+", d)
     i = 0
     cmd = None
     pos = (0.0, 0.0)
-    start = pos
-    curves, lines = [], []
+    subpaths: list[list[tuple[float, float]]] = []
 
     def num():
         nonlocal i
@@ -74,27 +92,24 @@ def parse_path(d: str):
         if cmd in "Mm":
             x, y = num(), num()
             pos = (x, y) if cmd == "M" else (pos[0] + x, pos[1] + y)
-            start = pos
+            subpaths.append([pos])
             cmd = "L" if cmd == "M" else "l"  # extra pairs after a move are lines
         elif cmd in "Ll":
             x, y = num(), num()
-            end = (x, y) if cmd == "L" else (pos[0] + x, pos[1] + y)
-            lines.append((pos, end))
-            pos = end
+            pos = (x, y) if cmd == "L" else (pos[0] + x, pos[1] + y)
+            subpaths[-1].append(pos)
         elif cmd in "Cc":
             pts = [(num(), num()) for _ in range(3)]
             if cmd == "c":
                 pts = [(pos[0] + x, pos[1] + y) for x, y in pts]
-            curves.append((pos, pts[0], pts[1], pts[2]))
+            subpaths[-1].extend(bezier(pos, *pts)[1:])
             pos = pts[2]
         else:  # pragma: no cover - guards against a path using a command not handled above
             raise ValueError(f"unsupported path command {cmd!r}")
-    return curves, lines
+    return subpaths
 
 
-CURVES, BAR_LINES = parse_path(MARK_PATH)
-# The mark is one stroke plus a straight crossbar.
-BAR = BAR_LINES[-1]
+SUBPATHS = parse_path(MARK_PATH)
 
 
 def check_sources(root: pathlib.Path) -> None:
@@ -104,7 +119,7 @@ def check_sources(root: pathlib.Path) -> None:
     for name, text in (("public/favicon.svg", svg), ("src/components/brand.ts", ts)):
         if MARK_PATH not in text:
             sys.exit(f"{name} does not draw the mark in MARK_PATH; update them together.")
-    if "cx=\"31\" cy=\"12\" r=\"3\"" not in svg:
+    if DOT_SVG not in svg:
         sys.exit("public/favicon.svg's dot does not match DOT_CENTRE / DOT_RADIUS.")
 
 
@@ -122,22 +137,8 @@ TARGETS = [
 ]
 
 
-def bezier(p0, c1, c2, p1, steps: int = 80):
-    pts = []
-    for i in range(steps + 1):
-        t = i / steps
-        u = 1 - t
-        pts.append(
-            (
-                u**3 * p0[0] + 3 * u * u * t * c1[0] + 3 * u * t * t * c2[0] + t**3 * p1[0],
-                u**3 * p0[1] + 3 * u * u * t * c1[1] + 3 * u * t * t * c2[1] + t**3 * p1[1],
-            )
-        )
-    return pts
-
-
 def mark_polylines():
-    return [bezier(*c) for c in CURVES] + [[BAR[0], BAR[1]]]
+    return SUBPATHS
 
 
 def mark_bounds():
@@ -173,14 +174,12 @@ def render(size: int, maskable: bool) -> Image.Image:
         pts = [tx(p) for p in line]
         draw.line(pts, fill=TEAL, width=round(r * 2))
         # Round caps and joins.
-        for cx, cy in (pts[0], pts[-1]):
-            draw.ellipse([cx - r, cy - r, cx + r, cy + r], fill=TEAL)
-        for cx, cy in pts[1:-1]:
+        for cx, cy in pts:
             draw.ellipse([cx - r, cy - r, cx + r, cy + r], fill=TEAL)
 
     dx, dy = tx(DOT_CENTRE)
     dr = DOT_RADIUS * scale
-    draw.ellipse([dx - dr, dy - dr, dx + dr, dy + dr], fill=TEAL)
+    draw.ellipse([dx - dr, dy - dr, dx + dr, dy + dr], fill=AMBER)
 
     return img.resize((size, size), Image.LANCZOS)
 
@@ -227,8 +226,8 @@ def write_ios_assets(root: pathlib.Path) -> None:
         print(f"  {splash_dir.relative_to(root)}/splash-2732x2732*.png  2732x2732")
 
 
-def draw_mark(img: Image.Image, box: tuple[float, float, float, float], fill: str, ink: str, scale_to: float | None = None) -> None:
-    """Draw the mark, fitted and centred in `box` (x0, y0, x1, y1), onto `img`."""
+def draw_mark(img: Image.Image, box: tuple[float, float, float, float], ink: str, dot: str, scale_to: float | None = None) -> None:
+    """Draw the mark, fitted and centred in `box` (x0, y0, x1, y1), onto `img`: strokes in `ink`, the point in `dot`."""
     draw = ImageDraw.Draw(img)
     x0, y0, x1, y1 = mark_bounds()
     extent = max(x1 - x0, y1 - y0)
@@ -248,7 +247,7 @@ def draw_mark(img: Image.Image, box: tuple[float, float, float, float], fill: st
             draw.ellipse([cx - r, cy - r, cx + r, cy + r], fill=ink)
     dx, dy = tx(DOT_CENTRE)
     dr = DOT_RADIUS * scale
-    draw.ellipse([dx - dr, dy - dr, dx + dr, dy + dr], fill=ink)
+    draw.ellipse([dx - dr, dy - dr, dx + dr, dy + dr], fill=dot)
 
 
 def render_tile(size: int) -> Image.Image:
@@ -259,7 +258,7 @@ def render_tile(size: int) -> Image.Image:
     ImageDraw.Draw(mask).rounded_rectangle([0, 0, canvas - 1, canvas - 1], radius=canvas * 0.22, fill=255)
     tile.paste(Image.new("RGBA", (canvas, canvas), PAPER), (0, 0), mask)
     pad = canvas * 0.12
-    draw_mark(tile, (pad, pad, canvas - pad, canvas - pad), PAPER, TEAL)
+    draw_mark(tile, (pad, pad, canvas - pad, canvas - pad), TEAL, AMBER)
     return tile.resize((size, size), Image.LANCZOS)
 
 
@@ -287,6 +286,7 @@ CARD_SLATE_MUTED = "#9babae"  # --color-slate-muted
 CARD_SLATE_RULE = "#273841"   # --color-slate-rule
 CARD_SLATE_RAIL = "#415660"   # --color-slate-rule-strong
 CARD_SIGNAL = "#eab866"       # --color-slate-signal
+CARD_PAPER_SIGNAL = "#ae6717" # --color-signal, the amber on paper
 CARD_HEADLINE = ("Train at the edge", "of your ability.")
 CARD_LEDE = ("Find your level in contest maths, then", "practise real past papers, AMC 12 to the IMO.")
 CARD_LEVELS = (("Olympiad", "USAMO and IMO level"), ("Advanced", "AIME level"), ("Intermediate", "AMC 10 level"), ("Foundation", "AMC 8 level"))
@@ -317,6 +317,10 @@ def load_font(names: list[str], size: int):
 def check_card_words(root: pathlib.Path) -> None:
     """Fail loudly if the card would say something the page no longer says."""
     hero = (root / "src" / "components" / "landing" / "Hero.tsx").read_text()
+    # The headline is split across JSX elements (the rule under "edge"), so compare its words, not its markup.
+    hero = re.sub(r"\{/\*.*?\*/\}", " ", hero, flags=re.S)
+    hero = re.sub(r"<[^>]*>|\{' '\}", " ", hero)
+    hero = re.sub(r"\s+", " ", hero)
     if " ".join(CARD_HEADLINE) not in hero:
         sys.exit("The landing page's headline has changed; update CARD_HEADLINE in scripts/generate-icons.py.")
     levels = (root / "src" / "components" / "landing" / "engine" / "belief.ts").read_text()
@@ -353,8 +357,8 @@ def render_og_card(root: pathlib.Path, width: int = 1200, height: int = 630) -> 
     draw = ImageDraw.Draw(img)
     left = 76 * ss
 
-    # --- The name: the e in the page's accent, and the word as the page sets it. ---
-    draw_mark(img, (left - 3 * ss, 66 * ss, left + 41 * ss, 110 * ss), CARD_PAPER, CARD_ACCENT)
+    # --- The name: the mark as the page's nav draws it, and the word as the page sets it. ---
+    draw_mark(img, (left - 3 * ss, 66 * ss, left + 41 * ss, 110 * ss), CARD_ACCENT, CARD_PAPER_SIGNAL)
     name = card_face(root, 32 * ss, 620)
     end = draw_tracked(draw, (left + 54 * ss, 69 * ss), "Calculix", name, CARD_INK, -0.8 * ss)
     draw_tracked(draw, (end, 69 * ss), "Hub", name, CARD_MUTED, -0.8 * ss)

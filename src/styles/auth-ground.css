@@ -62,6 +62,7 @@ body {
   width: 31px;
   height: 36px;
   color: var(--color-accent);
+  --brand-dot: var(--color-signal);
 }
 
 .cq-symbol svg {

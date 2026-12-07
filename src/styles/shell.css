@@ -199,7 +199,7 @@ body:has(.ws) { background: var(--ws-desk); }
 
 .ws-rail-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; height: 40px; margin-bottom: 12px; padding-left: 6px; }
 .ws-brand { display: flex; align-items: center; gap: 9px; min-width: 0; color: var(--ct); text-decoration: none; }
-.ws-brand-mark { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 9px; background: color-mix(in srgb, var(--ac) 15%, transparent); color: var(--ac-text); transition: transform .5s var(--ws-ease); }
+.ws-brand-mark { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 9px; background: color-mix(in srgb, var(--ac) 15%, transparent); color: var(--ac-text); --brand-dot: var(--ws-brass); transition: transform .5s var(--ws-ease); }
 .ws-brand-mark svg { width: 21px; height: 21px; }
 @media (hover: hover) and (pointer: fine) { .ws-brand:hover .ws-brand-mark { transform: rotate(-8deg) scale(1.05); } }
 .ws-brand-word { font-size: 18.5px; font-weight: 620; letter-spacing: -.05em; line-height: 1; white-space: nowrap; }

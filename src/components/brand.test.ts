@@ -12,6 +12,7 @@ describe('the CalculixHub logo', () => {
     expect(svg).toContain(`d="${MARK_PATH}"`);
     expect(svg).toContain(`stroke-width="${MARK_STROKE}"`);
     expect(svg).toContain(`cx="${MARK_DOT.cx}" cy="${MARK_DOT.cy}" r="${MARK_DOT.r}"`);
+    expect(svg).toContain('stroke-linejoin="round"');
     // oklch() in an SVG favicon renders as nothing in link previews and older browsers.
     expect(svg).not.toMatch(/oklch|hsl\(|var\(/i);
   });
@@ -20,12 +21,19 @@ describe('the CalculixHub logo', () => {
     const script = read('scripts/generate-icons.py');
     expect(script).toContain(`MARK_PATH = "${MARK_PATH}"`);
     expect(script).toContain(`STROKE_WIDTH = ${MARK_STROKE}`);
+    expect(script).toContain(`DOT_CENTRE, DOT_RADIUS = (${MARK_DOT.cx.toFixed(1)}, ${MARK_DOT.cy.toFixed(1)}), ${MARK_DOT.r.toFixed(1)}`);
+  });
+
+  it('is the mark the first frame paints before the app arrives', () => {
+    const html = read('index.html');
+    expect(html).toContain(`d="${MARK_PATH}" stroke="currentColor" stroke-width="${MARK_STROKE}"`);
+    expect(html).toContain(`cx="${MARK_DOT.cx}" cy="${MARK_DOT.cy}" r="${MARK_DOT.r}"`);
   });
 
   it('is not redrawn anywhere else: every other surface imports it', () => {
-    // The path may appear only in brand.ts, the SVG and the icon script.
-    const holders = ['src/components/landing/ui.tsx', 'src/components/WorkspaceShell.tsx', 'src/components/WelcomeScreen.tsx', 'src/components/PlacementExperience.tsx'];
-    for (const file of holders) expect(read(file), file).not.toContain('M30 9C11 2');
+    // The path may appear only in brand.ts, the SVG, the first frame and the icon script.
+    const holders = ['src/components/landing/ui.tsx', 'src/components/WorkspaceShell.tsx', 'src/components/WelcomeScreen.tsx', 'src/components/PlacementExperience.tsx', 'src/components/BrandLogo.tsx'];
+    for (const file of holders) expect(read(file), file).not.toContain(MARK_PATH.slice(0, 12));
   });
 
   it('has every file the page head points at, at the size it promises', () => {

@@ -5,7 +5,7 @@
 
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { useMediaQuery } from '../../hooks/useBreakpoint';
-import { MARK_DOT, MARK_PATH, MARK_STROKE, MARK_VIEWBOX } from '../brand';
+import { MARK_DOT, MARK_DOT_FILL, MARK_PATH, MARK_STROKE, MARK_VIEWBOX } from '../brand';
 
 export const useReducedMotion = (): boolean => useMediaQuery('(prefers-reduced-motion: reduce)');
 
@@ -13,8 +13,8 @@ export const useReducedMotion = (): boolean => useMediaQuery('(prefers-reduced-m
 export function Mark() {
   return (
     <svg className="lx-mark" viewBox={MARK_VIEWBOX} fill="none" aria-hidden="true">
-      <path d={MARK_PATH} stroke="currentColor" strokeWidth={MARK_STROKE} strokeLinecap="round" />
-      <circle cx={MARK_DOT.cx} cy={MARK_DOT.cy} r={MARK_DOT.r} fill="currentColor" />
+      <path d={MARK_PATH} stroke="currentColor" strokeWidth={MARK_STROKE} strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx={MARK_DOT.cx} cy={MARK_DOT.cy} r={MARK_DOT.r} style={{ fill: MARK_DOT_FILL }} />
     </svg>
   );
 }

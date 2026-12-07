@@ -25,7 +25,7 @@
       bump the ?v= number (or re-scrape the link in the platform's debugger).
       Regenerated with scripts/generate-icons.py.
     -->
-    <meta property="og:image" content="https://calculixhub.com/og-image.png?v=4" />
+    <meta property="og:image" content="https://calculixhub.com/og-image.png?v=5" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -35,7 +35,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="CalculixHub — A place to think" />
     <meta name="twitter:description" content="Stay with the question. Contest math from AMC to IMO, with problems picked to fit your level and talked through one step at a time." />
-    <meta name="twitter:image" content="https://calculixhub.com/og-image.png?v=4" />
+    <meta name="twitter:image" content="https://calculixhub.com/og-image.png?v=5" />
     <meta name="twitter:image:alt" content="CalculixHub, with its lowercase e logo: Train at the edge of your ability. Beside it, a ladder of four levels, from Foundation to Olympiad, with a marker on Advanced." />
 
     <!-- One logo, the "e", in every size: see src/components/brand.ts. -->
@@ -164,8 +164,8 @@
       html[data-theme='dark'][data-boot='workspace'] .boot-stage { background: #1b272d; box-shadow: 0 0 0 1px #384950; }
       @media (max-width: 767px) { html[data-boot='workspace'] .boot-stage { inset: 0; border-radius: 0; } }
 
-      .boot-mark { position: relative; width: 44px; height: 44px; color: #426c7b; opacity: 0; animation: boot-in .5s .34s ease forwards; }
-      html[data-theme='dark'] .boot-mark { color: #afcbd3; }
+      .boot-mark { position: relative; width: 44px; height: 44px; color: #426c7b; --brand-dot: #a8742a; opacity: 0; animation: boot-in .5s .34s ease forwards; }
+      html[data-theme='dark'] .boot-mark { color: #afcbd3; --brand-dot: #e6bd73; }
       @media (min-width: 768px) { html[data-boot='workspace'] #boot .boot-mark { left: 132px; } }
       .boot-mark svg { display: block; width: 100%; height: 100%; }
       .boot-mark path { stroke-dasharray: 100; stroke-dashoffset: 100; animation: boot-draw 1.5s .34s cubic-bezier(.65, 0, .35, 1) infinite alternate; }
@@ -205,7 +205,7 @@
     <div id="boot" aria-hidden="true">
       <div class="boot-stage"></div>
       <span class="boot-mark">
-        <svg viewBox="0 0 40 40" fill="none"><path pathLength="100" d="M30 9C11 2 2 27 18 32c7 3 15-3 15-10M7 23 32 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" /><circle cx="31" cy="12" r="3" fill="currentColor" /></svg>
+        <svg viewBox="0 0 40 40" fill="none"><path pathLength="100" d="M29.4 9.6C23.8 4.5 15.2 4.8 9.9 10.3C4.7 15.7 4.7 24.3 9.9 29.7C15.2 35.2 23.8 35.5 29.4 30.4M13 27L19.5 27 19.5 20.5 26 20.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><circle cx="31" cy="15.5" r="3.3" style="fill: var(--brand-dot, currentColor)" /></svg>
       </span>
     </div>
     <div id="root"></div>
