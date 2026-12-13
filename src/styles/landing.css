@@ -436,7 +436,8 @@ html.lx-root {
   z-index: var(--layer-nav);
   display: flex;
   justify-content: center;
-  padding: max(var(--space-3), env(safe-area-inset-top)) var(--space-3) 0;
+  /* Clear of the iPhone status bar, with a little air below it. */
+  padding: max(var(--space-3), calc(env(safe-area-inset-top) + var(--space-1))) var(--space-3) 0;
   pointer-events: none;
 }
 
