@@ -8,6 +8,10 @@ const entries = [
   // Give each nested route a concrete function path.
   'api/arena/action.mjs',
   'api/email/dispatch.mjs',
+  'api/billing/config.mjs',
+  'api/billing/checkout.mjs',
+  'api/billing/portal.mjs',
+  'api/billing/webhook.mjs',
 ];
 
 for (const outfile of entries) {
