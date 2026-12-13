@@ -133,6 +133,10 @@
 
   /* Added with the sign-in screens: the colour of a thing that went through. */
   --color-confirm: oklch(43% 0.085 160);
+
+  /* Added with the landing page's two-column opening: the headline's size beside the picture, and the face a letter in mathematics is set in. */
+  --text-hero: clamp(2.375rem, 1.5rem + 2.9vw, 3.5rem);
+  --font-notation: 'Newsreader', Georgia, serif;
 }
 
 :root[data-theme='dark'] .lx,

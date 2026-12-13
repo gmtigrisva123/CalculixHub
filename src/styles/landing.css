@@ -1,4 +1,4 @@
-/* Hallmark · macrostructure: Workbench · hero: one sentence over the product running (a ladder of four levels), not a screenshot of it
+/* Hallmark · macrostructure: Workbench · hero: what it is in one sentence, beside the product at a glance (a real problem to answer, and the ladder of four levels), not a screenshot of it
  * theme: custom · vibe: "paper, ink and one live instrument" · paper: oklch(97% 0.008 91) · accent: oklch(46% 0.058 224)
  * display: Geist · body: Geist · axes: light / grotesque-sans / muted-slate-blue
  * genre: modern-minimal · tone: plain, candid, written for a student · nav: N5 floating pill · footer: Ft5 statement
@@ -20,8 +20,8 @@
  * Everything here is scoped to .lx and reads its colours, type, space and
  * motion from the .lx block in the project's tokens.css; no raw colour or font
  * name appears below. The page is laid out for the narrowest window first and
- * opens up at 23rem, 40rem and 60rem; the plans alone wait until 68rem for
- * their full padding.
+ * opens up at 23rem, 40rem and 60rem; the opening's two columns and the plans'
+ * full padding wait until 68rem.
  *
  * Three surfaces: paper (the page), a shaded paper (the plans), and slate, the
  * dark surface the instrument, the archive and the closing line sit on. A
@@ -59,6 +59,7 @@ html.lx-root {
 }
 
 .lx-stage-panel,
+.lx-glimpse-level,
 .lx-archive,
 .lx-foot-close {
   --color-paper: var(--color-slate);
@@ -163,7 +164,6 @@ html.lx-root {
 /* The smaller headings share the last of those: a long word breaks rather than push its box wider. */
 .lx-pane-title,
 .lx-step-title,
-.lx-row-title,
 .lx-plan-name {
   overflow-wrap: anywhere;
   min-inline-size: 0;
@@ -613,16 +613,35 @@ html.lx-root {
   padding-block-start: var(--space-hero);
 }
 
-.lx-hero-head {
+/* What it is on one side, the product at a glance on the other; one under the other until there is room. */
+.lx-hero-grid {
   display: grid;
-  gap: var(--space-8);
-  margin-block-end: var(--space-head);
+  gap: var(--space-head);
 }
 
-.lx-hero-side {
+.lx-hero-copy {
   display: grid;
   gap: var(--space-6);
   justify-items: start;
+  align-content: center;
+  min-inline-size: 0;
+}
+
+/* The small line over a heading that names the subject. */
+.lx-eyebrow,
+.lx-contests-title {
+  color: var(--color-muted);
+  font-family: var(--font-figure);
+  font-size: var(--text-micro);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.lx-hero-title {
+  font-size: var(--text-hero);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
 }
 
 .lx-hero-ways {
@@ -632,19 +651,12 @@ html.lx-root {
   gap: var(--space-4) var(--space-6);
 }
 
-/* The sentence, at poster size: it is the widest thing on the page. */
-.lx-hero-title {
-  font-size: var(--text-poster);
-  line-height: 1;
-  letter-spacing: -0.05em;
-}
-
 /*
  * The page's one entrance, in the order it is read: the sentence rises a line
- * at a time out of its own floor, the rule under "edge" draws itself with the
- * marker riding its tip, and what stands beside the sentence and the
- * instrument follow. Each step is a keyframe that only says where it starts,
- * so with animation off everything is simply in place.
+ * at a time out of its own floor, the rule under "your level" draws itself
+ * with the marker riding its tip, and what stands under the sentence and the
+ * picture beside it follow. Each step is a keyframe that only says where it
+ * starts, so with animation off everything is simply in place.
  */
 .lx-line {
   display: block;
@@ -655,11 +667,11 @@ html.lx-root {
   animation-delay: 90ms;
 }
 
-.lx-hero-side {
+.lx-hero-copy > :not(.lx-hero-title) {
   animation: lx-rise var(--dur-reveal) var(--ease-out) 260ms both;
 }
 
-.lx-stage {
+.lx-glimpse {
   animation: lx-rise var(--dur-line) var(--ease-out) 380ms both;
 }
 
@@ -719,26 +731,291 @@ html.lx-root {
   animation: lx-ping 900ms var(--ease-out) calc(var(--under-wait, 620ms) + var(--dur-rule) - 140ms) forwards;
 }
 
+/* ----------------------------------------------------------------- glimpse */
+
+/* The picture beside the headline: a real problem to answer, and the four levels with the marker an answer moves. */
+.lx-glimpse {
+  display: grid;
+  gap: var(--space-inset);
+  min-inline-size: 0;
+  padding: var(--space-inset);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-slab);
+  background: var(--color-paper-raised);
+  box-shadow: var(--shadow-card);
+}
+
+.lx-glimpse-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-inline-size: 0;
+  padding: var(--space-pane);
+}
+
+.lx-glimpse-cite {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-4);
+  color: var(--color-muted);
+  font-family: var(--font-figure);
+  font-size: var(--text-micro);
+}
+
+.lx-glimpse-prompt {
+  color: var(--color-ink);
+  font-size: var(--text-question);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+/* A letter that stands for a number is set as mathematics. */
+.lx-glimpse-prompt i,
+.lx-art-said i {
+  font-family: var(--font-notation);
+  font-size: 1.08em;
+  font-style: italic;
+}
+
+.lx-glimpse-options {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.lx-glimpse-option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+  padding-inline: var(--space-4);
+  border: var(--rule-hair) solid var(--color-rule-strong);
+  border-radius: var(--radius-row);
+  color: var(--color-ink);
+  font-weight: 520;
+  text-align: start;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-short) var(--ease-out),
+    border-color var(--dur-short) var(--ease-out),
+    transform var(--dur-quick) var(--ease-out);
+}
+
+.lx-glimpse-option:active {
+  transform: scale(0.98);
+}
+
+.lx-glimpse-letter {
+  color: var(--color-muted);
+  font-family: var(--font-figure);
+  font-size: var(--text-micro);
+}
+
+.lx-glimpse-verdict {
+  display: grid;
+  margin-inline-start: auto;
+  animation: lx-pop var(--dur-short) var(--ease-out) both;
+}
+
+.lx-glimpse-option[data-went='right'] {
+  border-color: var(--color-confirm);
+  background: color-mix(in oklch, var(--color-confirm) 10%, transparent);
+}
+
+.lx-glimpse-option[data-went='right'] .lx-glimpse-verdict {
+  color: var(--color-confirm);
+}
+
+.lx-glimpse-option[data-went='wrong'] {
+  border-color: var(--color-alert);
+}
+
+.lx-glimpse-option[data-went='wrong'] .lx-glimpse-verdict {
+  color: var(--color-alert);
+}
+
+/* What the answer did. Two lines tall from the start, so nothing under it moves. */
+.lx-glimpse-say {
+  min-block-size: 3em;
+  font-size: var(--text-small);
+  line-height: 1.5;
+  color: var(--color-muted);
+  text-wrap: pretty;
+}
+
+.lx-glimpse-say[data-went] {
+  color: var(--color-body);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lx-glimpse-option:hover:not([data-went]) {
+    border-color: var(--color-ink);
+    background: var(--color-paper-shade);
+  }
+}
+
+/* The four levels, on slate, with the marker. Nothing in it takes the focus. */
+.lx-glimpse-level {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-inline-size: 0;
+  padding: var(--space-panel);
+  border-radius: calc(var(--radius-slab) - var(--space-inset));
+  overflow: clip;
+}
+
+.lx-glimpse-level-head {
+  color: var(--color-ink);
+  font-size: var(--text-small);
+  font-weight: 550;
+}
+
+.lx-glimpse-level-foot {
+  margin-block-start: auto;
+  color: var(--color-muted);
+  font-size: var(--text-small);
+}
+
+.lx-glimpse-ladder {
+  position: relative;
+  flex: 1;
+  display: grid;
+}
+
+.lx-glimpse-ladder ol {
+  display: grid;
+  grid-auto-rows: minmax(0, 1fr);
+}
+
+.lx-glimpse-ladder li {
+  display: grid;
+  align-content: center;
+  gap: var(--space-half);
+  padding-block: var(--space-3);
+  padding-inline-start: var(--space-8);
+  border-block-start: var(--rule-hair) solid var(--color-rule);
+}
+
+.lx-glimpse-ladder b {
+  color: var(--color-ink);
+  font-weight: 550;
+  letter-spacing: -0.01em;
+}
+
+.lx-glimpse-ladder li span {
+  color: var(--color-muted);
+  font-size: var(--text-micro);
+}
+
+.lx-glimpse-rail {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: var(--space-3);
+  inline-size: 2px;
+  border-radius: var(--radius-pill);
+  background: var(--color-rule-strong);
+}
+
+.lx-glimpse-carrier {
+  position: absolute;
+  inset: 0;
+  transition: transform var(--dur-glide) var(--ease-in-out);
+}
+
+.lx-glimpse-carrier i {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 50%;
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+  border-radius: var(--radius-round);
+  background: var(--color-signal);
+  box-shadow:
+    0 0 0 3px var(--color-paper),
+    0 0 0 0.4375rem color-mix(in oklch, var(--color-signal) 24%, transparent);
+  transform: translate(-50%, -50%);
+}
+
+@media (min-width: 40rem) {
+  .lx-glimpse {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 13.5rem);
+  }
+}
+
+/* The two stand side by side only once each has room for its own measure. */
+@media (min-width: 68rem) {
+  .lx-hero-grid {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 7fr);
+    align-items: center;
+    column-gap: var(--space-12);
+  }
+}
+
+/* ---------------------------------------------------------------- contests */
+
+/* The four contests, straight under the opening: a name a visitor knows, and what the archive holds of it. */
+.lx-contests {
+  padding-block-start: var(--space-head);
+}
+
+.lx-contests-title {
+  margin-block-end: var(--space-4);
+}
+
+.lx-contests-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--space-5);
+  border-block-start: var(--rule-hair) solid var(--color-rule-strong);
+}
+
+.lx-contest {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+  padding-block: var(--space-5);
+  border-block-end: var(--rule-hair) solid var(--color-rule);
+}
+
+.lx-contest-name {
+  color: var(--color-ink);
+  font-size: var(--text-title);
+  font-weight: 580;
+  line-height: 1.12;
+  letter-spacing: -0.028em;
+}
+
+.lx-contest-count {
+  font-size: var(--text-small);
+  text-wrap: balance;
+}
+
+.lx-contest-count b {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.lx-contest-answer {
+  color: var(--color-muted);
+  font-size: var(--text-small);
+}
+
 @media (min-width: 60rem) {
-  .lx-hero-head {
-    gap: var(--space-10);
+  .lx-contests-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 0;
   }
 
-  /* Under the sentence: what it means on the left, the way in on the right. */
-  .lx-hero-side {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: end;
-    column-gap: var(--space-16);
-    row-gap: var(--space-3);
+  .lx-contest {
+    padding-inline: var(--space-6);
+    border-inline-start: var(--rule-hair) solid var(--color-rule);
   }
 
-  .lx-hero-side .lx-lede {
-    grid-row: 1 / span 2;
-  }
-
-  .lx-hero-ways,
-  .lx-hero-side .lx-fine {
-    grid-column: 2;
+  .lx-contest:first-child {
+    padding-inline-start: 0;
+    border-inline-start: 0;
   }
 }
 
@@ -1378,6 +1655,11 @@ html.lx-root {
   }
 }
 
+/* The first two steps, happening: the demo stands under them. */
+.lx-how-demo {
+  margin-block-start: var(--space-head);
+}
+
 /* ----------------------------------------------------------------- archive */
 
 .lx-archive .lx-wrap {
@@ -1756,53 +2038,68 @@ html.lx-root {
   gap: var(--space-flow);
 }
 
-.lx-rows {
-  border-block-start: var(--rule-hair) solid var(--color-rule-strong);
+.lx-cards {
+  display: grid;
+  gap: var(--space-4);
 }
 
-/* Each row leads somewhere: the link's hit area is stretched over the whole of it. */
-.lx-row {
+/* Each card leads somewhere: the link's hit area is stretched over the whole of it. */
+.lx-card {
   position: relative;
   isolation: isolate;
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: var(--space-3);
-  padding-block: var(--space-row);
-  border-block-end: var(--rule-hair) solid var(--color-rule);
+  min-inline-size: 0;
+  padding: var(--space-3) var(--space-3) var(--space-5);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-card);
+  background: var(--color-paper-raised);
+  transition: border-color var(--dur-short) var(--ease-out);
 }
 
-.lx-row-title {
+.lx-card-title,
+.lx-card-body,
+.lx-card-link {
+  margin-inline: var(--space-3);
+}
+
+.lx-card-title {
   color: var(--color-ink);
-  font-size: clamp(1.5rem, 1.1rem + 1.7vw, 2.375rem);
-  font-weight: 560;
-  line-height: 1.06;
-  letter-spacing: -0.038em;
+  font-size: var(--text-title);
+  font-weight: 580;
+  line-height: 1.12;
+  letter-spacing: -0.028em;
   text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 
-.lx-row-body {
+.lx-card-body {
   max-inline-size: 46ch;
   text-wrap: pretty;
 }
 
-.lx-row-link {
+.lx-card-link {
   display: inline-flex;
   align-items: center;
-  justify-self: start;
+  align-self: start;
   gap: var(--space-3);
-  margin-block-start: var(--space-2);
+  margin-block-start: auto;
+  padding-block-start: var(--space-3);
   color: var(--color-ink);
   font-size: 0.9375rem;
   font-weight: 550;
   white-space: nowrap;
 }
 
-.lx-row-link::after {
+.lx-card-link::after {
   content: '';
   position: absolute;
   inset: 0;
+  border-radius: var(--radius-card);
 }
 
-.lx-row-link .lx-btn-tip {
+.lx-card-link .lx-btn-tip {
   border: var(--rule-hair) solid var(--color-rule-strong);
   background: none;
   transition:
@@ -1811,70 +2108,260 @@ html.lx-root {
     color var(--dur-short) var(--ease-out);
 }
 
-.lx-row-link .lx-icon {
+.lx-card-link .lx-icon {
   transition: transform var(--dur-short) var(--ease-out);
 }
 
-/* A wash behind the row being pointed at: it rises from the rule the row stands on. */
-.lx-row::before {
-  content: '';
-  position: absolute;
-  inset-block: 0;
-  inset-inline: calc(var(--space-gutter) * -0.5);
-  z-index: -1;
-  border-radius: var(--radius-control);
-  background: var(--color-paper-shade);
-  opacity: 0;
-  transform: scaleY(0.6);
-  transform-origin: 50% 100%;
-  transition:
-    opacity var(--dur-short) var(--ease-out),
-    transform var(--dur-short) var(--ease-out);
-}
-
-.lx-row-link:focus-visible {
+.lx-card-link:focus-visible {
   outline: none;
 }
 
-.lx-row-link:focus-visible::after {
-  border-radius: var(--radius-control);
+.lx-card-link:focus-visible::after {
   outline: 2px solid var(--color-focus);
-  outline-offset: -2px;
+  outline-offset: 2px;
 }
 
-.lx-row:active .lx-btn-tip {
+.lx-card:active .lx-btn-tip {
   border-color: var(--color-ink);
   background: var(--color-ink);
   color: var(--color-paper);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .lx-row:hover .lx-btn-tip {
+  .lx-card:hover {
+    border-color: var(--color-rule-strong);
+  }
+
+  .lx-card:hover .lx-btn-tip {
     border-color: var(--color-ink);
     background: var(--color-ink);
     color: var(--color-paper);
   }
 
-  .lx-row:hover::before {
-    opacity: 1;
-    transform: none;
+  .lx-card:hover .lx-card-link .lx-icon {
+    transform: translateX(0.125rem);
   }
 
-  .lx-row:hover .lx-row-link .lx-icon {
-    transform: translateX(0.125rem);
+  .lx-card:hover .lx-art > * {
+    transform: translateY(-0.25rem);
   }
 }
 
-@media (min-width: 60rem) {
-  .lx-row {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) minmax(0, 2.4fr);
-    align-items: center;
-    column-gap: var(--space-12);
-  }
+/*
+ * A card's picture: the shape of the screen it leads to, drawn from a few
+ * shared parts (a bar for a line of text, a small card, a pill). It shows no
+ * record of anyone, so it carries no names, scores or times.
+ */
+.lx-card-art {
+  display: grid;
+  block-size: clamp(11rem, 8rem + 9vw, 14rem);
+  margin-block-end: var(--space-3);
+  border-radius: calc(var(--radius-card) - var(--space-3));
+  background: var(--color-paper-shade);
+  overflow: clip;
+}
 
-  .lx-row-link {
-    justify-self: end;
-    margin-block-start: 0;
+.lx-art {
+  display: grid;
+  place-content: center;
+  place-items: center;
+  min-inline-size: 0;
+  padding: var(--space-5);
+}
+
+.lx-art > * {
+  transition: transform var(--dur-reveal) var(--ease-out);
+}
+
+.lx-art-bar,
+.lx-art-score {
+  display: block;
+  block-size: 0.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-rule-strong);
+}
+
+.lx-art-card {
+  display: grid;
+  gap: var(--space-2);
+  inline-size: min(17rem, 72vw);
+  padding: var(--space-4);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-control);
+  background: var(--color-paper-raised);
+  box-shadow: var(--shadow-float);
+}
+
+.lx-art-tag {
+  margin-block-end: var(--space-1);
+  color: var(--color-muted);
+  font-family: var(--font-figure);
+  font-size: var(--text-micro);
+}
+
+.lx-art-pills {
+  display: flex;
+  gap: var(--space-2);
+  margin-block-start: var(--space-2);
+}
+
+.lx-art-pill {
+  padding: 0.375rem var(--space-3);
+  border: var(--rule-hair) solid var(--color-rule-strong);
+  border-radius: var(--radius-pill);
+  color: var(--color-ink);
+  font-size: var(--text-micro);
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.lx-art-pill[data-on] {
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+/* Four covers, fanned. */
+.lx-art-papers {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lx-art-paper {
+  flex: none;
+  display: grid;
+  align-content: start;
+  gap: 0.375rem;
+  inline-size: 5.5rem;
+  block-size: 7.5rem;
+  padding: var(--space-3);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: 0.5rem;
+  background: var(--color-paper-raised);
+  box-shadow: var(--shadow-float);
+  rotate: calc((var(--at) - 1.5) * 4deg);
+}
+
+.lx-art-paper + .lx-art-paper {
+  margin-inline-start: -1.25rem;
+}
+
+.lx-art-paper b {
+  color: var(--color-ink);
+  font-family: var(--font-notation);
+  font-size: 0.9375rem;
+  font-weight: 560;
+  line-height: 1.1;
+}
+
+.lx-art-paper span {
+  margin-block-end: var(--space-2);
+  color: var(--color-muted);
+  font-family: var(--font-figure);
+  font-size: var(--text-micro);
+}
+
+.lx-art-paper .lx-art-bar {
+  block-size: 0.25rem;
+}
+
+/* A clock running down, and a board of places. */
+.lx-art-arena {
+  grid-template-columns: auto minmax(0, 12rem);
+  gap: var(--space-5);
+}
+
+.lx-art-clock {
+  inline-size: 4.5rem;
+  block-size: 4.5rem;
+}
+
+.lx-art-clock-track {
+  stroke: var(--color-rule-strong);
+  stroke-width: 4;
+}
+
+.lx-art-clock-left {
+  stroke: var(--color-ink);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.lx-art-clock-hands {
+  stroke: var(--color-ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lx-art-board {
+  display: grid;
+  gap: var(--space-1);
+  inline-size: 100%;
+}
+
+.lx-art-board li {
+  display: grid;
+  grid-template-columns: 1ch 3.25rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0.4375rem var(--space-3);
+  border-radius: var(--radius-control);
+  color: var(--color-muted);
+  font-family: var(--font-figure);
+  font-size: var(--text-micro);
+}
+
+.lx-art-board b {
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-weight: 600;
+}
+
+.lx-art-board li[data-you] {
+  background: var(--color-paper-raised);
+  box-shadow: var(--shadow-float);
+}
+
+.lx-art-board li[data-you] .lx-art-score {
+  background: var(--color-ink);
+}
+
+/* Two things said: the question, and the tutor's question back. */
+.lx-art-tutor {
+  place-content: center stretch;
+  gap: var(--space-3);
+  inline-size: min(100%, 24rem);
+  margin-inline: auto;
+}
+
+.lx-art-said {
+  max-inline-size: 86%;
+  padding: var(--space-3) var(--space-4);
+  border-radius: 1rem;
+  font-size: var(--text-small);
+  line-height: 1.4;
+}
+
+.lx-art-said[data-by='you'] {
+  justify-self: end;
+  border-end-end-radius: 0.25rem;
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.lx-art-said[data-by='tutor'] {
+  justify-self: start;
+  border: var(--rule-hair) solid var(--color-rule);
+  border-end-start-radius: 0.25rem;
+  background: var(--color-paper-raised);
+  color: var(--color-ink);
+}
+
+@media (min-width: 40rem) {
+  .lx-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -2277,7 +2764,7 @@ html.lx-root {
   .lx-quiet,
   .lx-nav-link,
   .lx-tab,
-  .lx-row-link,
+  .lx-card-link,
   .lx-cycle-option span,
   .lx-theme-option span {
     min-block-size: 2.75rem;
