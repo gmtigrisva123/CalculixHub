@@ -1,6 +1,6 @@
 /**
  * "How it works": the whole product in three steps, in the words a student
- * would use. The demo above shows the first two happening; this says them.
+ * would use. This says them; the demo under them shows the first two happening.
  *
  * Each claim is checked against the engine by a test (figures.test.ts): how
  * many answers a placement usually takes, the fewest it can take, and that the
@@ -9,6 +9,7 @@
 
 import { useEffect, useRef } from 'react';
 import { PLACEMENT } from '../figures';
+import Stage from '../stage/Stage';
 import { Heading, useMidline } from '../ui';
 
 const STEPS: [string, string][] = [
@@ -17,7 +18,7 @@ const STEPS: [string, string][] = [
   ['Practise from there', 'Work on problems at your level, with a hint when you are stuck and the full solution after. Your mastery of each topic is tracked as you go.'],
 ];
 
-export default function How() {
+export default function How({ onRegister }: { onRegister: () => void }) {
   // The marker stands behind the number of the step that is across the middle of the window.
   const list = useRef<HTMLOListElement>(null);
   const disc = useRef<HTMLSpanElement>(null);
@@ -56,6 +57,10 @@ export default function How() {
           ))}
         </ol>
         <p className="lx-candour">Your level is a place to start, not a verdict. Problems at every level stay open to you.</p>
+      </div>
+      {/* The first two steps, happening: the real placement on a made-up student, then on the visitor. */}
+      <div className="lx-wrap lx-how-demo">
+        <Stage onRegister={onRegister} />
       </div>
     </section>
   );

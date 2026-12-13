@@ -21,8 +21,11 @@ no decorative formulas, no invented numbers.
 ## Genre and structure
 
 - **Genre**: modern-minimal. Tone: plain, candid, precise, calm.
-- **Marketing (the landing page)**: Workbench. One sentence over the product running (the
-  ladder of four levels), a floating pill for navigation, a closing statement for a footer.
+- **Marketing (the landing page)**: Workbench. One sentence that says what the product is,
+  beside the product at a glance (a real problem to answer and the ladder of four levels);
+  then the four contests, the four things an account is for (a card each, with a picture
+  drawn in code), and how it works with the placement running. A floating pill for
+  navigation, a closing statement for a footer.
 - **On the way in (sign-in, placement test)**: one task per screen. A form or a question on
   paper, the instrument on slate beside it (below it on a phone).
 - **App (the workspace)**: desk, sheet and cards. A page opens with one heading, carries at
