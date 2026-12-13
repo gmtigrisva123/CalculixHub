@@ -1,6 +1,6 @@
 /**
  * The navigation: one small pill, detached from the edges of the window,
- * holding the mark, four places on the page and the two ways in. Under 60rem
+ * holding the mark, five places on the page and the two ways in. Under 60rem
  * it keeps only the mark and the two ways in, so nothing has to open.
  *
  * The marker, the page's one amber dot, sits under the place being read and
@@ -11,6 +11,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Mark, Wordmark } from './ui';
 
 const PLACES = [
+  ['practice', 'What you get'],
   ['how', 'How it works'],
   ['archive', 'Archive'],
   ['plans', 'Plans'],
@@ -18,7 +19,7 @@ const PLACES = [
 ] as const;
 
 export default function Nav({ onSignIn, onRegister }: { onSignIn: () => void; onRegister: () => void }) {
-  // Which of the four places is under the middle of the window, if any.
+  // Which of the five places is under the middle of the window, if any.
   const [here, setHere] = useState<string | null>(null);
   // Whether the page has moved off its top, so the pill should lift off it.
   const [lifted, setLifted] = useState(false);

@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { PAPER_CHROME, setChromeColors } from '../../lib/theme';
 import Nav from './Nav';
 import Hero from './Hero';
+import Contests from './sections/Contests';
 import How from './sections/How';
 import Archive from './sections/Archive';
 import Practice from './sections/Practice';
@@ -19,10 +20,12 @@ interface LandingPageProps {
  * The public front page.
  *
  * It is built as a workbench rather than a brochure: where a marketing page
- * would show a screenshot, this one runs the thing. The demo under the
- * headline is the real placement, replaying one made-up student and then
- * handing the controls to the visitor; the archive prints four of its own
- * problems. It is written for a student, not for a statistician: four levels,
+ * would show a screenshot, this one runs the thing. It opens by saying what
+ * the product is, beside a real problem to answer; then the four contests,
+ * the four things an account is for, each with a picture, and how it works,
+ * where the demo is the real placement, replaying one made-up student and
+ * then handing the controls to the visitor; the archive prints four of its
+ * own problems. It is written for a student, not for a statistician: four levels,
  * plain sentences, and none of the engine's notation. Every figure is checked
  * against its source by a test (figures.test.ts), and there are no pictures to
  * download: everything on the page is drawn in code, in whichever theme the
@@ -46,9 +49,10 @@ export default function LandingPage({ onSignIn, onRegister }: LandingPageProps) 
       <Nav onSignIn={onSignIn} onRegister={onRegister} />
       <main id="main" tabIndex={-1}>
         <Hero onRegister={onRegister} />
-        <How />
-        <Archive />
+        <Contests />
         <Practice />
+        <How onRegister={onRegister} />
+        <Archive />
         <Plans onRegister={onRegister} />
         <Questions />
       </main>
