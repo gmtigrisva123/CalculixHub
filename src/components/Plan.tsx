@@ -16,6 +16,7 @@ import { m } from 'motion/react';
 import { ArrowUpRight, Check, CreditCard, Info, Users } from 'lucide-react';
 import { PLANS, PLAN_ORDER, TEAM_MIN_SEATS, dollars, monthlyEquivalent, yearlySaving, type BillingCycle, type Plan as PlanData, type PlanId } from '../../shared/plans';
 import { useAuth } from '../context/AuthContext';
+import { isNativePlatform } from '../services/apiBase';
 import { openBillingPortal, registerInterest, startCheckout, usePlan } from '../services/data/plan';
 import PageHead from './surface/PageHead';
 import '../styles/plan.css';
@@ -83,6 +84,10 @@ export default function Plan() {
     return () => timers.forEach(window.clearTimeout);
   }, [returned]);
 
+  // The App Store only allows digital plans to be sold through Apple's own
+  // purchase system, so the iOS app shows the plans but never opens checkout
+  // or the billing portal.
+  const native = isNativePlatform();
   const current = plan.plan;
   const saving = yearlySaving(PLANS.pro);
   const subscription = plan.subscription;
@@ -119,7 +124,7 @@ export default function Plan() {
       ? <a className="pl-btn is-ink" href="/?auth=signup">Create a free account <ArrowUpRight size={15} /></a>
       : <a className="pl-btn is-quiet" href="/?auth=signup">Sign up to choose this</a>;
 
-    if (id === current) return current !== 'free' && plan.checkout
+    if (id === current) return current !== 'free' && plan.checkout && !native
       ? <button type="button" className="pl-btn is-quiet" onClick={() => void leave('portal')} disabled={busy === 'portal'}><CreditCard size={15} /> {busy === 'portal' ? 'Opening…' : 'Manage billing'}</button>
       : <span className="pl-current"><Check size={15} strokeWidth={2.6} /> Your plan</span>;
 
@@ -127,6 +132,7 @@ export default function Plan() {
 
     if (id === 'pro') {
       if (current === 'team') return <span className="pl-current is-muted">Included in Team</span>;
+      if (plan.checkout && native) return <span className="pl-current is-muted">Not available in the iOS app</span>;
       if (plan.checkout) return <button type="button" className="pl-btn is-brass" onClick={() => void leave('checkout')} disabled={busy === 'checkout'}>{busy === 'checkout' ? 'Opening checkout…' : <>Upgrade to Pro <ArrowUpRight size={15} /></>}</button>;
       return plan.interested.includes('pro')
         ? <span className="pl-current"><Check size={15} strokeWidth={2.6} /> You’re on the list</span>
@@ -188,7 +194,7 @@ export default function Plan() {
 
       <section className="pl-notes" aria-label="How billing works">
         <div><h3>Free stays free</h3><p>Placement, practice, every past paper and the Arena are not a trial. They don’t expire and they won’t move behind Pro.</p></div>
-        <div><h3>Cancel in two clicks</h3><p>Manage or cancel from this page. You keep Pro until the end of the period you’ve paid for.</p></div>
+        {!native && <div><h3>Cancel in two clicks</h3><p>Manage or cancel from this page. You keep Pro until the end of the period you’ve paid for.</p></div>}
         <div><h3>Paid for by learners</h3><p>No adverts and no selling of data. Pro and Team are what keep the servers on and the problems coming.</p></div>
       </section>
     </div>
