@@ -1,17 +1,17 @@
-# Graph Report - CalculixHub  (2026-12-19)
+# Graph Report - CalculixHub  (2026-12-21)
 
 ## Corpus Check
-- 1002 files · ~1,452,812 words
+- 1003 files · ~1,453,316 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 69 file(s) not represented in the graph (top: .csv 51, (none) 8, .plist 2)
 
 ## Summary
-- 8508 nodes · 14484 edges · 497 communities (442 shown, 55 thin omitted)
+- 8509 nodes · 14484 edges · 498 communities (442 shown, 56 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 205 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `f80f0aed`
+- Built from commit: `77e13f7a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -487,9 +487,9 @@
 5. `vitest` - 44 edges
 6. `Topic` - 43 edges
 7. `motion` - 43 edges
-8. `CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION` - 39 edges
-9. `CORE DIRECTIVE: PREMIUM MOBILE APP IMAGE DIRECTION` - 39 edges
-10. `useAuth()` - 38 edges
+8. `useAuth()` - 38 edges
+9. `Workspace()` - 36 edges
+10. `TestTailwindConfigGenerator` - 35 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Layout` --references--> `PageHead()`  [INFERRED]
@@ -506,7 +506,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (497 total, 55 thin omitted)
+## Communities (498 total, 56 thin omitted)
 
 ### Community 0 - ".agents/skills/hallmark/references/component-cookbook.md"
 Cohesion: 0.02
@@ -2278,8 +2278,8 @@ Nodes (3): along(), bisector(), mid()
 
 ## Knowledge Gaps
 - **4 isolated node(s):** `Capacitor`, `UIKit`, `RFC-9457`, `PackageDescription`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 4315 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **55 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 4316 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **56 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
@@ -2292,7 +2292,7 @@ _Questions this graph is uniquely positioned to answer:_
   _4 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `.agents/skills/hallmark/references/component-cookbook.md` be split into smaller, more focused modules?**
   _Cohesion score 0.0196078431372549 - nodes in this community are weakly interconnected._
-- **Why does `react` connect `react` to `PostComposer.tsx`, `feed.ts`, `Community.tsx`, `types.ts`, `theme.ts`, `EpicycleStage.tsx`, `ArenaHero.tsx`, `DeskSection.tsx`, `RaceDay.tsx`, `PaperResult.tsx`, `Dashboard.tsx`, `Profile.tsx`, `Inbox.tsx`, `Settings.tsx`, `archiveModel.test.ts`, `package.json`, `AdminWorkspace.tsx`, `ArenaStage.tsx`, `WelcomeScreen.tsx`, `dependencies`, `TutorConnect.tsx`, `ArchiveGalaxy.tsx`, `Arena.tsx`, `Leaderboard.tsx`, `shareCard.ts`, `WorkspaceShell.tsx`, `AITutorChat.tsx`, `main.tsx`, `archiveModel.ts`, `Comments.tsx`, `useAuth`, `Media.tsx`, `offline.ts`, `data.ts`, `plan.ts`, `Workspace.tsx`, `model.ts`, `tutor.ts`, `macbookStage.ts`, `landing/ui.tsx`, `Comments`, `AuthContext.tsx`, `landing/ui.tsx`, `LearnCatalog.tsx`?**
+- **Why does `react` connect `react` to `feed.ts`, `Community.tsx`, `types.ts`, `theme.ts`, `EpicycleStage.tsx`, `ArenaHero.tsx`, `DeskSection.tsx`, `RaceDay.tsx`, `PaperResult.tsx`, `Dashboard.tsx`, `Profile.tsx`, `Inbox.tsx`, `Settings.tsx`, `package.json`, `ArenaStage.tsx`, `dependencies`, `Arena.tsx`, `shareCard.ts`, `WorkspaceShell.tsx`, `Comments.tsx`, `useAuth`, `Media.tsx`, `offline.ts`, `plan.ts`, `model.ts`, `tutor.ts`, `landing/ui.tsx`, `AuthContext.tsx`, `PostComposer.tsx`, `AdminWorkspace.tsx`, `TutorConnect.tsx`, `ArchiveGalaxy.tsx`, `Leaderboard.tsx`, `AITutorChat.tsx`, `macbookStage.ts`, `landing/ui.tsx`, `WelcomeScreen.tsx`, `main.tsx`, `archiveModel.ts`, `Comments`, `LearnCatalog.tsx`, `archiveModel.test.ts`, `data.ts`, `Workspace.tsx`?**
   _High betweenness centrality (0.111) - this node is a cross-community bridge._
 - **Should `.claude/skills/hallmark/references/component-cookbook.md` be split into smaller, more focused modules?**
   _Cohesion score 0.0196078431372549 - nodes in this community are weakly interconnected._
